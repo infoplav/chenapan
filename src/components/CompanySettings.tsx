@@ -14,6 +14,9 @@ interface CompanyData {
   generalManagerName: string;
   ceoSignature: string;
   brandColor: string;
+  invoiceLogo: string;
+  lawFirmLogo: string;
+  lawFirmColor: string;
 }
 
 interface CompanySettingsProps {
@@ -28,7 +31,7 @@ export const CompanySettings = ({ companyData, setCompanyData }: CompanySettings
     setCompanyData({ ...companyData, [field]: value });
   };
 
-  const handleFileUpload = (field: 'logo' | 'ceoSignature', event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = (field: 'logo' | 'ceoSignature' | 'invoiceLogo' | 'lawFirmLogo', event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       const reader = new FileReader();
@@ -114,6 +117,25 @@ export const CompanySettings = ({ companyData, setCompanyData }: CompanySettings
           </div>
 
           <div className="space-y-2">
+            <Label htmlFor="lawFirmColor">Law Firm Color</Label>
+            <div className="flex gap-2">
+              <Input
+                id="lawFirmColor"
+                type="color"
+                value={companyData.lawFirmColor}
+                onChange={(e) => handleInputChange('lawFirmColor', e.target.value)}
+                className="w-20 h-10"
+              />
+              <Input
+                value={companyData.lawFirmColor}
+                onChange={(e) => handleInputChange('lawFirmColor', e.target.value)}
+                placeholder="#1e40af"
+                className="flex-1"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
             <Label htmlFor="logo">Company Logo</Label>
             <div className="flex items-center gap-4">
               <Button variant="outline" asChild>
@@ -131,6 +153,50 @@ export const CompanySettings = ({ companyData, setCompanyData }: CompanySettings
               />
               {companyData.logo && (
                 <img src={companyData.logo} alt="Logo" className="h-12 w-12 object-contain" />
+              )}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="invoiceLogo">Invoice Logo</Label>
+            <div className="flex items-center gap-4">
+              <Button variant="outline" asChild>
+                <label htmlFor="invoiceLogoUpload" className="cursor-pointer">
+                  <Upload className="h-4 w-4 mr-2" />
+                  Upload Invoice Logo
+                </label>
+              </Button>
+              <input
+                id="invoiceLogoUpload"
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => handleFileUpload('invoiceLogo', e)}
+              />
+              {companyData.invoiceLogo && (
+                <img src={companyData.invoiceLogo} alt="Invoice Logo" className="h-12 w-12 object-contain" />
+              )}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="lawFirmLogo">Law Firm Logo</Label>
+            <div className="flex items-center gap-4">
+              <Button variant="outline" asChild>
+                <label htmlFor="lawFirmLogoUpload" className="cursor-pointer">
+                  <Upload className="h-4 w-4 mr-2" />
+                  Upload Law Firm Logo
+                </label>
+              </Button>
+              <input
+                id="lawFirmLogoUpload"
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => handleFileUpload('lawFirmLogo', e)}
+              />
+              {companyData.lawFirmLogo && (
+                <img src={companyData.lawFirmLogo} alt="Law Firm Logo" className="h-12 w-12 object-contain" />
               )}
             </div>
           </div>
