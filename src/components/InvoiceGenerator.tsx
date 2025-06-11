@@ -60,6 +60,19 @@ interface LineItem {
   amount: number;
 }
 
+interface InvoiceData {
+  invoiceNumber: string;
+  invoiceDate: string;
+  dueDate: string;
+  billToName: string;
+  billToAddress: string;
+  billToCity: string;
+  billToCountry: string;
+  notes: string;
+  terms: string;
+  lineItems: LineItem[];
+}
+
 export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGeneratorProps) => {
   const [invoiceData, setInvoiceData] = useState({
     invoiceNumber: `INV-${Date.now()}`,
@@ -129,7 +142,11 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
 
   const handleDownloadPDF = async () => {
     try {
-      await generatePDF('invoice', companyData, { ...invoiceData, lineItems });
+      const fullInvoiceData: InvoiceData = {
+        ...invoiceData,
+        lineItems
+      };
+      await generatePDF('invoice', companyData, fullInvoiceData);
     } catch (error) {
       console.error('Error generating PDF:', error);
     }

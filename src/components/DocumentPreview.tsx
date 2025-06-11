@@ -67,9 +67,9 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
 
   const renderNDA = () => {
     return (
-      <div className="space-y-6 bg-white text-base min-h-full flex flex-col">
+      <div className="bg-white text-base">
         {/* Page 1 */}
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col" style={{ height: '297mm', pageBreakAfter: 'always' }}>
           {/* Header */}
           <div className="text-center pb-8 border-b border-gray-100">
             {companyData.lawFirmLogo && (
@@ -133,7 +133,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </div>
           </div>
 
-          {/* Page 1 Footer */}
+          {/* Page 1 Footer - Always at bottom */}
           <div className="mt-auto pt-8">
             <div 
               className="w-full h-2 mb-4"
@@ -146,52 +146,51 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           </div>
         </div>
 
-        {/* Page Break */}
-        <div className="page-break"></div>
-
         {/* Page 2 */}
-        <div className="space-y-8 bg-white min-h-screen flex flex-col pt-8">
-          {/* Confidentiality Obligations */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-gray-900">4. Confidentiality Obligations</h3>
-            <p className="text-base text-gray-700 pl-6">The Receiving Party agrees to:</p>
-            <ul className="list-disc list-inside space-y-3 text-base text-gray-700 pl-10">
-              <li>Treat all Confidential Information with the same degree of care it uses for its own confidential materials;</li>
-              <li>Not disclose, discuss, or confirm the existence of the project or Confidential Information with any internal or external party, including colleagues, assistants, or consultants, unless specifically authorized and bound by similar obligations;</li>
-              <li>Avoid verbal conversations in unsecure settings or casual environments (e.g., face-to-face, telephone, corridor discussions);</li>
-              <li>Prevent unauthorized access, reproduction, or transfer of Confidential Information by any means.</li>
-            </ul>
+        <div className="min-h-screen flex flex-col" style={{ height: '297mm', pageBreakAfter: 'always' }}>
+          <div className="space-y-8 flex-grow pt-8">
+            {/* Confidentiality Obligations */}
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg text-gray-900">4. Confidentiality Obligations</h3>
+              <p className="text-base text-gray-700 pl-6">The Receiving Party agrees to:</p>
+              <ul className="list-disc list-inside space-y-3 text-base text-gray-700 pl-10">
+                <li>Treat all Confidential Information with the same degree of care it uses for its own confidential materials;</li>
+                <li>Not disclose, discuss, or confirm the existence of the project or Confidential Information with any internal or external party, including colleagues, assistants, or consultants, unless specifically authorized and bound by similar obligations;</li>
+                <li>Avoid verbal conversations in unsecure settings or casual environments (e.g., face-to-face, telephone, corridor discussions);</li>
+                <li>Prevent unauthorized access, reproduction, or transfer of Confidential Information by any means.</li>
+              </ul>
+            </div>
+
+            {/* Encrypted Communication */}
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg text-gray-900">5. Encrypted Communication Channel</h3>
+              <p className="text-base text-gray-700 leading-relaxed pl-6">
+                All exchanges regarding the project shall be conducted exclusively through a dedicated encrypted communication channel established by the Disclosing Party. No other form of communication (email, messaging apps, verbal, printed material) shall be used. This channel shall remain the official medium for all confidential dialogue until the Disclosing Party formally discloses the project or authorizes a change in writing.
+              </p>
+            </div>
+
+            {/* Exclusions */}
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg text-gray-900">6. Exclusions</h3>
+              <p className="text-base text-gray-700 pl-6">Confidential Information shall not include information that:</p>
+              <ul className="list-disc list-inside space-y-2 text-base text-gray-700 pl-10">
+                <li>Was public at the time of disclosure or becomes public through no fault of the Receiving Party;</li>
+                <li>Was lawfully known to the Receiving Party prior to disclosure;</li>
+                <li>Was independently developed without use of the Confidential Information;</li>
+                <li>Is disclosed with the written consent of the Disclosing Party.</li>
+              </ul>
+            </div>
+
+            {/* Return or Destruction */}
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg text-gray-900">7. Return or Destruction</h3>
+              <p className="text-base text-gray-700 leading-relaxed pl-6">
+                Upon written request or termination of this Agreement, the Receiving Party shall return or securely destroy all documents or data containing Confidential Information and confirm such action in writing.
+              </p>
+            </div>
           </div>
 
-          {/* Encrypted Communication */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-gray-900">5. Encrypted Communication Channel</h3>
-            <p className="text-base text-gray-700 leading-relaxed pl-6">
-              All exchanges regarding the project shall be conducted exclusively through a dedicated encrypted communication channel established by the Disclosing Party. No other form of communication (email, messaging apps, verbal, printed material) shall be used. This channel shall remain the official medium for all confidential dialogue until the Disclosing Party formally discloses the project or authorizes a change in writing.
-            </p>
-          </div>
-
-          {/* Exclusions */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-gray-900">6. Exclusions</h3>
-            <p className="text-base text-gray-700 pl-6">Confidential Information shall not include information that:</p>
-            <ul className="list-disc list-inside space-y-2 text-base text-gray-700 pl-10">
-              <li>Was public at the time of disclosure or becomes public through no fault of the Receiving Party;</li>
-              <li>Was lawfully known to the Receiving Party prior to disclosure;</li>
-              <li>Was independently developed without use of the Confidential Information;</li>
-              <li>Is disclosed with the written consent of the Disclosing Party.</li>
-            </ul>
-          </div>
-
-          {/* Return or Destruction */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-gray-900">7. Return or Destruction</h3>
-            <p className="text-base text-gray-700 leading-relaxed pl-6">
-              Upon written request or termination of this Agreement, the Receiving Party shall return or securely destroy all documents or data containing Confidential Information and confirm such action in writing.
-            </p>
-          </div>
-
-          {/* Page 2 Footer */}
+          {/* Page 2 Footer - Always at bottom */}
           <div className="mt-auto pt-8">
             <div 
               className="w-full h-2 mb-4"
@@ -204,66 +203,65 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           </div>
         </div>
 
-        {/* Page Break */}
-        <div className="page-break"></div>
-
         {/* Page 3 */}
-        <div className="space-y-8 bg-white min-h-screen flex flex-col pt-8">
-          {/* Term */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-gray-900">8. Term</h3>
-            <p className="text-base text-gray-700 leading-relaxed pl-6">
-              This Agreement shall remain in effect for {documentData.confidentialityPeriod || 'thirty (30) calendar days'} from the Effective Date or until official written disclosure of the project by the Disclosing Party, whichever occurs first.
-            </p>
-          </div>
-
-          {/* No License */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-gray-900">9. No License</h3>
-            <p className="text-base text-gray-700 leading-relaxed pl-6">
-              Nothing in this Agreement shall be construed as granting the Receiving Party any rights under the Disclosing Party's intellectual property or to act on behalf of the Disclosing Party.
-            </p>
-          </div>
-
-          {/* Governing Law */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-gray-900">10. Governing Law and Regulatory Oversight</h3>
-            <p className="text-base text-gray-700 leading-relaxed pl-6">
-              This Agreement shall be governed by the laws of the jurisdictions of both the Disclosing Party's and Receiving Party's principal places of business. The Parties acknowledge that any breach may trigger obligations under applicable Financial Market Authority regulations. Both Parties agree to cooperate with relevant authorities in accordance with legal counsel instructions.
-            </p>
-          </div>
-
-          {/* Miscellaneous */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg text-gray-900">11. Miscellaneous</h3>
-            <ul className="list-disc list-inside space-y-2 text-base text-gray-700 pl-10">
-              <li>This Agreement reflects the full understanding between the Parties and supersedes all prior communications.</li>
-              <li>Any modification must be in writing and signed by both Parties.</li>
-              <li>If any clause is found unenforceable, the remainder shall remain in effect.</li>
-            </ul>
-          </div>
-
-          {/* Custom Terms */}
-          {documentData.customTerms && (
-            <div className="space-y-4 pt-6 border-t border-gray-100">
-              <h3 className="font-semibold text-lg text-gray-900">12. Additional Terms</h3>
-              <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line pl-6">
-                {documentData.customTerms}
+        <div className="min-h-screen flex flex-col" style={{ height: '297mm', pageBreakAfter: 'always' }}>
+          <div className="space-y-8 flex-grow pt-8">
+            {/* Term */}
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg text-gray-900">8. Term</h3>
+              <p className="text-base text-gray-700 leading-relaxed pl-6">
+                This Agreement shall remain in effect for {documentData.confidentialityPeriod || 'thirty (30) calendar days'} from the Effective Date or until official written disclosure of the project by the Disclosing Party, whichever occurs first.
               </p>
             </div>
-          )}
 
-          {/* Custom Notes */}
-          {documentData.customNotes && (
-            <div className="space-y-4 pt-6 border-t border-gray-100">
-              <h3 className="font-semibold text-lg text-gray-900">Additional Notes</h3>
-              <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line pl-6">
-                {documentData.customNotes}
+            {/* No License */}
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg text-gray-900">9. No License</h3>
+              <p className="text-base text-gray-700 leading-relaxed pl-6">
+                Nothing in this Agreement shall be construed as granting the Receiving Party any rights under the Disclosing Party's intellectual property or to act on behalf of the Disclosing Party.
               </p>
             </div>
-          )}
 
-          {/* Page 3 Footer */}
+            {/* Governing Law */}
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg text-gray-900">10. Governing Law and Regulatory Oversight</h3>
+              <p className="text-base text-gray-700 leading-relaxed pl-6">
+                This Agreement shall be governed by the laws of the jurisdictions of both the Disclosing Party's and Receiving Party's principal places of business. The Parties acknowledge that any breach may trigger obligations under applicable Financial Market Authority regulations. Both Parties agree to cooperate with relevant authorities in accordance with legal counsel instructions.
+              </p>
+            </div>
+
+            {/* Miscellaneous */}
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg text-gray-900">11. Miscellaneous</h3>
+              <ul className="list-disc list-inside space-y-2 text-base text-gray-700 pl-10">
+                <li>This Agreement reflects the full understanding between the Parties and supersedes all prior communications.</li>
+                <li>Any modification must be in writing and signed by both Parties.</li>
+                <li>If any clause is found unenforceable, the remainder shall remain in effect.</li>
+              </ul>
+            </div>
+
+            {/* Custom Terms */}
+            {documentData.customTerms && (
+              <div className="space-y-4 pt-6 border-t border-gray-100">
+                <h3 className="font-semibold text-lg text-gray-900">12. Additional Terms</h3>
+                <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line pl-6">
+                  {documentData.customTerms}
+                </p>
+              </div>
+            )}
+
+            {/* Custom Notes */}
+            {documentData.customNotes && (
+              <div className="space-y-4 pt-6 border-t border-gray-100">
+                <h3 className="font-semibold text-lg text-gray-900">Additional Notes</h3>
+                <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line pl-6">
+                  {documentData.customNotes}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Page 3 Footer - Always at bottom */}
           <div className="mt-auto pt-8">
             <div 
               className="w-full h-2 mb-4"
@@ -276,80 +274,79 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           </div>
         </div>
 
-        {/* Page Break */}
-        <div className="page-break"></div>
-
         {/* Page 4 - Signature Page */}
-        <div className="bg-white min-h-screen flex flex-col pt-8">
-          {/* Witness Section */}
-          <div className="pt-8 border-t border-gray-200 flex-grow">
-            <p className="text-base text-gray-700 font-medium mb-12">
-              IN WITNESS WHEREOF, the Parties have executed this Agreement as of the date first written above.
-            </p>
+        <div className="min-h-screen flex flex-col" style={{ height: '297mm' }}>
+          <div className="flex-grow pt-8">
+            {/* Witness Section */}
+            <div className="pt-8 border-t border-gray-200">
+              <p className="text-base text-gray-700 font-medium mb-12">
+                IN WITNESS WHEREOF, the Parties have executed this Agreement as of the date first written above.
+              </p>
 
-            {/* Signature Section */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-              <div>
-                <p className="font-semibold text-base mb-8">Disclosing Party:</p>
-                <div className="space-y-6">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-2">Name:</p>
-                    <div className="border-b border-gray-300 pb-3 min-h-[35px] flex items-end">
-                      <span className="text-base">{companyData.hqCeoName}</span>
+              {/* Signature Section */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <div>
+                  <p className="font-semibold text-base mb-8">Disclosing Party:</p>
+                  <div className="space-y-6">
+                    <div>
+                      <p className="text-sm text-gray-600 mb-2">Name:</p>
+                      <div className="border-b border-gray-300 pb-3 min-h-[35px] flex items-end">
+                        <span className="text-base">{companyData.hqCeoName}</span>
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-600 mb-2">Title:</p>
-                    <div className="border-b border-gray-300 pb-3 min-h-[35px] flex items-end">
-                      <span className="text-base">Chief Executive Officer, {companyData.hqCompanyName}</span>
+                    <div>
+                      <p className="text-sm text-gray-600 mb-2">Title:</p>
+                      <div className="border-b border-gray-300 pb-3 min-h-[35px] flex items-end">
+                        <span className="text-base">Chief Executive Officer, {companyData.hqCompanyName}</span>
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-600 mb-2">Signature:</p>
-                    <div className="border-b border-gray-300 pb-3 min-h-[50px] flex items-end">
-                      {companyData.ceoSignature && (
-                        <img src={companyData.ceoSignature} alt="CEO Signature" className="h-8" />
-                      )}
+                    <div>
+                      <p className="text-sm text-gray-600 mb-2">Signature:</p>
+                      <div className="border-b border-gray-300 pb-3 min-h-[50px] flex items-end">
+                        {companyData.ceoSignature && (
+                          <img src={companyData.ceoSignature} alt="CEO Signature" className="h-8" />
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-600 mb-2">Date:</p>
-                    <div className="border-b border-gray-300 pb-3 min-h-[35px] flex items-end">
-                      <span className="text-base">{currentDate}</span>
+                    <div>
+                      <p className="text-sm text-gray-600 mb-2">Date:</p>
+                      <div className="border-b border-gray-300 pb-3 min-h-[35px] flex items-end">
+                        <span className="text-base">{currentDate}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              
-              <div>
-                <p className="font-semibold text-base mb-8">Receiving Party:</p>
-                <div className="space-y-6">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-2">Name:</p>
-                    <div className="border-b border-gray-300 pb-3 min-h-[35px] flex items-end">
-                      <span className="text-base">{companyData.generalManagerName}</span>
+                
+                <div>
+                  <p className="font-semibold text-base mb-8">Receiving Party:</p>
+                  <div className="space-y-6">
+                    <div>
+                      <p className="text-sm text-gray-600 mb-2">Name:</p>
+                      <div className="border-b border-gray-300 pb-3 min-h-[35px] flex items-end">
+                        <span className="text-base">{companyData.generalManagerName}</span>
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-600 mb-2">Title:</p>
-                    <div className="border-b border-gray-300 pb-3 min-h-[35px] flex items-end">
-                      <span className="text-base">Managing Director, {companyData.subsidiaryName}</span>
+                    <div>
+                      <p className="text-sm text-gray-600 mb-2">Title:</p>
+                      <div className="border-b border-gray-300 pb-3 min-h-[35px] flex items-end">
+                        <span className="text-base">Managing Director, {companyData.subsidiaryName}</span>
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-600 mb-2">Signature:</p>
-                    <div className="border-b border-gray-300 pb-3 min-h-[50px]"></div>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-600 mb-2">Date:</p>
-                    <div className="border-b border-gray-300 pb-3 min-h-[35px]"></div>
+                    <div>
+                      <p className="text-sm text-gray-600 mb-2">Signature:</p>
+                      <div className="border-b border-gray-300 pb-3 min-h-[50px]"></div>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600 mb-2">Date:</p>
+                      <div className="border-b border-gray-300 pb-3 min-h-[35px]"></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Page 4 Footer */}
+          {/* Page 4 Footer - Always at bottom */}
           <div className="mt-auto pt-8">
             <div 
               className="w-full h-2 mb-4"
