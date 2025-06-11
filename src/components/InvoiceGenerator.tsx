@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -60,19 +61,6 @@ interface LineItem {
   amount: number;
 }
 
-interface InvoiceData {
-  invoiceNumber: string;
-  invoiceDate: string;
-  dueDate: string;
-  billToName: string;
-  billToAddress: string;
-  billToCity: string;
-  billToCountry: string;
-  notes: string;
-  terms: string;
-  lineItems: LineItem[];
-}
-
 export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGeneratorProps) => {
   const [invoiceData, setInvoiceData] = useState({
     invoiceNumber: `INV-${Date.now()}`,
@@ -95,8 +83,6 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
       amount: 0
     }
   ]);
-
-  const [showPreview, setShowPreview] = useState(false);
 
   const addLineItem = () => {
     const newItem: LineItem = {
@@ -142,54 +128,43 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
 
   const handleDownloadPDF = async () => {
     try {
-      const fullInvoiceData = {
-        ...invoiceData,
-        lineItems
+      const previewInvoiceData = {
+        invoiceNumber: invoiceData.invoiceNumber,
+        items: lineItems.map(item => ({
+          description: item.description,
+          quantity: item.quantity,
+          price: item.rate,
+          total: item.amount
+        })),
+        subtotal: calculateSubtotal(),
+        tax: calculateTax(),
+        total: calculateTotal(),
+        notes: invoiceData.notes
       };
-      await generatePDF('invoice', companyData, fullInvoiceData);
+      await generatePDF('invoice', companyData, previewInvoiceData);
     } catch (error) {
       console.error('Error generating PDF:', error);
     }
   };
 
-  if (showPreview) {
-    // Transform lineItems to match InvoicePreview's expected format
-    const previewInvoiceData = {
-      invoiceNumber: invoiceData.invoiceNumber,
-      items: lineItems.map(item => ({
-        description: item.description,
-        quantity: item.quantity,
-        price: item.rate,
-        total: item.amount
-      })),
-      subtotal: calculateSubtotal(),
-      tax: calculateTax(),
-      total: calculateTotal(),
-      notes: invoiceData.notes
-    };
-
-    return (
-      <div className="space-y-6">
-        <div className="flex justify-between items-center">
-          <Button variant="outline" onClick={() => setShowPreview(false)}>
-            ← Back to Editor
-          </Button>
-          <Button onClick={handleDownloadPDF}>
-            <Download className="h-4 w-4 mr-2" />
-            Download PDF
-          </Button>
-        </div>
-        <InvoicePreview 
-          companyData={companyData} 
-          invoiceData={previewInvoiceData}
-          variablesData={variablesData}
-        />
-      </div>
-    );
-  }
+  // Transform lineItems to match InvoicePreview's expected format
+  const previewInvoiceData = {
+    invoiceNumber: invoiceData.invoiceNumber,
+    items: lineItems.map(item => ({
+      description: item.description,
+      quantity: item.quantity,
+      price: item.rate,
+      total: item.amount
+    })),
+    subtotal: calculateSubtotal(),
+    tax: calculateTax(),
+    total: calculateTotal(),
+    notes: invoiceData.notes
+  };
 
   return (
-    <div className="space-y-6">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Invoice Form */}
       <Card>
         <CardHeader>
           <CardTitle>AI Invoice Generator</CardTitle>
@@ -372,12 +347,22 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
           </div>
 
           <div className="flex justify-end">
-            <Button onClick={() => setShowPreview(true)}>
-              Preview Invoice
+            <Button onClick={handleDownloadPDF}>
+              <Download className="h-4 w-4 mr-2" />
+              Download PDF
             </Button>
           </div>
         </CardContent>
       </Card>
+
+      {/* Invoice Preview */}
+      <div className="lg:sticky lg:top-4">
+        <InvoicePreview 
+          companyData={companyData} 
+          invoiceData={previewInvoiceData}
+          variablesData={variablesData}
+        />
+      </div>
     </div>
   );
 };
