@@ -6,9 +6,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
-import { Plus, Trash2, Download } from "lucide-react";
+import { Plus, Trash2, Download, Wand2, Sparkles } from "lucide-react";
 import { InvoicePreview } from "./InvoicePreview";
 import { generatePDF } from "@/utils/pdfGenerator";
+import { useToast } from "@/hooks/use-toast";
 
 interface CompanyData {
   logo: string;
@@ -84,6 +85,10 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
     }
   ]);
 
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const { toast } = useToast();
+
   const addLineItem = () => {
     const newItem: LineItem = {
       id: Date.now().toString(),
@@ -124,6 +129,97 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
 
   const calculateTotal = () => {
     return calculateSubtotal() + calculateTax();
+  };
+
+  const handleAIGenerate = async () => {
+    if (!aiPrompt.trim()) {
+      toast({
+        title: "Error",
+        description: "Please enter a description for what you want to invoice.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    setIsGenerating(true);
+    
+    try {
+      // Simulate AI generation with predefined responses based on common prompts
+      const responses = {
+        'consulting': {
+          items: [
+            { description: 'Business Consulting Services', quantity: 20, rate: 150 },
+            { description: 'Strategy Development', quantity: 10, rate: 200 },
+            { description: 'Implementation Support', quantity: 15, rate: 120 }
+          ],
+          notes: 'Thank you for choosing our consulting services. All work has been completed according to the agreed specifications.'
+        },
+        'software': {
+          items: [
+            { description: 'Software Development', quantity: 40, rate: 100 },
+            { description: 'Testing & QA', quantity: 10, rate: 80 },
+            { description: 'Deployment & Setup', quantity: 5, rate: 120 }
+          ],
+          notes: 'Software development project completed successfully with all deliverables met.'
+        },
+        'design': {
+          items: [
+            { description: 'UI/UX Design Services', quantity: 25, rate: 90 },
+            { description: 'Brand Identity Package', quantity: 1, rate: 500 },
+            { description: 'Design Revisions', quantity: 5, rate: 75 }
+          ],
+          notes: 'Design work completed with client approval on all deliverables.'
+        },
+        'marketing': {
+          items: [
+            { description: 'Digital Marketing Campaign', quantity: 30, rate: 80 },
+            { description: 'Content Creation', quantity: 20, rate: 60 },
+            { description: 'Analytics & Reporting', quantity: 8, rate: 100 }
+          ],
+          notes: 'Marketing campaign successfully executed with measurable results delivered.'
+        }
+      };
+
+      // Simple keyword matching for AI simulation
+      const prompt = aiPrompt.toLowerCase();
+      let selectedResponse = responses['consulting']; // default
+
+      if (prompt.includes('software') || prompt.includes('development') || prompt.includes('coding')) {
+        selectedResponse = responses['software'];
+      } else if (prompt.includes('design') || prompt.includes('ui') || prompt.includes('ux')) {
+        selectedResponse = responses['design'];
+      } else if (prompt.includes('marketing') || prompt.includes('campaign') || prompt.includes('advertising')) {
+        selectedResponse = responses['marketing'];
+      }
+
+      // Generate new line items
+      const newItems = selectedResponse.items.map((item, index) => ({
+        id: Date.now() + index,
+        description: item.description,
+        quantity: item.quantity,
+        rate: item.rate,
+        amount: item.quantity * item.rate
+      }));
+
+      setLineItems(newItems);
+      setInvoiceData(prev => ({
+        ...prev,
+        notes: selectedResponse.notes
+      }));
+
+      toast({
+        title: "Success",
+        description: "Invoice content generated successfully!",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to generate content. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   const handleDownloadPDF = async () => {
@@ -167,10 +263,41 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
       {/* Invoice Form */}
       <Card>
         <CardHeader>
-          <CardTitle>AI Invoice Generator</CardTitle>
-          <CardDescription>Create professional invoices with detailed product information</CardDescription>
+          <CardTitle className="flex items-center gap-2">
+            <Sparkles className="h-5 w-5" />
+            AI Invoice Generator
+          </CardTitle>
+          <CardDescription>Create professional invoices with AI assistance and detailed product information</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
+          {/* AI Prompt Section */}
+          <Card className="border-dashed border-2 border-primary/20 bg-primary/5">
+            <CardContent className="pt-6">
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <Wand2 className="h-4 w-4 text-primary" />
+                  <Label className="text-sm font-medium">AI Invoice Assistant</Label>
+                </div>
+                <Textarea
+                  placeholder="Describe what you're invoicing for... (e.g., 'Consulting services for Q4 2024', 'Software development project', 'Design work for website redesign')"
+                  value={aiPrompt}
+                  onChange={(e) => setAiPrompt(e.target.value)}
+                  className="min-h-[80px]"
+                />
+                <Button 
+                  onClick={handleAIGenerate} 
+                  disabled={isGenerating || !aiPrompt.trim()}
+                  className="w-full"
+                >
+                  <Wand2 className="h-4 w-4 mr-2" />
+                  {isGenerating ? 'Generating...' : 'Generate Invoice Content'}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Separator />
+
           {/* Invoice Details */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
