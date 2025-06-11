@@ -33,7 +33,7 @@ const Index = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-foreground mb-2">Document Generator</h1>
+          <h1 className="text-4xl font-bold text-foreground mb-2">Chenapan</h1>
           <p className="text-muted-foreground">Generate professional documents and invoices with ease</p>
         </div>
 
