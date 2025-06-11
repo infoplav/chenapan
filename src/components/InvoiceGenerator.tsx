@@ -57,6 +57,8 @@ interface InvoiceGeneratorProps {
 interface LineItem {
   id: string;
   description: string;
+  subdescription?: string;
+  refNumber?: string;
   quantity: number;
   rate: number;
   amount: number;
@@ -79,6 +81,8 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
     {
       id: '1',
       description: '',
+      subdescription: '',
+      refNumber: '',
       quantity: 1,
       rate: 0,
       amount: 0
@@ -93,6 +97,8 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
     const newItem: LineItem = {
       id: Date.now().toString(),
       description: '',
+      subdescription: '',
+      refNumber: '',
       quantity: 1,
       rate: 0,
       amount: 0
@@ -148,33 +154,33 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
       const responses = {
         'consulting': {
           items: [
-            { description: 'Business Consulting Services', quantity: 20, rate: 150 },
-            { description: 'Strategy Development', quantity: 10, rate: 200 },
-            { description: 'Implementation Support', quantity: 15, rate: 120 }
+            { description: 'Business Consulting Services', subdescription: 'Strategic planning and market analysis', refNumber: 'CONS-001', quantity: 20, rate: 150 },
+            { description: 'Strategy Development', subdescription: 'Long-term business strategy formulation', refNumber: 'STRAT-002', quantity: 10, rate: 200 },
+            { description: 'Implementation Support', subdescription: 'Ongoing implementation guidance', refNumber: 'IMPL-003', quantity: 15, rate: 120 }
           ],
           notes: 'Thank you for choosing our consulting services. All work has been completed according to the agreed specifications.'
         },
         'software': {
           items: [
-            { description: 'Software Development', quantity: 40, rate: 100 },
-            { description: 'Testing & QA', quantity: 10, rate: 80 },
-            { description: 'Deployment & Setup', quantity: 5, rate: 120 }
+            { description: 'Software Development', subdescription: 'Custom application development', refNumber: 'DEV-001', quantity: 40, rate: 100 },
+            { description: 'Testing & QA', subdescription: 'Comprehensive testing and quality assurance', refNumber: 'QA-002', quantity: 10, rate: 80 },
+            { description: 'Deployment & Setup', subdescription: 'Production deployment and configuration', refNumber: 'DEPLOY-003', quantity: 5, rate: 120 }
           ],
           notes: 'Software development project completed successfully with all deliverables met.'
         },
         'design': {
           items: [
-            { description: 'UI/UX Design Services', quantity: 25, rate: 90 },
-            { description: 'Brand Identity Package', quantity: 1, rate: 500 },
-            { description: 'Design Revisions', quantity: 5, rate: 75 }
+            { description: 'UI/UX Design Services', subdescription: 'User interface and experience design', refNumber: 'UI-001', quantity: 25, rate: 90 },
+            { description: 'Brand Identity Package', subdescription: 'Complete brand identity and guidelines', refNumber: 'BRAND-002', quantity: 1, rate: 500 },
+            { description: 'Design Revisions', subdescription: 'Client-requested design modifications', refNumber: 'REV-003', quantity: 5, rate: 75 }
           ],
           notes: 'Design work completed with client approval on all deliverables.'
         },
         'marketing': {
           items: [
-            { description: 'Digital Marketing Campaign', quantity: 30, rate: 80 },
-            { description: 'Content Creation', quantity: 20, rate: 60 },
-            { description: 'Analytics & Reporting', quantity: 8, rate: 100 }
+            { description: 'Digital Marketing Campaign', subdescription: 'Multi-platform digital marketing strategy', refNumber: 'MARK-001', quantity: 30, rate: 80 },
+            { description: 'Content Creation', subdescription: 'Blog posts, social media, and web content', refNumber: 'CONT-002', quantity: 20, rate: 60 },
+            { description: 'Analytics & Reporting', subdescription: 'Performance tracking and detailed reports', refNumber: 'ANAL-003', quantity: 8, rate: 100 }
           ],
           notes: 'Marketing campaign successfully executed with measurable results delivered.'
         }
@@ -194,8 +200,10 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
 
       // Generate new line items
       const newItems = selectedResponse.items.map((item, index) => ({
-        id: Date.now() + index,
+        id: (Date.now() + index).toString(),
         description: item.description,
+        subdescription: item.subdescription,
+        refNumber: item.refNumber,
         quantity: item.quantity,
         rate: item.rate,
         amount: item.quantity * item.rate
@@ -228,6 +236,8 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
         invoiceNumber: invoiceData.invoiceNumber,
         items: lineItems.map(item => ({
           description: item.description,
+          subdescription: item.subdescription,
+          refNumber: item.refNumber,
           quantity: item.quantity,
           price: item.rate,
           total: item.amount
@@ -248,6 +258,8 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
     invoiceNumber: invoiceData.invoiceNumber,
     items: lineItems.map(item => ({
       description: item.description,
+      subdescription: item.subdescription,
+      refNumber: item.refNumber,
       quantity: item.quantity,
       price: item.rate,
       total: item.amount
@@ -381,51 +393,72 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
               </Button>
             </div>
             
-            <div className="space-y-3">
+            <div className="space-y-4">
               {lineItems.map((item) => (
-                <div key={item.id} className="grid grid-cols-12 gap-3 items-end">
-                  <div className="col-span-5">
-                    <Label>Description</Label>
-                    <Input
-                      value={item.description}
-                      onChange={(e) => updateLineItem(item.id, 'description', e.target.value)}
-                      placeholder="Item description"
-                    />
+                <div key={item.id} className="border rounded-lg p-4 space-y-3">
+                  <div className="grid grid-cols-12 gap-3 items-end">
+                    <div className="col-span-4">
+                      <Label>Description</Label>
+                      <Input
+                        value={item.description}
+                        onChange={(e) => updateLineItem(item.id, 'description', e.target.value)}
+                        placeholder="Item description"
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <Label>Quantity</Label>
+                      <Input
+                        type="number"
+                        value={item.quantity}
+                        onChange={(e) => updateLineItem(item.id, 'quantity', parseFloat(e.target.value) || 0)}
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <Label>Rate</Label>
+                      <Input
+                        type="number"
+                        step="0.01"
+                        value={item.rate}
+                        onChange={(e) => updateLineItem(item.id, 'rate', parseFloat(e.target.value) || 0)}
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <Label>Amount</Label>
+                      <Input
+                        value={item.amount.toFixed(2)}
+                        readOnly
+                        className="bg-muted"
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => removeLineItem(item.id)}
+                        disabled={lineItems.length === 1}
+                        className="w-full"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </div>
-                  <div className="col-span-2">
-                    <Label>Quantity</Label>
-                    <Input
-                      type="number"
-                      value={item.quantity}
-                      onChange={(e) => updateLineItem(item.id, 'quantity', parseFloat(e.target.value) || 0)}
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <Label>Rate</Label>
-                    <Input
-                      type="number"
-                      step="0.01"
-                      value={item.rate}
-                      onChange={(e) => updateLineItem(item.id, 'rate', parseFloat(e.target.value) || 0)}
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <Label>Amount</Label>
-                    <Input
-                      value={item.amount.toFixed(2)}
-                      readOnly
-                      className="bg-muted"
-                    />
-                  </div>
-                  <div className="col-span-1">
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      onClick={() => removeLineItem(item.id)}
-                      disabled={lineItems.length === 1}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                      <Label>Sub-description (Optional)</Label>
+                      <Input
+                        value={item.subdescription || ''}
+                        onChange={(e) => updateLineItem(item.id, 'subdescription', e.target.value)}
+                        placeholder="Additional details..."
+                      />
+                    </div>
+                    <div>
+                      <Label>Reference Number (Optional)</Label>
+                      <Input
+                        value={item.refNumber || ''}
+                        onChange={(e) => updateLineItem(item.id, 'refNumber', e.target.value)}
+                        placeholder="REF-001"
+                      />
+                    </div>
                   </div>
                 </div>
               ))}
