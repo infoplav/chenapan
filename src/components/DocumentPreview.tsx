@@ -1,3 +1,4 @@
+
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -139,9 +140,8 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
               className="w-full h-2 mb-4"
               style={{ backgroundColor: getFooterColor() }}
             ></div>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-center items-center">
               <p className="text-base text-gray-500 font-medium">{getFooterText()}</p>
-              <p className="text-base text-gray-400">1/4</p>
             </div>
           </div>
         </div>
@@ -196,9 +196,8 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
               className="w-full h-2 mb-4"
               style={{ backgroundColor: getFooterColor() }}
             ></div>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-center items-center">
               <p className="text-base text-gray-500 font-medium">{getFooterText()}</p>
-              <p className="text-base text-gray-400">2/4</p>
             </div>
           </div>
         </div>
@@ -267,9 +266,8 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
               className="w-full h-2 mb-4"
               style={{ backgroundColor: getFooterColor() }}
             ></div>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-center items-center">
               <p className="text-base text-gray-500 font-medium">{getFooterText()}</p>
-              <p className="text-base text-gray-400">3/4</p>
             </div>
           </div>
         </div>
@@ -352,9 +350,8 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
               className="w-full h-2 mb-4"
               style={{ backgroundColor: getFooterColor() }}
             ></div>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-center items-center">
               <p className="text-base text-gray-500 font-medium">{getFooterText()}</p>
-              <p className="text-base text-gray-400">4/4</p>
             </div>
           </div>
         </div>
