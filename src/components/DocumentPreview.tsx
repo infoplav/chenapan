@@ -200,33 +200,103 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   };
 
   const renderBOD = () => (
-    <div className="space-y-5 p-12 bg-white text-base min-h-full flex flex-col">
-      <div className="text-center pb-5 border-b border-gray-100">
-        {companyData.logo && (
-          <div className="flex justify-center mb-4">
+    <div className="space-y-4 p-8 bg-white text-base min-h-full flex flex-col">
+      {/* Professional Header with Logo Left, Company Info Right */}
+      <div className="flex justify-between items-start pb-4 border-b border-gray-200">
+        {/* Left side - Logo and Company Letterhead */}
+        <div className="flex items-center space-x-4">
+          {companyData.logo && (
             <img src={companyData.logo} alt="Company Logo" className="h-12 object-contain" />
+          )}
+          <div>
+            <div className="text-xs text-gray-400 uppercase tracking-wider">
+              {variablesData?.companyLetterhead || 'Company Letterhead'}
+            </div>
           </div>
-        )}
-        <h1 className="text-2xl font-medium text-gray-900 mb-3">
-          {getDocumentTitle("BOARD OF DIRECTORS RESOLUTION")}
-        </h1>
-        <p className="text-base text-gray-500">{currentDate}</p>
-      </div>
-      
-      <div className="space-y-5 flex-grow">
-        <p className="text-base">
-          <strong>RESOLVED</strong>, that the Board of Directors of <strong>{companyData.hqCompanyName}</strong> 
-          hereby authorizes the following actions:
-        </p>
-        
-        <div className="p-4 border border-gray-100 rounded">
-          <h3 className="font-medium text-base mb-3">AUTHORIZATION</h3>
-          <p className="text-base text-gray-600 leading-relaxed">
-            {documentData.authorizationDetails || `The Board authorizes ${companyData.hqCeoName}, CEO, to enter into agreements 
-            with ${companyData.subsidiaryName} under the management of ${companyData.generalManagerName}.`}
-          </p>
         </div>
 
+        {/* Right side - Company Information */}
+        <div className="text-right space-y-1">
+          <h2 className="text-lg font-semibold text-gray-900">{companyData.hqCompanyName}</h2>
+          <p className="text-sm text-gray-600">Group Legal Department / Office of the CEO</p>
+          <p className="text-sm text-gray-600">{variablesData?.companyAddress || '[Address]'}</p>
+          <p className="text-sm text-gray-600">{variablesData?.companyCityStateZip || '[City, Country]'}</p>
+        </div>
+      </div>
+
+      {/* Date and Confidential Header */}
+      <div className="space-y-3">
+        <div className="text-right">
+          <p className="text-base text-gray-700">{currentDate}</p>
+        </div>
+
+        <div className="text-center">
+          <p className="text-lg font-bold text-red-600 tracking-wider">STRICTLY CONFIDENTIAL</p>
+        </div>
+
+        {/* Recipient Information */}
+        <div className="space-y-2">
+          <p className="text-base text-gray-900">
+            <span className="font-semibold">To the attention of:</span> {documentData.recipientName || `Mr. ${companyData.generalManagerName}`}
+          </p>
+          <div className="pl-6 space-y-0.5 text-sm text-gray-600">
+            <p>Managing Director</p>
+            <p>{variablesData?.subsidiaryName || companyData.subsidiaryName}</p>
+            <p>{variablesData?.subsidiaryAddress || '[Address]'}</p>
+          </div>
+        </div>
+
+        <div className="pt-2">
+          <p className="text-base font-semibold text-gray-900">
+            <span className="text-gray-600">Subject:</span> Confidential Proposal for Nomination – Managing Director, {documentData.newEntityName || 'New European Holding S.A.'}
+          </p>
+        </div>
+      </div>
+
+      {/* Letter Content - Page 1 */}
+      <div className="space-y-4 flex-grow">
+        <p className="text-base text-gray-900">Dear Mr. {documentData.recipientLastName || companyData.generalManagerName?.split(' ').pop()},</p>
+        
+        <p className="text-base text-gray-700 leading-relaxed">
+          Further to confidential discussions at the highest level of the Group, we are pleased to inform you that you have been identified as the preferred candidate for nomination as Managing Director of {documentData.newEntityName || 'New European Holding S.A.'}, a newly established corporate entity currently under legal and administrative structuring. This entity is intended to play a strategic role in the Group's future development, investment platform, and cross-border governance consolidation.
+        </p>
+
+        <p className="text-base text-gray-700 leading-relaxed">
+          This letter constitutes a confidential proposal of nomination and does not form a binding appointment or employment agreement. The proposed role shall be considered in addition to your current responsibilities at {variablesData?.subsidiaryName || companyData.subsidiaryName}, subject to your acceptance and the completion of all necessary internal and regulatory formalities.
+        </p>
+
+        <p className="text-base text-gray-700 leading-relaxed">
+          This nomination comes as a recognition of your outstanding performance at {variablesData?.subsidiaryName || companyData.subsidiaryName} and is made with the clear understanding that it is an additional role to your current responsibilities as General Manager of {variablesData?.subsidiaryName || companyData.subsidiaryName}. This new responsibility will not replace or diminish your current position but is a testament to your ability to handle broader strategic initiatives for the Group.
+        </p>
+
+        {/* Page Break Indicator */}
+        <div className="pt-8 border-t border-gray-200 mt-8">
+          <p className="text-base text-gray-700 leading-relaxed">
+            Upon receipt of your formal acceptance, and following the official public disclosure of the holding company's creation, the Group will convene a dedicated meeting between yourself, the Chief Executive Officer, and the undersigned Group Legal Counsel. This meeting will serve to finalize:
+          </p>
+
+          <ul className="list-disc list-inside space-y-1 text-base text-gray-700 leading-relaxed ml-4 mt-3">
+            <li>The scope of responsibilities and authority associated with the role;</li>
+            <li>Terms of engagement including compensation, performance incentives, and indemnity;</li>
+            <li>Reporting lines, governance coordination, and compliance obligations.</li>
+          </ul>
+
+          <p className="text-base text-gray-700 leading-relaxed mt-4">
+            All related exchanges will be strictly governed by the terms of the Non-Disclosure Agreement already in force, and conducted via the encrypted communication channel designated for this project.
+          </p>
+
+          <p className="text-base text-gray-700 leading-relaxed">
+            You are reminded that this letter and its contents are strictly confidential and must not be disclosed to any third party, internal or external, without prior written consent from the Group.
+          </p>
+
+          <p className="text-base text-gray-700 leading-relaxed">
+            We thank you for your continued dedication and discretion, and hereby request your written confirmation of acceptance of this nomination. Your formal acceptance will initiate the post-disclosure transition and confirm your full engagement in this strategic assignment.
+          </p>
+
+          <p className="text-base text-gray-700 mt-6">Yours sincerely,</p>
+        </div>
+
+        {/* Custom Notes */}
         {documentData.customNotes && (
           <div className="pt-4 border-t border-gray-100">
             <h3 className="font-medium text-base mb-3">ADDITIONAL NOTES</h3>
@@ -235,22 +305,26 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </p>
           </div>
         )}
+      </div>
 
-        <div className="pt-5 border-t border-gray-100">
-          <div className="border-b border-gray-200 mb-3 pb-5 min-h-[44px] flex items-end">
-            {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="Signature" className="h-10" />
-            )}
-          </div>
-          <p className="font-medium text-base">{companyData.hqCeoName}, CEO</p>
-          <p className="text-base text-gray-500">Date: {currentDate}</p>
+      {/* Signature Section */}
+      <div className="pt-6 border-t border-gray-100 mt-8">
+        <div className="border-b border-gray-200 mb-4 pb-6 min-h-[50px] flex items-end">
+          {companyData.ceoSignature && (
+            <img src={companyData.ceoSignature} alt="CEO Signature" className="h-10" />
+          )}
+        </div>
+        <div className="space-y-1">
+          <p className="font-semibold text-base text-gray-900">{companyData.hqCeoName}</p>
+          <p className="text-base text-gray-600">Chief Executive Officer</p>
+          <p className="text-base text-gray-600">{companyData.hqCompanyName}</p>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="mt-auto pt-8">
+      <div className="mt-auto pt-4">
         <div 
-          className="w-full h-1 mb-4"
+          className="w-full h-1 mb-3"
           style={{ backgroundColor: getFooterColor() }}
         ></div>
         <div className="text-center">
@@ -603,3 +677,5 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
     </div>
   );
 };
+
+export default DocumentPreview;

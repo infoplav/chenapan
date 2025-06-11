@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,8 @@ interface VariablesData {
   subsidiaryCountry: string;
   companyAddress: string;
   companyCityStateZip: string;
+  companyLetterhead: string;
+  footerText: string;
 }
 
 interface DocumentType {
@@ -150,7 +153,39 @@ export const DocumentGenerator = ({ companyData, documentTypes, variablesData }:
               </>
             )}
 
-            {(selectedDocument === 'bod' || selectedDocument === 'payment-auth') && (
+            {selectedDocument === 'bod' && (
+              <>
+                <div>
+                  <Label htmlFor="recipientName">Recipient Full Name</Label>
+                  <Input
+                    id="recipientName"
+                    value={documentData.recipientName}
+                    onChange={(e) => setDocumentData({ ...documentData, recipientName: e.target.value })}
+                    placeholder="Mr. John Smith"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="recipientLastName">Recipient Last Name</Label>
+                  <Input
+                    id="recipientLastName"
+                    value={documentData.recipientLastName}
+                    onChange={(e) => setDocumentData({ ...documentData, recipientLastName: e.target.value })}
+                    placeholder="Smith"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="newEntityName">New Entity Name</Label>
+                  <Input
+                    id="newEntityName"
+                    value={documentData.newEntityName || 'New European Holding S.A.'}
+                    onChange={(e) => setDocumentData({ ...documentData, newEntityName: e.target.value })}
+                    placeholder="New European Holding S.A."
+                  />
+                </div>
+              </>
+            )}
+
+            {selectedDocument === 'payment-auth' && (
               <div>
                 <Label htmlFor="authorizationDetails">Authorization Details</Label>
                 <Textarea
