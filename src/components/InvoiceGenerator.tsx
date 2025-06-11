@@ -1,14 +1,13 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Download, Wand2, Trash2 } from "lucide-react";
-import { InvoicePreview } from "@/components/InvoicePreview";
+import { Textarea } from "@/components/ui/textarea";
+import { Separator } from "@/components/ui/separator";
+import { Plus, Trash2, Download } from "lucide-react";
+import { InvoicePreview } from "./InvoicePreview";
 import { generatePDF } from "@/utils/pdfGenerator";
-import { useToast } from "@/hooks/use-toast";
 
 interface CompanyData {
   logo: string;
@@ -18,290 +17,333 @@ interface CompanyData {
   generalManagerName: string;
   ceoSignature: string;
   brandColor: string;
-  invoiceLogo?: string;
-  lawFirmLogo?: string;
-  lawFirmColor?: string;
+  invoiceLogo: string;
+  lawFirmLogo: string;
+  lawFirmColor: string;
+  subsidiaryAddress: string;
+  subsidiaryCity: string;
+  subsidiaryCountry: string;
+  managerPosition: string;
 }
 
-interface InvoiceItem {
-  description: string;
-  subdescription?: string;
-  refNumber?: string;
-  quantity: number;
-  price: number;
-  total: number;
+interface VariablesData {
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  swiftBicCode: string;
+  managerPosition: string;
+  subsidiaryName: string;
+  subsidiaryAddress: string;
+  subsidiaryCity: string;
+  subsidiaryCountry: string;
+  companyAddress: string;
+  companyCityStateZip: string;
+  companyLetterhead: string;
+  footerText: string;
+  invoiceLineColor: string;
+  invoiceFromName: string;
+  invoiceFromAddress: string;
+  invoiceFromCity: string;
+  invoiceFromCountry: string;
 }
 
 interface InvoiceGeneratorProps {
   companyData: CompanyData;
+  variablesData: VariablesData;
 }
 
-export const InvoiceGenerator = ({ companyData }: InvoiceGeneratorProps) => {
-  const [prompt, setPrompt] = useState("");
-  const [invoiceData, setInvoiceData] = useState<{
-    invoiceNumber: string;
-    items: InvoiceItem[];
-    subtotal: number;
-    tax: number;
-    total: number;
-    notes: string;
-  }>({
+interface LineItem {
+  id: string;
+  description: string;
+  quantity: number;
+  rate: number;
+  amount: number;
+}
+
+export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGeneratorProps) => {
+  const [invoiceData, setInvoiceData] = useState({
     invoiceNumber: `INV-${Date.now()}`,
-    items: [],
-    subtotal: 0,
-    tax: 0,
-    total: 0,
-    notes: ""
+    invoiceDate: new Date().toISOString().split('T')[0],
+    dueDate: '',
+    billToName: '',
+    billToAddress: '',
+    billToCity: '',
+    billToCountry: '',
+    notes: '',
+    terms: 'Payment is due within 30 days of invoice date.'
   });
-  const [isGenerating, setIsGenerating] = useState(false);
-  const { toast } = useToast();
 
-  const generateInvoiceFromPrompt = async () => {
-    if (!prompt.trim()) {
-      toast({
-        title: "Error",
-        description: "Please enter a prompt describing the invoice.",
-        variant: "destructive"
-      });
-      return;
-    }
-
-    setIsGenerating(true);
-    
-    // Simulate AI generation - in a real app, you'd call OpenAI API here
-    setTimeout(() => {
-      const mockItems: InvoiceItem[] = [
-        {
-          description: "Professional Consulting Services",
-          subdescription: "Strategic business analysis and recommendations",
-          refNumber: "REF-001",
-          quantity: 1,
-          price: 5000.00,
-          total: 5000.00
-        },
-        {
-          description: "Technical Implementation",
-          subdescription: "System architecture and deployment services",
-          refNumber: "REF-002",
-          quantity: 2,
-          price: 2500.00,
-          total: 5000.00
-        }
-      ];
-
-      const subtotal = mockItems.reduce((sum, item) => sum + item.total, 0);
-      const tax = subtotal * 0.1; // 10% tax
-      const total = subtotal + tax;
-
-      setInvoiceData({
-        invoiceNumber: `INV-${Date.now()}`,
-        items: mockItems,
-        subtotal,
-        tax,
-        total,
-        notes: "Payment due within 30 days. Thank you for your business."
-      });
-
-      setIsGenerating(false);
-      toast({
-        title: "Success",
-        description: "Invoice generated successfully!",
-      });
-    }, 2000);
-  };
-
-  const handleGeneratePDF = async () => {
-    try {
-      await generatePDF('invoice', companyData, invoiceData);
-      toast({
-        title: "Success",
-        description: "Invoice PDF generated successfully!",
-      });
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to generate PDF. Please try again.",
-        variant: "destructive"
-      });
-    }
-  };
-
-  const addManualItem = () => {
-    const newItem: InvoiceItem = {
-      description: "New Service",
-      subdescription: "",
-      refNumber: "",
+  const [lineItems, setLineItems] = useState<LineItem[]>([
+    {
+      id: '1',
+      description: '',
       quantity: 1,
-      price: 0,
-      total: 0
-    };
-    setInvoiceData({
-      ...invoiceData,
-      items: [...invoiceData.items, newItem]
-    });
-  };
-
-  const updateItem = (index: number, field: keyof InvoiceItem, value: string | number) => {
-    const updatedItems = [...invoiceData.items];
-    updatedItems[index] = { ...updatedItems[index], [field]: value };
-    
-    if (field === 'quantity' || field === 'price') {
-      updatedItems[index].total = updatedItems[index].quantity * updatedItems[index].price;
+      rate: 0,
+      amount: 0
     }
+  ]);
 
-    const subtotal = updatedItems.reduce((sum, item) => sum + item.total, 0);
-    const tax = subtotal * 0.1;
-    const total = subtotal + tax;
+  const [showPreview, setShowPreview] = useState(false);
 
-    setInvoiceData({
-      ...invoiceData,
-      items: updatedItems,
-      subtotal,
-      tax,
-      total
-    });
+  const addLineItem = () => {
+    const newItem: LineItem = {
+      id: Date.now().toString(),
+      description: '',
+      quantity: 1,
+      rate: 0,
+      amount: 0
+    };
+    setLineItems([...lineItems, newItem]);
   };
 
-  const removeItem = (index: number) => {
-    const updatedItems = invoiceData.items.filter((_, i) => i !== index);
-    const subtotal = updatedItems.reduce((sum, item) => sum + item.total, 0);
-    const tax = subtotal * 0.1;
-    const total = subtotal + tax;
-
-    setInvoiceData({
-      ...invoiceData,
-      items: updatedItems,
-      subtotal,
-      tax,
-      total
-    });
+  const removeLineItem = (id: string) => {
+    if (lineItems.length > 1) {
+      setLineItems(lineItems.filter(item => item.id !== id));
+    }
   };
+
+  const updateLineItem = (id: string, field: keyof LineItem, value: string | number) => {
+    setLineItems(lineItems.map(item => {
+      if (item.id === id) {
+        const updatedItem = { ...item, [field]: value };
+        if (field === 'quantity' || field === 'rate') {
+          updatedItem.amount = updatedItem.quantity * updatedItem.rate;
+        }
+        return updatedItem;
+      }
+      return item;
+    }));
+  };
+
+  const calculateSubtotal = () => {
+    return lineItems.reduce((sum, item) => sum + item.amount, 0);
+  };
+
+  const calculateTax = () => {
+    return calculateSubtotal() * 0.1; // 10% tax
+  };
+
+  const calculateTotal = () => {
+    return calculateSubtotal() + calculateTax();
+  };
+
+  const handleDownloadPDF = async () => {
+    try {
+      await generatePDF('invoice', companyData, { ...invoiceData, lineItems });
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+    }
+  };
+
+  if (showPreview) {
+    return (
+      <div className="space-y-6">
+        <div className="flex justify-between items-center">
+          <Button variant="outline" onClick={() => setShowPreview(false)}>
+            ← Back to Editor
+          </Button>
+          <Button onClick={handleDownloadPDF}>
+            <Download className="h-4 w-4 mr-2" />
+            Download PDF
+          </Button>
+        </div>
+        <InvoicePreview 
+          companyData={companyData} 
+          invoiceData={{...invoiceData, lineItems}}
+          variablesData={variablesData}
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Invoice Generator</CardTitle>
-          <CardDescription>Generate invoices with detailed product information</CardDescription>
+          <CardTitle>AI Invoice Generator</CardTitle>
+          <CardDescription>Create professional invoices with detailed product information</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="prompt">AI Prompt</Label>
-            <Textarea
-              id="prompt"
-              placeholder="Describe the services or products for this invoice (e.g., 'Generate an invoice for web development services, 40 hours at $125/hour, plus hosting setup')"
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              rows={4}
-            />
-            <Button 
-              onClick={generateInvoiceFromPrompt} 
-              disabled={isGenerating}
-              className="w-full"
-            >
-              {isGenerating ? (
-                <>Generating...</>
-              ) : (
-                <>
-                  <Wand2 className="h-4 w-4 mr-2" />
-                  Generate with AI
-                </>
-              )}
-            </Button>
+        <CardContent className="space-y-6">
+          {/* Invoice Details */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <Label htmlFor="invoiceNumber">Invoice Number</Label>
+              <Input
+                id="invoiceNumber"
+                value={invoiceData.invoiceNumber}
+                onChange={(e) => setInvoiceData({...invoiceData, invoiceNumber: e.target.value})}
+              />
+            </div>
+            <div>
+              <Label htmlFor="invoiceDate">Invoice Date</Label>
+              <Input
+                id="invoiceDate"
+                type="date"
+                value={invoiceData.invoiceDate}
+                onChange={(e) => setInvoiceData({...invoiceData, invoiceDate: e.target.value})}
+              />
+            </div>
+            <div>
+              <Label htmlFor="dueDate">Due Date</Label>
+              <Input
+                id="dueDate"
+                type="date"
+                value={invoiceData.dueDate}
+                onChange={(e) => setInvoiceData({...invoiceData, dueDate: e.target.value})}
+              />
+            </div>
           </div>
 
-          <div className="border-t pt-4">
-            <h3 className="font-medium mb-4">Manual Items</h3>
-            <div className="space-y-4">
-              {invoiceData.items.map((item, index) => (
-                <div key={index} className="space-y-2 p-4 border rounded-lg">
-                  <div className="flex justify-between items-center">
-                    <h4 className="font-medium text-sm">Item {index + 1}</h4>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => removeItem(index)}
-                      className="text-red-500 hover:text-red-700"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+          <Separator />
+
+          {/* Bill To */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Bill To</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="billToName">Name/Company</Label>
+                <Input
+                  id="billToName"
+                  value={invoiceData.billToName}
+                  onChange={(e) => setInvoiceData({...invoiceData, billToName: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label htmlFor="billToAddress">Address</Label>
+                <Input
+                  id="billToAddress"
+                  value={invoiceData.billToAddress}
+                  onChange={(e) => setInvoiceData({...invoiceData, billToAddress: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label htmlFor="billToCity">City</Label>
+                <Input
+                  id="billToCity"
+                  value={invoiceData.billToCity}
+                  onChange={(e) => setInvoiceData({...invoiceData, billToCity: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label htmlFor="billToCountry">Country</Label>
+                <Input
+                  id="billToCountry"
+                  value={invoiceData.billToCountry}
+                  onChange={(e) => setInvoiceData({...invoiceData, billToCountry: e.target.value})}
+                />
+              </div>
+            </div>
+          </div>
+
+          <Separator />
+
+          {/* Line Items */}
+          <div>
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-lg font-semibold">Line Items</h3>
+              <Button onClick={addLineItem}>
+                <Plus className="h-4 w-4 mr-2" />
+                Add Item
+              </Button>
+            </div>
+            
+            <div className="space-y-3">
+              {lineItems.map((item) => (
+                <div key={item.id} className="grid grid-cols-12 gap-3 items-end">
+                  <div className="col-span-5">
+                    <Label>Description</Label>
+                    <Input
+                      value={item.description}
+                      onChange={(e) => updateLineItem(item.id, 'description', e.target.value)}
+                      placeholder="Item description"
+                    />
                   </div>
-                  <Input
-                    placeholder="Description"
-                    value={item.description}
-                    onChange={(e) => updateItem(index, 'description', e.target.value)}
-                  />
-                  <Input
-                    placeholder="Subdescription (optional)"
-                    value={item.subdescription || ""}
-                    onChange={(e) => updateItem(index, 'subdescription', e.target.value)}
-                  />
-                  <Input
-                    placeholder="Reference Number (optional)"
-                    value={item.refNumber || ""}
-                    onChange={(e) => updateItem(index, 'refNumber', e.target.value)}
-                  />
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="col-span-2">
+                    <Label>Quantity</Label>
                     <Input
                       type="number"
-                      placeholder="Qty"
                       value={item.quantity}
-                      onChange={(e) => updateItem(index, 'quantity', Number(e.target.value))}
+                      onChange={(e) => updateLineItem(item.id, 'quantity', parseFloat(e.target.value) || 0)}
                     />
+                  </div>
+                  <div className="col-span-2">
+                    <Label>Rate</Label>
                     <Input
                       type="number"
-                      placeholder="Price"
-                      value={item.price}
-                      onChange={(e) => updateItem(index, 'price', Number(e.target.value))}
+                      step="0.01"
+                      value={item.rate}
+                      onChange={(e) => updateLineItem(item.id, 'rate', parseFloat(e.target.value) || 0)}
                     />
+                  </div>
+                  <div className="col-span-2">
+                    <Label>Amount</Label>
                     <Input
-                      type="number"
-                      placeholder="Total"
-                      value={item.total}
+                      value={item.amount.toFixed(2)}
                       readOnly
                       className="bg-muted"
                     />
                   </div>
+                  <div className="col-span-1">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => removeLineItem(item.id)}
+                      disabled={lineItems.length === 1}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </div>
               ))}
-              <Button variant="outline" onClick={addManualItem} className="w-full">
-                Add Item
-              </Button>
+            </div>
+
+            {/* Totals */}
+            <div className="mt-6 space-y-2 max-w-md ml-auto">
+              <div className="flex justify-between">
+                <span>Subtotal:</span>
+                <span>${calculateSubtotal().toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Tax (10%):</span>
+                <span>${calculateTax().toFixed(2)}</span>
+              </div>
+              <Separator />
+              <div className="flex justify-between font-semibold">
+                <span>Total:</span>
+                <span>${calculateTotal().toFixed(2)}</span>
+              </div>
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="notes">Notes</Label>
-            <Textarea
-              id="notes"
-              placeholder="Additional notes for the invoice"
-              value={invoiceData.notes}
-              onChange={(e) => setInvoiceData({ ...invoiceData, notes: e.target.value })}
-              rows={2}
-            />
+          <Separator />
+
+          {/* Notes and Terms */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <Label htmlFor="notes">Notes</Label>
+              <Textarea
+                id="notes"
+                value={invoiceData.notes}
+                onChange={(e) => setInvoiceData({...invoiceData, notes: e.target.value})}
+                placeholder="Additional notes..."
+              />
+            </div>
+            <div>
+              <Label htmlFor="terms">Terms & Conditions</Label>
+              <Textarea
+                id="terms"
+                value={invoiceData.terms}
+                onChange={(e) => setInvoiceData({...invoiceData, terms: e.target.value})}
+                placeholder="Payment terms..."
+              />
+            </div>
           </div>
 
-          <Button 
-            onClick={handleGeneratePDF} 
-            className="w-full" 
-            disabled={invoiceData.items.length === 0}
-          >
-            <Download className="h-4 w-4 mr-2" />
-            Generate PDF
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Invoice Preview</CardTitle>
-          <CardDescription>Live preview of your invoice</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <InvoicePreview 
-            companyData={companyData}
-            invoiceData={invoiceData}
-          />
+          <div className="flex justify-end">
+            <Button onClick={() => setShowPreview(true)}>
+              Preview Invoice
+            </Button>
+          </div>
         </CardContent>
       </Card>
     </div>
