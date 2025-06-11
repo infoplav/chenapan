@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Download, Wand2 } from "lucide-react";
+import { Download, Wand2, Trash2 } from "lucide-react";
 import { InvoicePreview } from "@/components/InvoicePreview";
 import { generatePDF } from "@/utils/pdfGenerator";
 import { useToast } from "@/hooks/use-toast";
@@ -18,10 +18,15 @@ interface CompanyData {
   generalManagerName: string;
   ceoSignature: string;
   brandColor: string;
+  invoiceLogo?: string;
+  lawFirmLogo?: string;
+  lawFirmColor?: string;
 }
 
 interface InvoiceItem {
   description: string;
+  subdescription?: string;
+  refNumber?: string;
   quantity: number;
   price: number;
   total: number;
@@ -68,12 +73,16 @@ export const InvoiceGenerator = ({ companyData }: InvoiceGeneratorProps) => {
       const mockItems: InvoiceItem[] = [
         {
           description: "Professional Consulting Services",
+          subdescription: "Strategic business analysis and recommendations",
+          refNumber: "REF-001",
           quantity: 1,
           price: 5000.00,
           total: 5000.00
         },
         {
           description: "Technical Implementation",
+          subdescription: "System architecture and deployment services",
+          refNumber: "REF-002",
           quantity: 2,
           price: 2500.00,
           total: 5000.00
@@ -120,6 +129,8 @@ export const InvoiceGenerator = ({ companyData }: InvoiceGeneratorProps) => {
   const addManualItem = () => {
     const newItem: InvoiceItem = {
       description: "New Service",
+      subdescription: "",
+      refNumber: "",
       quantity: 1,
       price: 0,
       total: 0
@@ -151,12 +162,27 @@ export const InvoiceGenerator = ({ companyData }: InvoiceGeneratorProps) => {
     });
   };
 
+  const removeItem = (index: number) => {
+    const updatedItems = invoiceData.items.filter((_, i) => i !== index);
+    const subtotal = updatedItems.reduce((sum, item) => sum + item.total, 0);
+    const tax = subtotal * 0.1;
+    const total = subtotal + tax;
+
+    setInvoiceData({
+      ...invoiceData,
+      items: updatedItems,
+      subtotal,
+      tax,
+      total
+    });
+  };
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <Card>
         <CardHeader>
           <CardTitle>Invoice Generator</CardTitle>
-          <CardDescription>Generate invoices from Vanguard to your subsidiary</CardDescription>
+          <CardDescription>Generate invoices with detailed product information</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
@@ -186,33 +212,56 @@ export const InvoiceGenerator = ({ companyData }: InvoiceGeneratorProps) => {
 
           <div className="border-t pt-4">
             <h3 className="font-medium mb-4">Manual Items</h3>
-            <div className="space-y-2">
+            <div className="space-y-4">
               {invoiceData.items.map((item, index) => (
-                <div key={index} className="grid grid-cols-4 gap-2 p-2 border rounded">
+                <div key={index} className="space-y-2 p-4 border rounded-lg">
+                  <div className="flex justify-between items-center">
+                    <h4 className="font-medium text-sm">Item {index + 1}</h4>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removeItem(index)}
+                      className="text-red-500 hover:text-red-700"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
                   <Input
                     placeholder="Description"
                     value={item.description}
                     onChange={(e) => updateItem(index, 'description', e.target.value)}
                   />
                   <Input
-                    type="number"
-                    placeholder="Qty"
-                    value={item.quantity}
-                    onChange={(e) => updateItem(index, 'quantity', Number(e.target.value))}
+                    placeholder="Subdescription (optional)"
+                    value={item.subdescription || ""}
+                    onChange={(e) => updateItem(index, 'subdescription', e.target.value)}
                   />
                   <Input
-                    type="number"
-                    placeholder="Price"
-                    value={item.price}
-                    onChange={(e) => updateItem(index, 'price', Number(e.target.value))}
+                    placeholder="Reference Number (optional)"
+                    value={item.refNumber || ""}
+                    onChange={(e) => updateItem(index, 'refNumber', e.target.value)}
                   />
-                  <Input
-                    type="number"
-                    placeholder="Total"
-                    value={item.total}
-                    readOnly
-                    className="bg-muted"
-                  />
+                  <div className="grid grid-cols-3 gap-2">
+                    <Input
+                      type="number"
+                      placeholder="Qty"
+                      value={item.quantity}
+                      onChange={(e) => updateItem(index, 'quantity', Number(e.target.value))}
+                    />
+                    <Input
+                      type="number"
+                      placeholder="Price"
+                      value={item.price}
+                      onChange={(e) => updateItem(index, 'price', Number(e.target.value))}
+                    />
+                    <Input
+                      type="number"
+                      placeholder="Total"
+                      value={item.total}
+                      readOnly
+                      className="bg-muted"
+                    />
+                  </div>
                 </div>
               ))}
               <Button variant="outline" onClick={addManualItem} className="w-full">

@@ -9,10 +9,15 @@ interface CompanyData {
   generalManagerName: string;
   ceoSignature: string;
   brandColor: string;
+  invoiceLogo?: string;
+  lawFirmLogo?: string;
+  lawFirmColor?: string;
 }
 
 interface InvoiceItem {
   description: string;
+  subdescription?: string;
+  refNumber?: string;
   quantity: number;
   price: number;
   total: number;
@@ -38,9 +43,15 @@ export const InvoicePreview = ({ companyData, invoiceData }: InvoicePreviewProps
 
   return (
     <div className="bg-white max-w-4xl mx-auto" id="invoice-preview">
-      {/* Simple Header */}
+      {/* Header with Invoice Logo */}
       <div className="text-right mb-8">
-        <h1 className="text-4xl font-light text-red-700 mb-2">Vanguard</h1>
+        {companyData.invoiceLogo ? (
+          <div className="flex justify-end mb-4">
+            <img src={companyData.invoiceLogo} alt="Invoice Logo" className="h-16 object-contain" />
+          </div>
+        ) : (
+          <h1 className="text-4xl font-light text-red-700 mb-2">Vanguard</h1>
+        )}
         <div className="w-16 h-0.5 bg-red-700 ml-auto mb-6"></div>
       </div>
 
@@ -79,7 +90,7 @@ export const InvoicePreview = ({ companyData, invoiceData }: InvoicePreviewProps
           </div>
         </div>
 
-        {/* Items Table - Clean and Simple */}
+        {/* Items Table with Enhanced Structure */}
         <div className="mb-8">
           <table className="w-full">
             <thead>
@@ -93,7 +104,17 @@ export const InvoicePreview = ({ companyData, invoiceData }: InvoicePreviewProps
             <tbody>
               {invoiceData.items.map((item, index) => (
                 <tr key={index} className="border-b border-gray-100">
-                  <td className="py-4 text-gray-700">{item.description}</td>
+                  <td className="py-4 text-gray-700">
+                    <div>
+                      <div className="font-medium">{item.description}</div>
+                      {item.subdescription && (
+                        <div className="text-sm text-gray-500 mt-1">{item.subdescription}</div>
+                      )}
+                      {item.refNumber && (
+                        <div className="text-xs text-gray-400 mt-1">Ref: {item.refNumber}</div>
+                      )}
+                    </div>
+                  </td>
                   <td className="py-4 text-center text-gray-700">{item.quantity}</td>
                   <td className="py-4 text-right text-gray-700">${item.price.toFixed(2)}</td>
                   <td className="py-4 text-right font-medium text-gray-800">${item.total.toFixed(2)}</td>

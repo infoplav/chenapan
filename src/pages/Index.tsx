@@ -16,7 +16,10 @@ const Index = () => {
     subsidiaryName: 'Subsidiary Ltd.',
     generalManagerName: 'Jane Doe',
     ceoSignature: '',
-    brandColor: '#2563eb'
+    brandColor: '#2563eb',
+    invoiceLogo: '',
+    lawFirmLogo: '',
+    lawFirmColor: '#1e40af'
   });
 
   const documentTypes = [
@@ -95,7 +98,7 @@ const Index = () => {
                   <Receipt className="h-5 w-5" />
                   AI Invoice Generator
                 </CardTitle>
-                <CardDescription>Generate invoices from Vanguard to Subsidiary with AI</CardDescription>
+                <CardDescription>Generate invoices with detailed product information and AI assistance</CardDescription>
               </CardHeader>
               <CardContent>
                 <Button 
