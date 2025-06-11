@@ -142,7 +142,7 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
 
   const handleDownloadPDF = async () => {
     try {
-      const fullInvoiceData: InvoiceData = {
+      const fullInvoiceData = {
         ...invoiceData,
         lineItems
       };
@@ -153,6 +153,21 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
   };
 
   if (showPreview) {
+    // Transform lineItems to match InvoicePreview's expected format
+    const previewInvoiceData = {
+      invoiceNumber: invoiceData.invoiceNumber,
+      items: lineItems.map(item => ({
+        description: item.description,
+        quantity: item.quantity,
+        price: item.rate,
+        total: item.amount
+      })),
+      subtotal: calculateSubtotal(),
+      tax: calculateTax(),
+      total: calculateTotal(),
+      notes: invoiceData.notes
+    };
+
     return (
       <div className="space-y-6">
         <div className="flex justify-between items-center">
@@ -166,7 +181,7 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
         </div>
         <InvoicePreview 
           companyData={companyData} 
-          invoiceData={{...invoiceData, lineItems}}
+          invoiceData={previewInvoiceData}
           variablesData={variablesData}
         />
       </div>
