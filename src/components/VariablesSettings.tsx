@@ -21,6 +21,11 @@ interface VariablesData {
   companyCityStateZip: string;
   companyLetterhead: string;
   footerText: string;
+  invoiceLineColor: string;
+  invoiceFromName: string;
+  invoiceFromAddress: string;
+  invoiceFromCity: string;
+  invoiceFromCountry: string;
 }
 
 interface VariablesSettingsProps {
@@ -171,8 +176,76 @@ export const VariablesSettings = ({ variablesData, setVariablesData }: Variables
           </CardContent>
         </Card>
 
+        {/* Invoice Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Invoice Settings</CardTitle>
+            <CardDescription>Invoice-specific configuration</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="invoiceLineColor">Invoice Line Color</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="invoiceLineColor"
+                  type="color"
+                  value={variablesData.invoiceLineColor}
+                  onChange={(e) => handleInputChange('invoiceLineColor', e.target.value)}
+                  className="w-20"
+                />
+                <Input
+                  value={variablesData.invoiceLineColor}
+                  onChange={(e) => handleInputChange('invoiceLineColor', e.target.value)}
+                  placeholder="#dc2626"
+                  className="flex-1"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="invoiceFromName">Invoice From - Company Name</Label>
+              <Input
+                id="invoiceFromName"
+                value={variablesData.invoiceFromName}
+                onChange={(e) => handleInputChange('invoiceFromName', e.target.value)}
+                placeholder="Enter company name for invoices"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="invoiceFromAddress">Invoice From - Address</Label>
+              <Input
+                id="invoiceFromAddress"
+                value={variablesData.invoiceFromAddress}
+                onChange={(e) => handleInputChange('invoiceFromAddress', e.target.value)}
+                placeholder="Enter invoice address"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="invoiceFromCity">Invoice From - City</Label>
+              <Input
+                id="invoiceFromCity"
+                value={variablesData.invoiceFromCity}
+                onChange={(e) => handleInputChange('invoiceFromCity', e.target.value)}
+                placeholder="Enter city"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="invoiceFromCountry">Invoice From - Country</Label>
+              <Input
+                id="invoiceFromCountry"
+                value={variablesData.invoiceFromCountry}
+                onChange={(e) => handleInputChange('invoiceFromCountry', e.target.value)}
+                placeholder="Enter country"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Document Customization */}
-        <Card className="lg:col-span-2">
+        <Card>
           <CardHeader>
             <CardTitle>Document Customization</CardTitle>
             <CardDescription>Customize document text and branding</CardDescription>

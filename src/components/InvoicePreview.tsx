@@ -14,6 +14,14 @@ interface CompanyData {
   lawFirmColor?: string;
 }
 
+interface VariablesData {
+  invoiceLineColor: string;
+  invoiceFromName: string;
+  invoiceFromAddress: string;
+  invoiceFromCity: string;
+  invoiceFromCountry: string;
+}
+
 interface InvoiceItem {
   description: string;
   subdescription?: string;
@@ -35,9 +43,10 @@ interface InvoiceData {
 interface InvoicePreviewProps {
   companyData: CompanyData;
   invoiceData: InvoiceData;
+  variablesData?: VariablesData;
 }
 
-export const InvoicePreview = ({ companyData, invoiceData }: InvoicePreviewProps) => {
+export const InvoicePreview = ({ companyData, invoiceData, variablesData }: InvoicePreviewProps) => {
   const currentDate = format(new Date(), 'MMMM dd, yyyy');
   const dueDate = format(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), 'MMMM dd, yyyy');
 
@@ -50,11 +59,11 @@ export const InvoicePreview = ({ companyData, invoiceData }: InvoicePreviewProps
             <img src={companyData.invoiceLogo} alt="Invoice Logo" className="h-20 object-contain" />
           </div>
         ) : (
-          <h1 className="text-5xl font-light text-red-700 mb-4">Vanguard</h1>
+          <h1 className="text-5xl font-light text-red-700 mb-4">{variablesData?.invoiceFromName || 'Vanguard'}</h1>
         )}
         <div 
-          className="w-20 h-0.5 ml-auto mb-8"
-          style={{ backgroundColor: companyData.lawFirmColor || '#dc2626' }}
+          className="w-20 h-1 ml-auto mb-8"
+          style={{ backgroundColor: variablesData?.invoiceLineColor || '#dc2626' }}
         ></div>
       </div>
 
@@ -75,10 +84,10 @@ export const InvoicePreview = ({ companyData, invoiceData }: InvoicePreviewProps
         <div>
           <h3 className="text-base font-semibold text-gray-800 mb-4 uppercase tracking-wide">From</h3>
           <div className="text-base text-gray-700 space-y-2">
-            <p className="font-medium text-lg">Vanguard</p>
-            <p>100 Vanguard Blvd</p>
-            <p>Malvern, PA 19355</p>
-            <p>United States</p>
+            <p className="font-medium text-lg">{variablesData?.invoiceFromName || 'Vanguard'}</p>
+            <p>{variablesData?.invoiceFromAddress || '100 Vanguard Blvd'}</p>
+            <p>{variablesData?.invoiceFromCity || 'Malvern, PA 19355'}</p>
+            <p>{variablesData?.invoiceFromCountry || 'United States'}</p>
           </div>
         </div>
         
@@ -170,7 +179,7 @@ export const InvoicePreview = ({ companyData, invoiceData }: InvoicePreviewProps
       <div className="mt-auto pt-10">
         <div 
           className="w-full h-px mb-5"
-          style={{ backgroundColor: companyData.brandColor }}
+          style={{ backgroundColor: variablesData?.invoiceLineColor || companyData.brandColor }}
         ></div>
         <div className="text-center">
           <p className="text-base text-gray-600 mb-3">Thank you for your business</p>
