@@ -1,3 +1,4 @@
+
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -42,73 +43,73 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
 
   const renderNDA = () => {
     return (
-      <div className="space-y-4 bg-white text-sm min-h-full flex flex-col">
+      <div className="space-y-5 bg-white text-base min-h-full flex flex-col">
         {/* Header with Logo on Left */}
-        <div className="flex items-start justify-between pb-3 border-b border-gray-100">
+        <div className="flex items-start justify-between pb-4 border-b border-gray-100">
           <div className="flex items-center">
             {companyData.lawFirmLogo && (
-              <img src={companyData.lawFirmLogo} alt="Law Firm Logo" className="h-8 object-contain mr-4" />
+              <img src={companyData.lawFirmLogo} alt="Law Firm Logo" className="h-10 object-contain mr-5" />
             )}
           </div>
           <div className="text-right">
-            <h1 className="text-lg font-medium text-gray-900 mb-1">
+            <h1 className="text-xl font-medium text-gray-900 mb-2">
               NON-DISCLOSURE AGREEMENT
             </h1>
-            <p className="text-sm text-gray-500">{currentDate}</p>
+            <p className="text-base text-gray-500">{currentDate}</p>
           </div>
         </div>
 
         {/* Minimalist Design Line */}
         <div 
-          className="w-full h-px mb-4"
+          className="w-full h-px mb-5"
           style={{ backgroundColor: companyData.lawFirmColor || '#1e40af' }}
         ></div>
         
         {/* Parties Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-3 border border-gray-100 rounded">
-            <h4 className="font-medium text-sm text-gray-800 mb-1">DISCLOSING PARTY</h4>
-            <p className="font-medium text-sm">{companyData.hqCompanyName}</p>
-            <p className="text-sm text-gray-500">A Delaware Corporation</p>
-            <div className="mt-2 pt-2 border-t border-gray-50">
-              <p className="text-sm text-gray-500">Represented by:</p>
-              <p className="font-medium text-sm">{companyData.hqCeoName}</p>
-              <p className="text-sm text-gray-400">Chief Executive Officer</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="p-4 border border-gray-100 rounded">
+            <h4 className="font-medium text-base text-gray-800 mb-2">DISCLOSING PARTY</h4>
+            <p className="font-medium text-base">{companyData.hqCompanyName}</p>
+            <p className="text-base text-gray-500">A Delaware Corporation</p>
+            <div className="mt-3 pt-3 border-t border-gray-50">
+              <p className="text-base text-gray-500">Represented by:</p>
+              <p className="font-medium text-base">{companyData.hqCeoName}</p>
+              <p className="text-base text-gray-400">Chief Executive Officer</p>
             </div>
           </div>
-          <div className="p-3 border border-gray-100 rounded">
-            <h4 className="font-medium text-sm text-gray-800 mb-1">RECEIVING PARTY</h4>
-            <p className="font-medium text-sm">{companyData.subsidiaryName}</p>
-            <p className="text-sm text-gray-500">Subsidiary Organization</p>
-            <div className="mt-2 pt-2 border-t border-gray-50">
-              <p className="text-sm text-gray-500">Represented by:</p>
-              <p className="font-medium text-sm">{companyData.generalManagerName}</p>
-              <p className="text-sm text-gray-400">General Manager</p>
+          <div className="p-4 border border-gray-100 rounded">
+            <h4 className="font-medium text-base text-gray-800 mb-2">RECEIVING PARTY</h4>
+            <p className="font-medium text-base">{companyData.subsidiaryName}</p>
+            <p className="text-base text-gray-500">Subsidiary Organization</p>
+            <div className="mt-3 pt-3 border-t border-gray-50">
+              <p className="text-base text-gray-500">Represented by:</p>
+              <p className="font-medium text-base">{companyData.generalManagerName}</p>
+              <p className="text-base text-gray-400">General Manager</p>
             </div>
           </div>
         </div>
         
         {/* Content Sections */}
-        <div className="space-y-3 flex-grow">
+        <div className="space-y-4 flex-grow">
           <div>
-            <h3 className="font-medium text-sm mb-1">1. CONFIDENTIAL INFORMATION</h3>
-            <p className="text-sm text-gray-600 leading-relaxed">
+            <h3 className="font-medium text-base mb-2">1. CONFIDENTIAL INFORMATION</h3>
+            <p className="text-base text-gray-600 leading-relaxed">
               For purposes of this Agreement, "Confidential Information" shall include all information or material 
               that has or could have commercial value or other utility in the business in which the disclosing party is engaged.
             </p>
           </div>
 
           <div>
-            <h3 className="font-medium text-sm mb-1">2. NON-DISCLOSURE OBLIGATIONS</h3>
-            <p className="text-sm text-gray-600 leading-relaxed">
+            <h3 className="font-medium text-base mb-2">2. NON-DISCLOSURE OBLIGATIONS</h3>
+            <p className="text-base text-gray-600 leading-relaxed">
               The receiving party hereby agrees to hold and maintain all Confidential Information in strict confidence 
               and not disclose any information to third parties without written consent.
             </p>
           </div>
 
           <div>
-            <h3 className="font-medium text-sm mb-1">3. TERM AND TERMINATION</h3>
-            <p className="text-sm text-gray-600 leading-relaxed">
+            <h3 className="font-medium text-base mb-2">3. TERM AND TERMINATION</h3>
+            <p className="text-base text-gray-600 leading-relaxed">
               This Agreement shall remain in effect for five (5) years from execution. 
               Confidentiality obligations shall survive termination.
             </p>
@@ -116,37 +117,37 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
         </div>
 
         {/* Signature Section */}
-        <div className="pt-4 border-t border-gray-100 mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="pt-5 border-t border-gray-100 mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="text-center">
-              <h4 className="font-medium text-sm mb-1">{companyData.hqCompanyName}</h4>
-              <div className="border-b border-gray-200 mb-2 pb-4 min-h-[24px] flex items-end justify-center">
+              <h4 className="font-medium text-base mb-2">{companyData.hqCompanyName}</h4>
+              <div className="border-b border-gray-200 mb-3 pb-5 min-h-[30px] flex items-end justify-center">
                 {companyData.ceoSignature && (
-                  <img src={companyData.ceoSignature} alt="CEO Signature" className="h-6" />
+                  <img src={companyData.ceoSignature} alt="CEO Signature" className="h-8" />
                 )}
               </div>
-              <p className="font-medium text-sm">{companyData.hqCeoName}</p>
-              <p className="text-sm text-gray-500">CEO</p>
-              <p className="text-sm text-gray-400">Date: {currentDate}</p>
+              <p className="font-medium text-base">{companyData.hqCeoName}</p>
+              <p className="text-base text-gray-500">CEO</p>
+              <p className="text-base text-gray-400">Date: {currentDate}</p>
             </div>
             <div className="text-center">
-              <h4 className="font-medium text-sm mb-1">{companyData.subsidiaryName}</h4>
-              <div className="border-b border-gray-200 mb-2 pb-4 min-h-[24px]"></div>
-              <p className="font-medium text-sm">{companyData.generalManagerName}</p>
-              <p className="text-sm text-gray-500">General Manager</p>
-              <p className="text-sm text-gray-400">Date: _______________</p>
+              <h4 className="font-medium text-base mb-2">{companyData.subsidiaryName}</h4>
+              <div className="border-b border-gray-200 mb-3 pb-5 min-h-[30px]"></div>
+              <p className="font-medium text-base">{companyData.generalManagerName}</p>
+              <p className="text-base text-gray-500">General Manager</p>
+              <p className="text-base text-gray-400">Date: _______________</p>
             </div>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="mt-auto pt-6">
+        <div className="mt-auto pt-8">
           <div 
-            className="w-full h-px mb-3"
+            className="w-full h-px mb-4"
             style={{ backgroundColor: getFooterColor() }}
           ></div>
           <div className="text-center">
-            <p className="text-sm text-gray-500">{getFooterText()}</p>
+            <p className="text-base text-gray-500">{getFooterText()}</p>
           </div>
         </div>
       </div>
@@ -449,7 +450,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
   };
 
   return (
-    <div className="bg-white w-full max-w-none mx-auto min-h-[297mm] p-8" id="document-preview" style={{ width: '210mm' }}>
+    <div className="bg-white w-full max-w-none mx-auto p-10 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
       {renderDocument()}
     </div>
   );
