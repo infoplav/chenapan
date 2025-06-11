@@ -52,7 +52,10 @@ export const InvoicePreview = ({ companyData, invoiceData }: InvoicePreviewProps
         ) : (
           <h1 className="text-4xl font-light text-red-700 mb-2">Vanguard</h1>
         )}
-        <div className="w-16 h-0.5 bg-red-700 ml-auto mb-6"></div>
+        <div 
+          className="w-16 h-0.5 ml-auto mb-6"
+          style={{ backgroundColor: companyData.lawFirmColor || '#dc2626' }}
+        ></div>
       </div>
 
       <div className="px-8">
