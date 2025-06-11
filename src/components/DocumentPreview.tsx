@@ -11,6 +11,10 @@ interface CompanyData {
   invoiceLogo?: string;
   lawFirmLogo?: string;
   lawFirmColor?: string;
+  subsidiaryAddress?: string;
+  subsidiaryCity?: string;
+  subsidiaryCountry?: string;
+  managerPosition?: string;
 }
 
 interface DocumentPreviewProps {
@@ -303,130 +307,111 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
   );
 
   const renderRefundLetter = () => (
-    <div className="space-y-6 p-16 bg-white text-lg min-h-full flex flex-col">
-      <div className="text-center pb-6 border-b border-gray-100">
+    <div className="space-y-5 p-12 bg-white text-base min-h-full flex flex-col">
+      <div className="text-center pb-5 border-b border-gray-100">
         {companyData.logo && (
-          <div className="flex justify-center mb-6">
-            <img src={companyData.logo} alt="Company Logo" className="h-16 object-contain" />
+          <div className="flex justify-center mb-4">
+            <img src={companyData.logo} alt="Company Logo" className="h-12 object-contain" />
           </div>
         )}
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">
+        <h1 className="text-2xl font-medium text-gray-900 mb-3">
           {getDocumentTitle("Letter of Refund – Official Document")}
         </h1>
       </div>
       
-      <div className="space-y-6 flex-grow">
+      <div className="space-y-5 flex-grow">
         {/* Company Header */}
-        <div className="space-y-2">
-          <p className="text-lg text-gray-600">[Company Letterhead]</p>
-          <p className="text-lg font-semibold">{companyData.hqCompanyName}</p>
-          <p className="text-lg text-gray-600">[Company Address]</p>
-          <p className="text-lg text-gray-600">[City, State, Zip Code]</p>
-          <p className="text-lg text-gray-600">{currentDate}</p>
+        <div className="space-y-1">
+          <p className="text-base text-gray-600">[Company Letterhead]</p>
+          <p className="text-base font-semibold">{companyData.hqCompanyName}</p>
+          <p className="text-base text-gray-600">[Company Address]</p>
+          <p className="text-base text-gray-600">[City, State, Zip Code]</p>
+          <p className="text-base text-gray-600">{currentDate}</p>
         </div>
 
-        <div className="py-4">
-          <p className="text-lg font-semibold">
-            Subject: Confirmation of Refund Payment to [{companyData.subsidiaryName}]
+        <div className="py-3">
+          <p className="text-base font-semibold">
+            Subject: Confirmation of Refund Payment to {companyData.subsidiaryName}
           </p>
         </div>
 
         {/* Recipient Information */}
-        <div className="space-y-2">
-          <p className="text-lg">To: [{companyData.generalManagerName}]</p>
-          <p className="text-lg">[Manager's Position]</p>
-          <p className="text-lg">[{companyData.subsidiaryName}]</p>
-          <p className="text-lg">[Subsidiary Address]</p>
-          <p className="text-lg">[City, Country]</p>
+        <div className="space-y-1">
+          <p className="text-base">To: {companyData.generalManagerName}</p>
+          <p className="text-base">{companyData.managerPosition || '[Manager\'s Position]'}</p>
+          <p className="text-base">{companyData.subsidiaryName}</p>
+          <p className="text-base">{companyData.subsidiaryAddress || '[Subsidiary Address]'}</p>
+          <p className="text-base">{companyData.subsidiaryCity || '[City]'}, {companyData.subsidiaryCountry || '[Country]'}</p>
         </div>
 
-        <div className="space-y-4">
-          <p className="text-lg">Dear [{companyData.generalManagerName}],</p>
+        <div className="space-y-3">
+          <p className="text-base">Dear {companyData.generalManagerName},</p>
           
-          <p className="text-lg text-gray-700 leading-relaxed">
-            This letter serves as formal confirmation of our commitment to refund the amount of USD 
-            {documentData.refundAmount ? `[${documentData.refundAmount}]` : '[amount]'} to [{companyData.subsidiaryName}] within ten (10) business days following the effective date of 
-            the extraordinary payment transfer you are processing on behalf of [{companyData.hqCompanyName}].
+          <p className="text-base text-gray-700 leading-relaxed">
+            This letter confirms our commitment to refund USD {documentData.refundAmount || '[amount]'} to {companyData.subsidiaryName} within ten (10) business days following the extraordinary payment transfer processed on behalf of {companyData.hqCompanyName}.
           </p>
 
-          <p className="text-lg text-gray-700 leading-relaxed">
-            As previously authorized, [{companyData.subsidiaryName}] is to initiate the initial down payment of USD 
-            {documentData.refundAmount ? `[${documentData.refundAmount}]` : '[amount]'}, representing 10% of the total capital deposit of USD 2.6 million, required for the 
-            legal establishment of [Holding Name], subject to final PMA approval.
+          <p className="text-base text-gray-700 leading-relaxed">
+            {companyData.subsidiaryName} will initiate the down payment of USD {documentData.refundAmount || '[amount]'}, representing 10% of the total capital deposit required for legal establishment, subject to final approval.
           </p>
 
-          <p className="text-lg text-gray-700 leading-relaxed">
-            Upon completion of this transfer and full documentation validation, the refund will be 
-            issued directly to [{companyData.subsidiaryName}]'s designated account as follows:
+          <p className="text-base text-gray-700 leading-relaxed">
+            Upon completion and documentation validation, the refund will be issued to {companyData.subsidiaryName}'s designated account:
           </p>
 
-          <div className="pl-6 space-y-2">
-            <p className="text-lg text-gray-700">- Bank Name: [Bank Name]</p>
-            <p className="text-lg text-gray-700">- Account Name: [{companyData.subsidiaryName}]</p>
-            <p className="text-lg text-gray-700">- Account Number: [Account Number]</p>
-            <p className="text-lg text-gray-700">- SWIFT/BIC Code: [SWIFT/BIC Code]</p>
+          <div className="pl-4 space-y-1 text-sm text-gray-700">
+            <p>- Bank Name: [Bank Name]</p>
+            <p>- Account Name: {companyData.subsidiaryName}</p>
+            <p>- Account Number: [Account Number]</p>
+            <p>- SWIFT/BIC Code: [SWIFT/BIC Code]</p>
           </div>
 
-          <p className="text-lg text-gray-700 leading-relaxed">
-            Please ensure that all steps related to this transaction, including internal coordination and 
-            documentation, are completed strictly through encrypted communication channels, in 
-            accordance with the confidentiality protocol established by the signed Non-Disclosure 
-            Agreement (NDA).
-          </p>
-
-          <p className="text-lg text-gray-700 leading-relaxed">
-            You are instructed to coordinate this operation directly with our legal representative, 
-            [Attorney's Full Name, Law Office Name], who will oversee compliance, secure transfer 
-            procedures, and confirm proper tracking with the Financial Market Authority (FMA).
-          </p>
-
-          <p className="text-lg text-gray-700 leading-relaxed">
-            This refund covers the full amount of the down payment and shall have no impact on any 
-            future financial obligations or capital structuring related to the ongoing project.
+          <p className="text-base text-gray-700 leading-relaxed">
+            All transaction steps must be completed through encrypted communication channels per the signed NDA confidentiality protocol.
           </p>
 
           {documentData.refundReason && (
-            <div className="pt-4 border-t border-gray-100">
-              <p className="text-lg text-gray-700 leading-relaxed">
+            <div className="pt-3 border-t border-gray-100">
+              <p className="text-base text-gray-700 leading-relaxed">
                 <strong>Additional Details:</strong>
               </p>
-              <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
+              <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
                 {documentData.refundReason}
               </p>
             </div>
           )}
 
           {documentData.customNotes && (
-            <div className="pt-4 border-t border-gray-100">
-              <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
+            <div className="pt-3 border-t border-gray-100">
+              <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
                 {documentData.customNotes}
               </p>
             </div>
           )}
 
-          <p className="text-lg text-gray-700 mt-8">Sincerely,</p>
+          <p className="text-base text-gray-700 mt-6">Sincerely,</p>
         </div>
 
-        <div className="pt-8 border-t border-gray-100">
-          <div className="border-b border-gray-200 mb-4 pb-8 min-h-[60px] flex items-end">
+        <div className="pt-6 border-t border-gray-100">
+          <div className="border-b border-gray-200 mb-3 pb-6 min-h-[50px] flex items-end">
             {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="Signature" className="h-12" />
+              <img src={companyData.ceoSignature} alt="Signature" className="h-10" />
             )}
           </div>
-          <p className="font-semibold text-lg">{companyData.hqCeoName}, CEO</p>
-          <p className="text-lg text-gray-600">{companyData.hqCompanyName}</p>
-          <p className="text-lg text-gray-600">Date: {currentDate}</p>
+          <p className="font-semibold text-base">{companyData.hqCeoName}, CEO</p>
+          <p className="text-base text-gray-600">{companyData.hqCompanyName}</p>
+          <p className="text-base text-gray-600">Date: {currentDate}</p>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="mt-auto pt-12">
+      <div className="mt-auto pt-8">
         <div 
-          className="w-full h-1 mb-6"
+          className="w-full h-1 mb-4"
           style={{ backgroundColor: getFooterColor() }}
         ></div>
         <div className="text-center">
-          <p className="text-lg text-gray-500 font-medium">{getFooterText()}</p>
+          <p className="text-base text-gray-500 font-medium">{getFooterText()}</p>
         </div>
       </div>
     </div>

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -19,7 +18,11 @@ const Index = () => {
     brandColor: '#2563eb',
     invoiceLogo: '',
     lawFirmLogo: '',
-    lawFirmColor: '#1e40af'
+    lawFirmColor: '#1e40af',
+    subsidiaryAddress: '',
+    subsidiaryCity: '',
+    subsidiaryCountry: '',
+    managerPosition: ''
   });
 
   const documentTypes = [

@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +16,10 @@ interface CompanyData {
   invoiceLogo: string;
   lawFirmLogo: string;
   lawFirmColor: string;
+  subsidiaryAddress: string;
+  subsidiaryCity: string;
+  subsidiaryCountry: string;
+  managerPosition: string;
 }
 
 interface CompanySettingsProps {
@@ -93,6 +96,42 @@ export const CompanySettings = ({ companyData, setCompanyData }: CompanySettings
                 value={companyData.generalManagerName}
                 onChange={(e) => handleInputChange('generalManagerName', e.target.value)}
                 placeholder="Jane Doe"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="managerPosition">Manager Position</Label>
+              <Input
+                id="managerPosition"
+                value={companyData.managerPosition || ''}
+                onChange={(e) => handleInputChange('managerPosition', e.target.value)}
+                placeholder="General Manager"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="subsidiaryAddress">Subsidiary Address</Label>
+              <Input
+                id="subsidiaryAddress"
+                value={companyData.subsidiaryAddress || ''}
+                onChange={(e) => handleInputChange('subsidiaryAddress', e.target.value)}
+                placeholder="123 Business Street"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="subsidiaryCity">Subsidiary City</Label>
+              <Input
+                id="subsidiaryCity"
+                value={companyData.subsidiaryCity || ''}
+                onChange={(e) => handleInputChange('subsidiaryCity', e.target.value)}
+                placeholder="Business City"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="subsidiaryCountry">Subsidiary Country</Label>
+              <Input
+                id="subsidiaryCountry"
+                value={companyData.subsidiaryCountry || ''}
+                onChange={(e) => handleInputChange('subsidiaryCountry', e.target.value)}
+                placeholder="Country"
               />
             </div>
           </div>
