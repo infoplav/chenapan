@@ -1,4 +1,3 @@
-
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -41,113 +40,138 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
     }
   };
 
+  const getDocumentTitle = (defaultTitle: string) => {
+    return documentData.customTitle || defaultTitle;
+  };
+
   const renderNDA = () => {
+    const confidentialityPeriod = documentData.confidentialityPeriod || 'five (5) years';
+    
     return (
-      <div className="space-y-5 bg-white text-base min-h-full flex flex-col">
+      <div className="space-y-6 bg-white text-lg min-h-full flex flex-col">
         {/* Header with Logo on Left */}
-        <div className="flex items-start justify-between pb-4 border-b border-gray-100">
+        <div className="flex items-start justify-between pb-6 border-b border-gray-100">
           <div className="flex items-center">
             {companyData.lawFirmLogo && (
-              <img src={companyData.lawFirmLogo} alt="Law Firm Logo" className="h-10 object-contain mr-5" />
+              <img src={companyData.lawFirmLogo} alt="Law Firm Logo" className="h-12 object-contain mr-6" />
             )}
           </div>
           <div className="text-right">
-            <h1 className="text-xl font-medium text-gray-900 mb-2">
-              NON-DISCLOSURE AGREEMENT
+            <h1 className="text-2xl font-medium text-gray-900 mb-3">
+              {getDocumentTitle("NON-DISCLOSURE AGREEMENT")}
             </h1>
-            <p className="text-base text-gray-500">{currentDate}</p>
+            <p className="text-lg text-gray-500">{currentDate}</p>
           </div>
         </div>
 
         {/* Minimalist Design Line */}
         <div 
-          className="w-full h-px mb-5"
+          className="w-full h-px mb-6"
           style={{ backgroundColor: companyData.lawFirmColor || '#1e40af' }}
         ></div>
         
         {/* Parties Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="p-4 border border-gray-100 rounded">
-            <h4 className="font-medium text-base text-gray-800 mb-2">DISCLOSING PARTY</h4>
-            <p className="font-medium text-base">{companyData.hqCompanyName}</p>
-            <p className="text-base text-gray-500">A Delaware Corporation</p>
-            <div className="mt-3 pt-3 border-t border-gray-50">
-              <p className="text-base text-gray-500">Represented by:</p>
-              <p className="font-medium text-base">{companyData.hqCeoName}</p>
-              <p className="text-base text-gray-400">Chief Executive Officer</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="p-5 border border-gray-100 rounded">
+            <h4 className="font-medium text-lg text-gray-800 mb-3">DISCLOSING PARTY</h4>
+            <p className="font-medium text-lg">{companyData.hqCompanyName}</p>
+            <p className="text-lg text-gray-500">A Delaware Corporation</p>
+            <div className="mt-4 pt-4 border-t border-gray-50">
+              <p className="text-lg text-gray-500">Represented by:</p>
+              <p className="font-medium text-lg">{companyData.hqCeoName}</p>
+              <p className="text-lg text-gray-400">Chief Executive Officer</p>
             </div>
           </div>
-          <div className="p-4 border border-gray-100 rounded">
-            <h4 className="font-medium text-base text-gray-800 mb-2">RECEIVING PARTY</h4>
-            <p className="font-medium text-base">{companyData.subsidiaryName}</p>
-            <p className="text-base text-gray-500">Subsidiary Organization</p>
-            <div className="mt-3 pt-3 border-t border-gray-50">
-              <p className="text-base text-gray-500">Represented by:</p>
-              <p className="font-medium text-base">{companyData.generalManagerName}</p>
-              <p className="text-base text-gray-400">General Manager</p>
+          <div className="p-5 border border-gray-100 rounded">
+            <h4 className="font-medium text-lg text-gray-800 mb-3">RECEIVING PARTY</h4>
+            <p className="font-medium text-lg">{companyData.subsidiaryName}</p>
+            <p className="text-lg text-gray-500">Subsidiary Organization</p>
+            <div className="mt-4 pt-4 border-t border-gray-50">
+              <p className="text-lg text-gray-500">Represented by:</p>
+              <p className="font-medium text-lg">{companyData.generalManagerName}</p>
+              <p className="text-lg text-gray-400">General Manager</p>
             </div>
           </div>
         </div>
         
         {/* Content Sections */}
-        <div className="space-y-4 flex-grow">
+        <div className="space-y-5 flex-grow">
           <div>
-            <h3 className="font-medium text-base mb-2">1. CONFIDENTIAL INFORMATION</h3>
-            <p className="text-base text-gray-600 leading-relaxed">
+            <h3 className="font-medium text-lg mb-3">1. CONFIDENTIAL INFORMATION</h3>
+            <p className="text-lg text-gray-600 leading-relaxed">
               For purposes of this Agreement, "Confidential Information" shall include all information or material 
               that has or could have commercial value or other utility in the business in which the disclosing party is engaged.
             </p>
           </div>
 
           <div>
-            <h3 className="font-medium text-base mb-2">2. NON-DISCLOSURE OBLIGATIONS</h3>
-            <p className="text-base text-gray-600 leading-relaxed">
+            <h3 className="font-medium text-lg mb-3">2. NON-DISCLOSURE OBLIGATIONS</h3>
+            <p className="text-lg text-gray-600 leading-relaxed">
               The receiving party hereby agrees to hold and maintain all Confidential Information in strict confidence 
               and not disclose any information to third parties without written consent.
             </p>
           </div>
 
           <div>
-            <h3 className="font-medium text-base mb-2">3. TERM AND TERMINATION</h3>
-            <p className="text-base text-gray-600 leading-relaxed">
-              This Agreement shall remain in effect for five (5) years from execution. 
+            <h3 className="font-medium text-lg mb-3">3. TERM AND TERMINATION</h3>
+            <p className="text-lg text-gray-600 leading-relaxed">
+              This Agreement shall remain in effect for {confidentialityPeriod} from execution. 
               Confidentiality obligations shall survive termination.
             </p>
           </div>
+
+          {documentData.customTerms && (
+            <div>
+              <h3 className="font-medium text-lg mb-3">4. ADDITIONAL TERMS</h3>
+              <p className="text-lg text-gray-600 leading-relaxed whitespace-pre-line">
+                {documentData.customTerms}
+              </p>
+            </div>
+          )}
         </div>
 
+        {/* Custom Notes */}
+        {documentData.customNotes && (
+          <div className="pt-5 border-t border-gray-100">
+            <h3 className="font-medium text-lg mb-3">ADDITIONAL NOTES</h3>
+            <p className="text-lg text-gray-600 leading-relaxed whitespace-pre-line">
+              {documentData.customNotes}
+            </p>
+          </div>
+        )}
+
         {/* Signature Section */}
-        <div className="pt-5 border-t border-gray-100 mb-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="pt-6 border-t border-gray-100 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div className="text-center">
-              <h4 className="font-medium text-base mb-2">{companyData.hqCompanyName}</h4>
-              <div className="border-b border-gray-200 mb-3 pb-5 min-h-[30px] flex items-end justify-center">
+              <h4 className="font-medium text-lg mb-3">{companyData.hqCompanyName}</h4>
+              <div className="border-b border-gray-200 mb-4 pb-6 min-h-[40px] flex items-end justify-center">
                 {companyData.ceoSignature && (
-                  <img src={companyData.ceoSignature} alt="CEO Signature" className="h-8" />
+                  <img src={companyData.ceoSignature} alt="CEO Signature" className="h-10" />
                 )}
               </div>
-              <p className="font-medium text-base">{companyData.hqCeoName}</p>
-              <p className="text-base text-gray-500">CEO</p>
-              <p className="text-base text-gray-400">Date: {currentDate}</p>
+              <p className="font-medium text-lg">{companyData.hqCeoName}</p>
+              <p className="text-lg text-gray-500">CEO</p>
+              <p className="text-lg text-gray-400">Date: {currentDate}</p>
             </div>
             <div className="text-center">
-              <h4 className="font-medium text-base mb-2">{companyData.subsidiaryName}</h4>
-              <div className="border-b border-gray-200 mb-3 pb-5 min-h-[30px]"></div>
-              <p className="font-medium text-base">{companyData.generalManagerName}</p>
-              <p className="text-base text-gray-500">General Manager</p>
-              <p className="text-base text-gray-400">Date: _______________</p>
+              <h4 className="font-medium text-lg mb-3">{companyData.subsidiaryName}</h4>
+              <div className="border-b border-gray-200 mb-4 pb-6 min-h-[40px]"></div>
+              <p className="font-medium text-lg">{companyData.generalManagerName}</p>
+              <p className="text-lg text-gray-500">General Manager</p>
+              <p className="text-lg text-gray-400">Date: _______________</p>
             </div>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="mt-auto pt-8">
+        <div className="mt-auto pt-10">
           <div 
-            className="w-full h-px mb-4"
+            className="w-full h-1 mb-5"
             style={{ backgroundColor: getFooterColor() }}
           ></div>
           <div className="text-center">
-            <p className="text-base text-gray-500">{getFooterText()}</p>
+            <p className="text-lg text-gray-500 font-medium">{getFooterText()}</p>
           </div>
         </div>
       </div>
@@ -155,276 +179,337 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
   };
 
   const renderBOD = () => (
-    <div className="space-y-4 p-8 bg-white text-sm min-h-full flex flex-col">
-      <div className="text-center pb-4 border-b border-gray-100">
+    <div className="space-y-5 p-12 bg-white text-base min-h-full flex flex-col">
+      <div className="text-center pb-5 border-b border-gray-100">
         {companyData.logo && (
-          <div className="flex justify-center mb-3">
-            <img src={companyData.logo} alt="Company Logo" className="h-10 object-contain" />
+          <div className="flex justify-center mb-4">
+            <img src={companyData.logo} alt="Company Logo" className="h-12 object-contain" />
           </div>
         )}
-        <h1 className="text-xl font-medium text-gray-900 mb-2">
-          BOARD OF DIRECTORS RESOLUTION
+        <h1 className="text-2xl font-medium text-gray-900 mb-3">
+          {getDocumentTitle("BOARD OF DIRECTORS RESOLUTION")}
         </h1>
-        <p className="text-sm text-gray-500">{currentDate}</p>
+        <p className="text-base text-gray-500">{currentDate}</p>
       </div>
       
-      <div className="space-y-4 flex-grow">
-        <p className="text-sm">
+      <div className="space-y-5 flex-grow">
+        <p className="text-base">
           <strong>RESOLVED</strong>, that the Board of Directors of <strong>{companyData.hqCompanyName}</strong> 
           hereby authorizes the following actions:
         </p>
         
-        <div className="p-3 border border-gray-100 rounded">
-          <h3 className="font-medium text-sm mb-2">AUTHORIZATION</h3>
-          <p className="text-sm text-gray-600 leading-relaxed">
-            The Board authorizes <strong>{companyData.hqCeoName}</strong>, CEO, to enter into agreements 
-            with <strong>{companyData.subsidiaryName}</strong> under the management of <strong>{companyData.generalManagerName}</strong>.
+        <div className="p-4 border border-gray-100 rounded">
+          <h3 className="font-medium text-base mb-3">AUTHORIZATION</h3>
+          <p className="text-base text-gray-600 leading-relaxed">
+            {documentData.authorizationDetails || `The Board authorizes ${companyData.hqCeoName}, CEO, to enter into agreements 
+            with ${companyData.subsidiaryName} under the management of ${companyData.generalManagerName}.`}
           </p>
         </div>
 
-        <div className="pt-4 border-t border-gray-100">
-          <div className="border-b border-gray-200 mb-2 pb-4 min-h-[36px] flex items-end">
+        {documentData.customNotes && (
+          <div className="pt-4 border-t border-gray-100">
+            <h3 className="font-medium text-base mb-3">ADDITIONAL NOTES</h3>
+            <p className="text-base text-gray-600 leading-relaxed whitespace-pre-line">
+              {documentData.customNotes}
+            </p>
+          </div>
+        )}
+
+        <div className="pt-5 border-t border-gray-100">
+          <div className="border-b border-gray-200 mb-3 pb-5 min-h-[44px] flex items-end">
             {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="Signature" className="h-8" />
+              <img src={companyData.ceoSignature} alt="Signature" className="h-10" />
             )}
           </div>
-          <p className="font-medium text-sm">{companyData.hqCeoName}, CEO</p>
-          <p className="text-sm text-gray-500">Date: {currentDate}</p>
+          <p className="font-medium text-base">{companyData.hqCeoName}, CEO</p>
+          <p className="text-base text-gray-500">Date: {currentDate}</p>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="mt-auto pt-6">
+      <div className="mt-auto pt-8">
         <div 
-          className="w-full h-px mb-3"
+          className="w-full h-1 mb-4"
           style={{ backgroundColor: getFooterColor() }}
         ></div>
         <div className="text-center">
-          <p className="text-sm text-gray-500">{getFooterText()}</p>
+          <p className="text-base text-gray-500 font-medium">{getFooterText()}</p>
         </div>
       </div>
     </div>
   );
 
   const renderPaymentAuth = () => (
-    <div className="space-y-4 p-8 bg-white text-sm min-h-full flex flex-col">
-      <div className="text-center pb-4 border-b border-gray-100">
+    <div className="space-y-5 p-12 bg-white text-base min-h-full flex flex-col">
+      <div className="text-center pb-5 border-b border-gray-100">
         {companyData.logo && (
-          <div className="flex justify-center mb-3">
-            <img src={companyData.logo} alt="Company Logo" className="h-10 object-contain" />
+          <div className="flex justify-center mb-4">
+            <img src={companyData.logo} alt="Company Logo" className="h-12 object-contain" />
           </div>
         )}
-        <h1 className="text-xl font-medium text-gray-900 mb-2">
-          SPECIAL AUTHORIZATION FOR PAYMENT
+        <h1 className="text-2xl font-medium text-gray-900 mb-3">
+          {getDocumentTitle("SPECIAL AUTHORIZATION FOR PAYMENT")}
         </h1>
-        <p className="text-sm text-gray-500">{currentDate}</p>
+        <p className="text-base text-gray-500">{currentDate}</p>
       </div>
       
-      <div className="space-y-4 flex-grow">
-        <p className="text-sm text-gray-600">
+      <div className="space-y-5 flex-grow">
+        <p className="text-base text-gray-600">
           This document serves as special authorization for payment between <strong>{companyData.hqCompanyName}</strong> 
           and <strong>{companyData.subsidiaryName}</strong>.
         </p>
         
-        <div className="p-3 border border-gray-100 rounded">
-          <h3 className="font-medium text-sm mb-2">AUTHORIZATION DETAILS</h3>
-          <p className="text-sm text-gray-600 leading-relaxed">
-            <strong>{companyData.hqCeoName}</strong>, CEO, hereby authorizes 
-            <strong> {companyData.generalManagerName}</strong>, General Manager, 
-            to process payments as outlined in the attached documentation.
+        <div className="p-4 border border-gray-100 rounded">
+          <h3 className="font-medium text-base mb-3">AUTHORIZATION DETAILS</h3>
+          <p className="text-base text-gray-600 leading-relaxed">
+            {documentData.authorizationDetails || `${companyData.hqCeoName}, CEO, hereby authorizes 
+            ${companyData.generalManagerName}, General Manager, 
+            to process payments as outlined in the attached documentation.`}
           </p>
         </div>
 
-        <div className="pt-4 border-t border-gray-100">
-          <div className="border-b border-gray-200 mb-2 pb-4 min-h-[36px] flex items-end">
+        {documentData.customNotes && (
+          <div className="pt-4 border-t border-gray-100">
+            <h3 className="font-medium text-base mb-3">ADDITIONAL NOTES</h3>
+            <p className="text-base text-gray-600 leading-relaxed whitespace-pre-line">
+              {documentData.customNotes}
+            </p>
+          </div>
+        )}
+
+        <div className="pt-5 border-t border-gray-100">
+          <div className="border-b border-gray-200 mb-3 pb-5 min-h-[44px] flex items-end">
             {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="Signature" className="h-8" />
+              <img src={companyData.ceoSignature} alt="Signature" className="h-10" />
             )}
           </div>
-          <p className="font-medium text-sm">{companyData.hqCeoName}, CEO</p>
-          <p className="text-sm text-gray-500">{companyData.hqCompanyName}</p>
-          <p className="text-sm text-gray-500">Date: {currentDate}</p>
+          <p className="font-medium text-base">{companyData.hqCeoName}, CEO</p>
+          <p className="text-base text-gray-500">{companyData.hqCompanyName}</p>
+          <p className="text-base text-gray-500">Date: {currentDate}</p>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="mt-auto pt-6">
+      <div className="mt-auto pt-8">
         <div 
-          className="w-full h-px mb-3"
+          className="w-full h-1 mb-4"
           style={{ backgroundColor: getFooterColor() }}
         ></div>
         <div className="text-center">
-          <p className="text-sm text-gray-500">{getFooterText()}</p>
+          <p className="text-base text-gray-500 font-medium">{getFooterText()}</p>
         </div>
       </div>
     </div>
   );
 
   const renderRefundLetter = () => (
-    <div className="space-y-4 p-8 bg-white text-sm min-h-full flex flex-col">
-      <div className="text-center pb-4 border-b border-gray-100">
+    <div className="space-y-5 p-12 bg-white text-base min-h-full flex flex-col">
+      <div className="text-center pb-5 border-b border-gray-100">
         {companyData.logo && (
-          <div className="flex justify-center mb-3">
-            <img src={companyData.logo} alt="Company Logo" className="h-10 object-contain" />
+          <div className="flex justify-center mb-4">
+            <img src={companyData.logo} alt="Company Logo" className="h-12 object-contain" />
           </div>
         )}
-        <h1 className="text-xl font-medium text-gray-900 mb-2">
-          LETTER OF REFUND
+        <h1 className="text-2xl font-medium text-gray-900 mb-3">
+          {getDocumentTitle("LETTER OF REFUND")}
         </h1>
-        <p className="text-sm text-gray-500">{currentDate}</p>
+        <p className="text-base text-gray-500">{currentDate}</p>
       </div>
       
-      <div className="space-y-3 flex-grow">
-        <div className="space-y-2">
-          <p className="text-sm text-gray-600">To: {companyData.subsidiaryName}</p>
-          <p className="text-sm text-gray-600">Attention: {companyData.generalManagerName}, General Manager</p>
+      <div className="space-y-4 flex-grow">
+        <div className="space-y-3">
+          <p className="text-base text-gray-600">To: {companyData.subsidiaryName}</p>
+          <p className="text-base text-gray-600">Attention: {companyData.generalManagerName}, General Manager</p>
           
-          <p className="text-sm text-gray-600 mt-4">Dear {companyData.generalManagerName},</p>
+          <p className="text-base text-gray-600 mt-5">Dear {companyData.generalManagerName},</p>
           
-          <p className="text-sm text-gray-600 leading-relaxed">
+          <p className="text-base text-gray-600 leading-relaxed">
             This letter serves as formal notification of refund approval from <strong>{companyData.hqCompanyName}</strong> 
             to <strong>{companyData.subsidiaryName}</strong>.
           </p>
+
+          {documentData.refundAmount && (
+            <p className="text-base text-gray-600 leading-relaxed">
+              <strong>Refund Amount:</strong> {documentData.refundAmount}
+            </p>
+          )}
+
+          {documentData.refundReason && (
+            <div>
+              <p className="text-base text-gray-600 leading-relaxed">
+                <strong>Reason:</strong>
+              </p>
+              <p className="text-base text-gray-600 leading-relaxed whitespace-pre-line">
+                {documentData.refundReason}
+              </p>
+            </div>
+          )}
           
-          <p className="text-sm text-gray-600 leading-relaxed">
+          <p className="text-base text-gray-600 leading-relaxed">
             We hereby acknowledge the request for refund and confirm that the amount will be processed 
             according to our standard refund policy and procedures.
           </p>
 
-          <p className="text-sm text-gray-600 mt-4">Sincerely,</p>
+          {documentData.customNotes && (
+            <div className="pt-4 border-t border-gray-100">
+              <p className="text-base text-gray-600 leading-relaxed whitespace-pre-line">
+                {documentData.customNotes}
+              </p>
+            </div>
+          )}
+
+          <p className="text-base text-gray-600 mt-5">Sincerely,</p>
         </div>
 
-        <div className="pt-4 border-t border-gray-100">
-          <div className="border-b border-gray-200 mb-2 pb-4 min-h-[36px] flex items-end">
+        <div className="pt-5 border-t border-gray-100">
+          <div className="border-b border-gray-200 mb-3 pb-5 min-h-[44px] flex items-end">
             {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="Signature" className="h-8" />
+              <img src={companyData.ceoSignature} alt="Signature" className="h-10" />
             )}
           </div>
-          <p className="font-medium text-sm">{companyData.hqCeoName}, CEO</p>
-          <p className="text-sm text-gray-500">{companyData.hqCompanyName}</p>
-          <p className="text-sm text-gray-500">Date: {currentDate}</p>
+          <p className="font-medium text-base">{companyData.hqCeoName}, CEO</p>
+          <p className="text-base text-gray-500">{companyData.hqCompanyName}</p>
+          <p className="text-base text-gray-500">Date: {currentDate}</p>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="mt-auto pt-6">
+      <div className="mt-auto pt-8">
         <div 
-          className="w-full h-px mb-3"
+          className="w-full h-1 mb-4"
           style={{ backgroundColor: getFooterColor() }}
         ></div>
         <div className="text-center">
-          <p className="text-sm text-gray-500">{getFooterText()}</p>
+          <p className="text-base text-gray-500 font-medium">{getFooterText()}</p>
         </div>
       </div>
     </div>
   );
 
   const renderPartnerContract = () => (
-    <div className="space-y-4 p-8 bg-white text-sm min-h-full flex flex-col">
-      <div className="text-center pb-4 border-b border-gray-100">
+    <div className="space-y-5 p-12 bg-white text-base min-h-full flex flex-col">
+      <div className="text-center pb-5 border-b border-gray-100">
         {companyData.logo && (
-          <div className="flex justify-center mb-3">
-            <img src={companyData.logo} alt="Company Logo" className="h-10 object-contain" />
+          <div className="flex justify-center mb-4">
+            <img src={companyData.logo} alt="Company Logo" className="h-12 object-contain" />
           </div>
         )}
-        <h1 className="text-xl font-medium text-gray-900 mb-2">
-          PARTNERSHIP AGREEMENT
+        <h1 className="text-2xl font-medium text-gray-900 mb-3">
+          {getDocumentTitle("PARTNERSHIP AGREEMENT")}
         </h1>
-        <p className="text-sm text-gray-500">{currentDate}</p>
+        <p className="text-base text-gray-500">{currentDate}</p>
       </div>
       
-      <div className="space-y-4 flex-grow">
-        <p className="text-sm text-gray-600">
+      <div className="space-y-5 flex-grow">
+        <p className="text-base text-gray-600">
           This Partnership Agreement is entered into between <strong>{companyData.hqCompanyName}</strong> 
           and various investors, effective as of {currentDate}.
         </p>
         
-        <div className="p-3 border border-gray-100 rounded">
-          <h3 className="font-medium text-sm mb-2">PARTNERSHIP TERMS</h3>
-          <p className="text-sm text-gray-600 leading-relaxed">
+        <div className="p-4 border border-gray-100 rounded">
+          <h3 className="font-medium text-base mb-3">PARTNERSHIP TERMS</h3>
+          <p className="text-base text-gray-600 leading-relaxed">
             This agreement establishes the terms and conditions for the partnership between 
             the headquarters and investment partners.
           </p>
         </div>
 
-        <div className="pt-4 border-t border-gray-100">
-          <div className="border-b border-gray-200 mb-2 pb-4 min-h-[36px] flex items-end">
+        {documentData.customNotes && (
+          <div className="pt-4 border-t border-gray-100">
+            <h3 className="font-medium text-base mb-3">ADDITIONAL TERMS</h3>
+            <p className="text-base text-gray-600 leading-relaxed whitespace-pre-line">
+              {documentData.customNotes}
+            </p>
+          </div>
+        )}
+
+        <div className="pt-5 border-t border-gray-100">
+          <div className="border-b border-gray-200 mb-3 pb-5 min-h-[44px] flex items-end">
             {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="Signature" className="h-8" />
+              <img src={companyData.ceoSignature} alt="Signature" className="h-10" />
             )}
           </div>
-          <p className="font-medium text-sm">{companyData.hqCeoName}, CEO</p>
-          <p className="text-sm text-gray-500">Date: {currentDate}</p>
+          <p className="font-medium text-base">{companyData.hqCeoName}, CEO</p>
+          <p className="text-base text-gray-500">Date: {currentDate}</p>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="mt-auto pt-6">
+      <div className="mt-auto pt-8">
         <div 
-          className="w-full h-px mb-3"
+          className="w-full h-1 mb-4"
           style={{ backgroundColor: getFooterColor() }}
         ></div>
         <div className="text-center">
-          <p className="text-sm text-gray-500">{getFooterText()}</p>
+          <p className="text-base text-gray-500 font-medium">{getFooterText()}</p>
         </div>
       </div>
     </div>
   );
 
   const renderPrestationContract = () => (
-    <div className="space-y-4 p-8 bg-white text-sm min-h-full flex flex-col">
-      <div className="text-center pb-4 border-b border-gray-100">
+    <div className="space-y-5 p-12 bg-white text-base min-h-full flex flex-col">
+      <div className="text-center pb-5 border-b border-gray-100">
         {companyData.logo && (
-          <div className="flex justify-center mb-3">
-            <img src={companyData.logo} alt="Company Logo" className="h-10 object-contain" />
+          <div className="flex justify-center mb-4">
+            <img src={companyData.logo} alt="Company Logo" className="h-12 object-contain" />
           </div>
         )}
-        <h1 className="text-xl font-medium text-gray-900 mb-2">
-          SERVICE AGREEMENT
+        <h1 className="text-2xl font-medium text-gray-900 mb-3">
+          {getDocumentTitle("SERVICE AGREEMENT")}
         </h1>
-        <p className="text-sm text-gray-500">{currentDate}</p>
+        <p className="text-base text-gray-500">{currentDate}</p>
       </div>
       
-      <div className="space-y-4 flex-grow">
-        <p className="text-sm text-gray-600">
+      <div className="space-y-5 flex-grow">
+        <p className="text-base text-gray-600">
           This Service Agreement is entered into between <strong>{companyData.subsidiaryName}</strong> 
           and <strong>Vanguard Services</strong>, effective as of {currentDate}.
         </p>
         
-        <div className="p-3 border border-gray-100 rounded">
-          <h3 className="font-medium text-sm mb-2">SERVICE TERMS</h3>
-          <p className="text-sm text-gray-600 leading-relaxed">
+        <div className="p-4 border border-gray-100 rounded">
+          <h3 className="font-medium text-base mb-3">SERVICE TERMS</h3>
+          <p className="text-base text-gray-600 leading-relaxed">
             Vanguard Services will provide professional services to {companyData.subsidiaryName} 
             under the terms outlined in this agreement.
           </p>
         </div>
 
-        <div className="pt-4 border-t border-gray-100">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {documentData.customNotes && (
+          <div className="pt-4 border-t border-gray-100">
+            <h3 className="font-medium text-base mb-3">ADDITIONAL TERMS</h3>
+            <p className="text-base text-gray-600 leading-relaxed whitespace-pre-line">
+              {documentData.customNotes}
+            </p>
+          </div>
+        )}
+
+        <div className="pt-5 border-t border-gray-100">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <p className="font-medium text-sm mb-2">{companyData.subsidiaryName}</p>
-              <div className="border-b border-gray-200 mb-2 pb-4 min-h-[36px]"></div>
-              <p className="font-medium text-sm">{companyData.generalManagerName}, General Manager</p>
-              <p className="text-sm text-gray-500">Date: {currentDate}</p>
+              <p className="font-medium text-base mb-3">{companyData.subsidiaryName}</p>
+              <div className="border-b border-gray-200 mb-3 pb-5 min-h-[44px]"></div>
+              <p className="font-medium text-base">{companyData.generalManagerName}, General Manager</p>
+              <p className="text-base text-gray-500">Date: {currentDate}</p>
             </div>
             <div>
-              <p className="font-medium text-sm mb-2">Vanguard Services</p>
-              <div className="border-b border-gray-200 mb-2 pb-4 min-h-[36px]"></div>
-              <p className="font-medium text-sm">Authorized Representative</p>
-              <p className="text-sm text-gray-500">Date: {currentDate}</p>
+              <p className="font-medium text-base mb-3">Vanguard Services</p>
+              <div className="border-b border-gray-200 mb-3 pb-5 min-h-[44px]"></div>
+              <p className="font-medium text-base">Authorized Representative</p>
+              <p className="text-base text-gray-500">Date: {currentDate}</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="mt-auto pt-6">
+      <div className="mt-auto pt-8">
         <div 
-          className="w-full h-px mb-3"
+          className="w-full h-1 mb-4"
           style={{ backgroundColor: getFooterColor() }}
         ></div>
         <div className="text-center">
-          <p className="text-sm text-gray-500">{getFooterText()}</p>
+          <p className="text-base text-gray-500 font-medium">{getFooterText()}</p>
         </div>
       </div>
     </div>
@@ -450,7 +535,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
   };
 
   return (
-    <div className="bg-white w-full max-w-none mx-auto p-10 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
+    <div className="bg-white w-full max-w-none mx-auto p-12 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: 'none' }}>
       {renderDocument()}
     </div>
   );

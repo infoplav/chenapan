@@ -3,7 +3,10 @@ import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Download } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Download, Edit } from "lucide-react";
 import { DocumentPreview } from "@/components/DocumentPreview";
 import { generatePDF } from "@/utils/pdfGenerator";
 import { useToast } from "@/hooks/use-toast";
@@ -16,6 +19,8 @@ interface CompanyData {
   generalManagerName: string;
   ceoSignature: string;
   brandColor: string;
+  lawFirmLogo?: string;
+  lawFirmColor?: string;
 }
 
 interface DocumentType {
@@ -32,7 +37,13 @@ interface DocumentGeneratorProps {
 
 export const DocumentGenerator = ({ companyData, documentTypes }: DocumentGeneratorProps) => {
   const [selectedDocument, setSelectedDocument] = useState<string>('');
-  const [documentData, setDocumentData] = useState<any>({});
+  const [isEditing, setIsEditing] = useState(false);
+  const [documentData, setDocumentData] = useState<any>({
+    customTitle: '',
+    customContent: '',
+    customTerms: '',
+    customNotes: ''
+  });
   const { toast } = useToast();
 
   const handleGeneratePDF = async () => {
@@ -60,6 +71,124 @@ export const DocumentGenerator = ({ companyData, documentTypes }: DocumentGenera
     }
   };
 
+  const handleDocumentChange = (value: string) => {
+    setSelectedDocument(value);
+    setIsEditing(false);
+    // Reset document data when changing document type
+    setDocumentData({
+      customTitle: '',
+      customContent: '',
+      customTerms: '',
+      customNotes: ''
+    });
+  };
+
+  const renderEditForm = () => {
+    if (!selectedDocument) return null;
+
+    return (
+      <div className="space-y-4 pt-4 border-t">
+        <div className="flex items-center justify-between">
+          <h3 className="font-medium">Edit Document Content</h3>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setIsEditing(!isEditing)}
+          >
+            <Edit className="h-4 w-4 mr-2" />
+            {isEditing ? 'Hide Editor' : 'Edit Content'}
+          </Button>
+        </div>
+
+        {isEditing && (
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="customTitle">Custom Title (optional)</Label>
+              <Input
+                id="customTitle"
+                value={documentData.customTitle}
+                onChange={(e) => setDocumentData({ ...documentData, customTitle: e.target.value })}
+                placeholder="Enter custom document title"
+              />
+            </div>
+
+            {selectedDocument === 'nda' && (
+              <>
+                <div>
+                  <Label htmlFor="customTerms">Custom Terms</Label>
+                  <Textarea
+                    id="customTerms"
+                    value={documentData.customTerms}
+                    onChange={(e) => setDocumentData({ ...documentData, customTerms: e.target.value })}
+                    placeholder="Add custom terms or modify existing ones..."
+                    className="min-h-[100px]"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="confidentialityPeriod">Confidentiality Period</Label>
+                  <Input
+                    id="confidentialityPeriod"
+                    value={documentData.confidentialityPeriod || '5 years'}
+                    onChange={(e) => setDocumentData({ ...documentData, confidentialityPeriod: e.target.value })}
+                    placeholder="e.g., 5 years, 10 years, indefinite"
+                  />
+                </div>
+              </>
+            )}
+
+            {(selectedDocument === 'bod' || selectedDocument === 'payment-auth') && (
+              <div>
+                <Label htmlFor="authorizationDetails">Authorization Details</Label>
+                <Textarea
+                  id="authorizationDetails"
+                  value={documentData.authorizationDetails}
+                  onChange={(e) => setDocumentData({ ...documentData, authorizationDetails: e.target.value })}
+                  placeholder="Specify authorization details..."
+                  className="min-h-[100px]"
+                />
+              </div>
+            )}
+
+            {selectedDocument === 'refund-letter' && (
+              <>
+                <div>
+                  <Label htmlFor="refundAmount">Refund Amount</Label>
+                  <Input
+                    id="refundAmount"
+                    value={documentData.refundAmount}
+                    onChange={(e) => setDocumentData({ ...documentData, refundAmount: e.target.value })}
+                    placeholder="Enter refund amount"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="refundReason">Reason for Refund</Label>
+                  <Textarea
+                    id="refundReason"
+                    value={documentData.refundReason}
+                    onChange={(e) => setDocumentData({ ...documentData, refundReason: e.target.value })}
+                    placeholder="Explain the reason for the refund..."
+                    className="min-h-[80px]"
+                  />
+                </div>
+              </>
+            )}
+
+            <div>
+              <Label htmlFor="customNotes">Additional Notes</Label>
+              <Textarea
+                id="customNotes"
+                value={documentData.customNotes}
+                onChange={(e) => setDocumentData({ ...documentData, customNotes: e.target.value })}
+                placeholder="Add any additional notes or modifications..."
+                className="min-h-[80px]"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <Card>
@@ -69,8 +198,8 @@ export const DocumentGenerator = ({ companyData, documentTypes }: DocumentGenera
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <label className="text-sm font-medium">Document Type</label>
-            <Select value={selectedDocument} onValueChange={setSelectedDocument}>
+            <Label>Document Type</Label>
+            <Select value={selectedDocument} onValueChange={handleDocumentChange}>
               <SelectTrigger>
                 <SelectValue placeholder="Select a document type" />
               </SelectTrigger>
@@ -84,14 +213,7 @@ export const DocumentGenerator = ({ companyData, documentTypes }: DocumentGenera
             </Select>
           </div>
 
-          {selectedDocument && (
-            <div className="space-y-4 pt-4 border-t">
-              <h3 className="font-medium">Document Variables</h3>
-              <p className="text-sm text-muted-foreground">
-                All company information will be automatically filled from your settings.
-              </p>
-            </div>
-          )}
+          {renderEditForm()}
 
           <Button onClick={handleGeneratePDF} className="w-full" disabled={!selectedDocument}>
             <Download className="h-4 w-4 mr-2" />
