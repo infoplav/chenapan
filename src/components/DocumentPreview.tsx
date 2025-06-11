@@ -17,13 +17,28 @@ interface CompanyData {
   managerPosition?: string;
 }
 
+interface VariablesData {
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  swiftBicCode: string;
+  managerPosition: string;
+  subsidiaryName: string;
+  subsidiaryAddress: string;
+  subsidiaryCity: string;
+  subsidiaryCountry: string;
+  companyAddress: string;
+  companyCityStateZip: string;
+}
+
 interface DocumentPreviewProps {
   documentType: string;
   companyData: CompanyData;
   documentData: any;
+  variablesData?: VariablesData;
 }
 
-export const DocumentPreview = ({ documentType, companyData, documentData }: DocumentPreviewProps) => {
+export const DocumentPreview = ({ documentType, companyData, documentData, variablesData }: DocumentPreviewProps) => {
   const currentDate = format(new Date(), 'MMMM dd, yyyy');
 
   const getFooterColor = () => {
@@ -323,8 +338,8 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
         {/* Company Information */}
         <div className="space-y-1 text-center">
           <h2 className="text-xl font-semibold text-gray-900">{companyData.hqCompanyName}</h2>
-          <p className="text-sm text-gray-500">[Company Address]</p>
-          <p className="text-sm text-gray-500">[City, State, Zip Code]</p>
+          <p className="text-sm text-gray-500">{variablesData?.companyAddress || '[Company Address]'}</p>
+          <p className="text-sm text-gray-500">{variablesData?.companyCityStateZip || '[City, State, Zip Code]'}</p>
         </div>
 
         {/* Date */}
@@ -335,7 +350,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
         {/* Subject Line */}
         <div className="pt-4">
           <p className="text-base font-semibold text-gray-900">
-            <span className="text-gray-600">Subject:</span> Confirmation of Refund Payment to {companyData.subsidiaryName}
+            <span className="text-gray-600">Subject:</span> Confirmation of Refund Payment to {variablesData?.subsidiaryName || companyData.subsidiaryName}
           </p>
         </div>
 
@@ -345,10 +360,10 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
             <span className="text-gray-600">To:</span> {companyData.generalManagerName}
           </p>
           <div className="pl-6 space-y-0.5 text-sm text-gray-600">
-            <p>{companyData.managerPosition || '[Manager\'s Position]'}</p>
-            <p>{companyData.subsidiaryName}</p>
-            <p>{companyData.subsidiaryAddress || '[Subsidiary Address]'}</p>
-            <p>{companyData.subsidiaryCity || '[City]'}, {companyData.subsidiaryCountry || '[Country]'}</p>
+            <p>{variablesData?.managerPosition || companyData.managerPosition || '[Manager\'s Position]'}</p>
+            <p>{variablesData?.subsidiaryName || companyData.subsidiaryName}</p>
+            <p>{variablesData?.subsidiaryAddress || companyData.subsidiaryAddress || '[Subsidiary Address]'}</p>
+            <p>{variablesData?.subsidiaryCity || `${companyData.subsidiaryCity || '[City]'}, ${companyData.subsidiaryCountry || '[Country]'}`}</p>
           </div>
         </div>
       </div>
@@ -358,22 +373,22 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
         <p className="text-base text-gray-900">Dear {companyData.generalManagerName},</p>
         
         <p className="text-base text-gray-700 leading-relaxed">
-          This letter confirms our commitment to refund USD {documentData.refundAmount || '[amount]'} to {companyData.subsidiaryName} within ten (10) business days following the extraordinary payment transfer processed on behalf of {companyData.hqCompanyName}.
+          This letter confirms our commitment to refund USD {documentData.refundAmount || '[amount]'} to {variablesData?.subsidiaryName || companyData.subsidiaryName} within ten (10) business days following the extraordinary payment transfer processed on behalf of {companyData.hqCompanyName}.
         </p>
 
         <p className="text-base text-gray-700 leading-relaxed">
-          {companyData.subsidiaryName} will initiate the down payment of USD {documentData.refundAmount || '[amount]'}, representing 10% of the total capital deposit required for legal establishment, subject to final approval.
+          {variablesData?.subsidiaryName || companyData.subsidiaryName} will initiate the down payment of USD {documentData.refundAmount || '[amount]'}, representing 10% of the total capital deposit required for legal establishment, subject to final approval.
         </p>
 
         <p className="text-base text-gray-700 leading-relaxed">
-          Upon completion and documentation validation, the refund will be issued to {companyData.subsidiaryName}'s designated account:
+          Upon completion and documentation validation, the refund will be issued to {variablesData?.subsidiaryName || companyData.subsidiaryName}'s designated account:
         </p>
 
         <div className="pl-6 space-y-1 text-sm text-gray-700 bg-gray-50 p-4 rounded">
-          <p>• Bank Name: [Bank Name]</p>
-          <p>• Account Name: {companyData.subsidiaryName}</p>
-          <p>• Account Number: [Account Number]</p>
-          <p>• SWIFT/BIC Code: [SWIFT/BIC Code]</p>
+          <p>• Bank Name: {variablesData?.bankName || '[Bank Name]'}</p>
+          <p>• Account Name: {variablesData?.accountName || companyData.subsidiaryName}</p>
+          <p>• Account Number: {variablesData?.accountNumber || '[Account Number]'}</p>
+          <p>• SWIFT/BIC Code: {variablesData?.swiftBicCode || '[SWIFT/BIC Code]'}</p>
         </div>
 
         <p className="text-base text-gray-700 leading-relaxed">

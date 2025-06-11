@@ -1,13 +1,15 @@
+
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FileText, Building, CreditCard, RefreshCw, Users, Handshake, Receipt } from "lucide-react";
+import { FileText, Building, CreditCard, RefreshCw, Users, Handshake, Receipt, Settings } from "lucide-react";
 import { CompanySettings } from "@/components/CompanySettings";
 import { DocumentGenerator } from "@/components/DocumentGenerator";
 import { InvoiceGenerator } from "@/components/InvoiceGenerator";
+import { VariablesSettings } from "@/components/VariablesSettings";
 
 const Index = () => {
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'settings' | 'documents' | 'invoices'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'settings' | 'documents' | 'invoices' | 'variables'>('dashboard');
   const [companyData, setCompanyData] = useState({
     logo: '',
     hqCompanyName: 'Headquarters Inc.',
@@ -23,6 +25,20 @@ const Index = () => {
     subsidiaryCity: '',
     subsidiaryCountry: '',
     managerPosition: ''
+  });
+
+  const [variablesData, setVariablesData] = useState({
+    bankName: '',
+    accountName: 'Subsidiary Ltd.',
+    accountNumber: '',
+    swiftBicCode: '',
+    managerPosition: '',
+    subsidiaryName: 'Subsidiary Ltd.',
+    subsidiaryAddress: '',
+    subsidiaryCity: '',
+    subsidiaryCountry: '',
+    companyAddress: '',
+    companyCityStateZip: ''
   });
 
   const documentTypes = [
@@ -56,6 +72,13 @@ const Index = () => {
             onClick={() => setActiveTab('settings')}
           >
             Company Settings
+          </Button>
+          <Button
+            variant={activeTab === 'variables' ? 'default' : 'outline'}
+            onClick={() => setActiveTab('variables')}
+          >
+            <Settings className="h-4 w-4 mr-2" />
+            Variables
           </Button>
           <Button
             variant={activeTab === 'documents' ? 'default' : 'outline'}
@@ -119,8 +142,12 @@ const Index = () => {
           <CompanySettings companyData={companyData} setCompanyData={setCompanyData} />
         )}
 
+        {activeTab === 'variables' && (
+          <VariablesSettings variablesData={variablesData} setVariablesData={setVariablesData} />
+        )}
+
         {activeTab === 'documents' && (
-          <DocumentGenerator companyData={companyData} documentTypes={documentTypes} />
+          <DocumentGenerator companyData={companyData} documentTypes={documentTypes} variablesData={variablesData} />
         )}
 
         {activeTab === 'invoices' && (

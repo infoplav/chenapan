@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -23,6 +22,20 @@ interface CompanyData {
   lawFirmColor?: string;
 }
 
+interface VariablesData {
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  swiftBicCode: string;
+  managerPosition: string;
+  subsidiaryName: string;
+  subsidiaryAddress: string;
+  subsidiaryCity: string;
+  subsidiaryCountry: string;
+  companyAddress: string;
+  companyCityStateZip: string;
+}
+
 interface DocumentType {
   id: string;
   name: string;
@@ -33,9 +46,10 @@ interface DocumentType {
 interface DocumentGeneratorProps {
   companyData: CompanyData;
   documentTypes: DocumentType[];
+  variablesData: VariablesData;
 }
 
-export const DocumentGenerator = ({ companyData, documentTypes }: DocumentGeneratorProps) => {
+export const DocumentGenerator = ({ companyData, documentTypes, variablesData }: DocumentGeneratorProps) => {
   const [selectedDocument, setSelectedDocument] = useState<string>('');
   const [isEditing, setIsEditing] = useState(false);
   const [documentData, setDocumentData] = useState<any>({
@@ -233,6 +247,7 @@ export const DocumentGenerator = ({ companyData, documentTypes }: DocumentGenera
               documentType={selectedDocument} 
               companyData={companyData}
               documentData={documentData}
+              variablesData={variablesData}
             />
           ) : (
             <div className="flex items-center justify-center h-96 text-muted-foreground">

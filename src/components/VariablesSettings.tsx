@@ -1,0 +1,181 @@
+
+import { useState } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Save } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+interface VariablesData {
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  swiftBicCode: string;
+  managerPosition: string;
+  subsidiaryName: string;
+  subsidiaryAddress: string;
+  subsidiaryCity: string;
+  subsidiaryCountry: string;
+  companyAddress: string;
+  companyCityStateZip: string;
+}
+
+interface VariablesSettingsProps {
+  variablesData: VariablesData;
+  setVariablesData: (data: VariablesData) => void;
+}
+
+export const VariablesSettings = ({ variablesData, setVariablesData }: VariablesSettingsProps) => {
+  const { toast } = useToast();
+
+  const handleSave = () => {
+    toast({
+      title: "Success",
+      description: "Variables saved successfully!",
+    });
+  };
+
+  const handleInputChange = (field: keyof VariablesData, value: string) => {
+    setVariablesData({
+      ...variablesData,
+      [field]: value
+    });
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto space-y-6">
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-foreground mb-2">Document Variables</h2>
+        <p className="text-muted-foreground">Configure variables that appear in your documents</p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Bank Information */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Bank Information</CardTitle>
+            <CardDescription>Banking details for refund letters</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="bankName">Bank Name</Label>
+              <Input
+                id="bankName"
+                value={variablesData.bankName}
+                onChange={(e) => handleInputChange('bankName', e.target.value)}
+                placeholder="Enter bank name"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="accountName">Account Name</Label>
+              <Input
+                id="accountName"
+                value={variablesData.accountName}
+                onChange={(e) => handleInputChange('accountName', e.target.value)}
+                placeholder="Enter account name"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="accountNumber">Account Number</Label>
+              <Input
+                id="accountNumber"
+                value={variablesData.accountNumber}
+                onChange={(e) => handleInputChange('accountNumber', e.target.value)}
+                placeholder="Enter account number"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="swiftBicCode">SWIFT/BIC Code</Label>
+              <Input
+                id="swiftBicCode"
+                value={variablesData.swiftBicCode}
+                onChange={(e) => handleInputChange('swiftBicCode', e.target.value)}
+                placeholder="Enter SWIFT/BIC code"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Address Information */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Address Information</CardTitle>
+            <CardDescription>Company and subsidiary address details</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="managerPosition">Manager's Position</Label>
+              <Input
+                id="managerPosition"
+                value={variablesData.managerPosition}
+                onChange={(e) => handleInputChange('managerPosition', e.target.value)}
+                placeholder="Enter manager's position"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="subsidiaryName">Subsidiary Name</Label>
+              <Input
+                id="subsidiaryName"
+                value={variablesData.subsidiaryName}
+                onChange={(e) => handleInputChange('subsidiaryName', e.target.value)}
+                placeholder="Enter subsidiary name"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="subsidiaryAddress">Subsidiary Address</Label>
+              <Input
+                id="subsidiaryAddress"
+                value={variablesData.subsidiaryAddress}
+                onChange={(e) => handleInputChange('subsidiaryAddress', e.target.value)}
+                placeholder="Enter subsidiary address"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="subsidiaryCity">Subsidiary City, Country</Label>
+              <Input
+                id="subsidiaryCity"
+                value={variablesData.subsidiaryCity}
+                onChange={(e) => handleInputChange('subsidiaryCity', e.target.value)}
+                placeholder="Enter city, country"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="companyAddress">Company Address</Label>
+              <Input
+                id="companyAddress"
+                value={variablesData.companyAddress}
+                onChange={(e) => handleInputChange('companyAddress', e.target.value)}
+                placeholder="Enter company address"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="companyCityStateZip">Company City, State, Zip</Label>
+              <Input
+                id="companyCityStateZip"
+                value={variablesData.companyCityStateZip}
+                onChange={(e) => handleInputChange('companyCityStateZip', e.target.value)}
+                placeholder="Enter city, state, zip code"
+              />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="flex justify-end">
+        <Button onClick={handleSave} className="flex items-center gap-2">
+          <Save className="h-4 w-4" />
+          Save Variables
+        </Button>
+      </div>
+    </div>
+  );
+};
