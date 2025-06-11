@@ -322,40 +322,41 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   );
 
   const renderRefundLetter = () => (
-    <div className="space-y-6 p-12 bg-white text-base min-h-full flex flex-col">
-      {/* Professional Header */}
-      <div className="space-y-8 pb-8">
-        {/* Company Letterhead */}
-        <div className="text-center border-b border-gray-100 pb-6">
+    <div className="space-y-4 p-8 bg-white text-base min-h-full flex flex-col">
+      {/* Professional Header with Logo Left, Company Info Right */}
+      <div className="flex justify-between items-start pb-4 border-b border-gray-200">
+        {/* Left side - Logo and Company Letterhead */}
+        <div className="flex items-center space-x-4">
           {companyData.logo && (
-            <div className="flex justify-center mb-4">
-              <img src={companyData.logo} alt="Company Logo" className="h-16 object-contain" />
-            </div>
+            <img src={companyData.logo} alt="Company Logo" className="h-12 object-contain" />
           )}
-          <div className="text-xs text-gray-400 uppercase tracking-wider mb-4">Company Letterhead</div>
+          <div>
+            <div className="text-xs text-gray-400 uppercase tracking-wider">Company Letterhead</div>
+          </div>
         </div>
 
-        {/* Company Information */}
-        <div className="space-y-1 text-center">
-          <h2 className="text-xl font-semibold text-gray-900">{companyData.hqCompanyName}</h2>
-          <p className="text-sm text-gray-500">{variablesData?.companyAddress || '[Company Address]'}</p>
-          <p className="text-sm text-gray-500">{variablesData?.companyCityStateZip || '[City, State, Zip Code]'}</p>
+        {/* Right side - Company Information */}
+        <div className="text-right space-y-1">
+          <h2 className="text-lg font-semibold text-gray-900">{companyData.hqCompanyName}</h2>
+          <p className="text-sm text-gray-600">{variablesData?.companyAddress || '[Company Address]'}</p>
+          <p className="text-sm text-gray-600">{variablesData?.companyCityStateZip || '[City, State, Zip Code]'}</p>
         </div>
+      </div>
 
-        {/* Date */}
+      {/* Date and Subject */}
+      <div className="space-y-3">
         <div className="text-right">
           <p className="text-base text-gray-700">{currentDate}</p>
         </div>
 
-        {/* Subject Line */}
-        <div className="pt-4">
+        <div>
           <p className="text-base font-semibold text-gray-900">
             <span className="text-gray-600">Subject:</span> Confirmation of Refund Payment to {variablesData?.subsidiaryName || companyData.subsidiaryName}
           </p>
         </div>
 
         {/* Recipient Information */}
-        <div className="pt-4 space-y-1">
+        <div className="space-y-1">
           <p className="text-base text-gray-900">
             <span className="text-gray-600">To:</span> {companyData.generalManagerName}
           </p>
@@ -369,7 +370,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
       </div>
 
       {/* Letter Content */}
-      <div className="space-y-4 flex-grow">
+      <div className="space-y-3 flex-grow">
         <p className="text-base text-gray-900">Dear {companyData.generalManagerName},</p>
         
         <p className="text-base text-gray-700 leading-relaxed">
@@ -384,7 +385,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           Upon completion and documentation validation, the refund will be issued to {variablesData?.subsidiaryName || companyData.subsidiaryName}'s designated account:
         </p>
 
-        <div className="pl-6 space-y-1 text-sm text-gray-700 bg-gray-50 p-4 rounded">
+        <div className="pl-4 space-y-1 text-sm text-gray-700 bg-gray-50 p-3 rounded">
           <p>• Bank Name: {variablesData?.bankName || '[Bank Name]'}</p>
           <p>• Account Name: {variablesData?.accountName || companyData.subsidiaryName}</p>
           <p>• Account Number: {variablesData?.accountNumber || '[Account Number]'}</p>
@@ -396,7 +397,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         </p>
 
         {documentData.refundReason && (
-          <div className="pt-4 border-t border-gray-100">
+          <div className="pt-2 border-t border-gray-100">
             <p className="text-base text-gray-700 leading-relaxed">
               <strong>Additional Details:</strong>
             </p>
@@ -407,21 +408,21 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         )}
 
         {documentData.customNotes && (
-          <div className="pt-4 border-t border-gray-100">
+          <div className="pt-2 border-t border-gray-100">
             <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
               {documentData.customNotes}
             </p>
           </div>
         )}
 
-        <p className="text-base text-gray-700 mt-6">Sincerely,</p>
+        <p className="text-base text-gray-700 mt-4">Sincerely,</p>
       </div>
 
       {/* Signature Section */}
-      <div className="pt-6 border-t border-gray-100">
-        <div className="border-b border-gray-200 mb-4 pb-6 min-h-[60px] flex items-end">
+      <div className="pt-4 border-t border-gray-100">
+        <div className="border-b border-gray-200 mb-3 pb-4 min-h-[50px] flex items-end">
           {companyData.ceoSignature && (
-            <img src={companyData.ceoSignature} alt="Signature" className="h-12" />
+            <img src={companyData.ceoSignature} alt="Signature" className="h-10" />
           )}
         </div>
         <div className="space-y-1">
@@ -432,9 +433,9 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
       </div>
 
       {/* Footer */}
-      <div className="mt-auto pt-8">
+      <div className="mt-auto pt-4">
         <div 
-          className="w-full h-1 mb-4"
+          className="w-full h-1 mb-3"
           style={{ backgroundColor: getFooterColor() }}
         ></div>
         <div className="text-center">
