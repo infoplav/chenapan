@@ -307,100 +307,112 @@ export const DocumentPreview = ({ documentType, companyData, documentData }: Doc
   );
 
   const renderRefundLetter = () => (
-    <div className="space-y-5 p-12 bg-white text-base min-h-full flex flex-col">
-      <div className="text-center pb-5 border-b border-gray-100">
-        {companyData.logo && (
-          <div className="flex justify-center mb-4">
-            <img src={companyData.logo} alt="Company Logo" className="h-12 object-contain" />
-          </div>
-        )}
-        <h1 className="text-2xl font-medium text-gray-900 mb-3">
-          {getDocumentTitle("Letter of Refund – Official Document")}
-        </h1>
-      </div>
-      
-      <div className="space-y-5 flex-grow">
-        {/* Company Header */}
-        <div className="space-y-1">
-          <p className="text-base text-gray-600">[Company Letterhead]</p>
-          <p className="text-base font-semibold">{companyData.hqCompanyName}</p>
-          <p className="text-base text-gray-600">[Company Address]</p>
-          <p className="text-base text-gray-600">[City, State, Zip Code]</p>
-          <p className="text-base text-gray-600">{currentDate}</p>
+    <div className="space-y-6 p-12 bg-white text-base min-h-full flex flex-col">
+      {/* Professional Header */}
+      <div className="space-y-8 pb-8">
+        {/* Company Letterhead */}
+        <div className="text-center border-b border-gray-100 pb-6">
+          {companyData.logo && (
+            <div className="flex justify-center mb-4">
+              <img src={companyData.logo} alt="Company Logo" className="h-16 object-contain" />
+            </div>
+          )}
+          <div className="text-xs text-gray-400 uppercase tracking-wider mb-4">Company Letterhead</div>
         </div>
 
-        <div className="py-3">
-          <p className="text-base font-semibold">
-            Subject: Confirmation of Refund Payment to {companyData.subsidiaryName}
+        {/* Company Information */}
+        <div className="space-y-1 text-center">
+          <h2 className="text-xl font-semibold text-gray-900">{companyData.hqCompanyName}</h2>
+          <p className="text-sm text-gray-500">[Company Address]</p>
+          <p className="text-sm text-gray-500">[City, State, Zip Code]</p>
+        </div>
+
+        {/* Date */}
+        <div className="text-right">
+          <p className="text-base text-gray-700">{currentDate}</p>
+        </div>
+
+        {/* Subject Line */}
+        <div className="pt-4">
+          <p className="text-base font-semibold text-gray-900">
+            <span className="text-gray-600">Subject:</span> Confirmation of Refund Payment to {companyData.subsidiaryName}
           </p>
         </div>
 
         {/* Recipient Information */}
+        <div className="pt-4 space-y-1">
+          <p className="text-base text-gray-900">
+            <span className="text-gray-600">To:</span> {companyData.generalManagerName}
+          </p>
+          <div className="pl-6 space-y-0.5 text-sm text-gray-600">
+            <p>{companyData.managerPosition || '[Manager\'s Position]'}</p>
+            <p>{companyData.subsidiaryName}</p>
+            <p>{companyData.subsidiaryAddress || '[Subsidiary Address]'}</p>
+            <p>{companyData.subsidiaryCity || '[City]'}, {companyData.subsidiaryCountry || '[Country]'}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Letter Content */}
+      <div className="space-y-4 flex-grow">
+        <p className="text-base text-gray-900">Dear {companyData.generalManagerName},</p>
+        
+        <p className="text-base text-gray-700 leading-relaxed">
+          This letter confirms our commitment to refund USD {documentData.refundAmount || '[amount]'} to {companyData.subsidiaryName} within ten (10) business days following the extraordinary payment transfer processed on behalf of {companyData.hqCompanyName}.
+        </p>
+
+        <p className="text-base text-gray-700 leading-relaxed">
+          {companyData.subsidiaryName} will initiate the down payment of USD {documentData.refundAmount || '[amount]'}, representing 10% of the total capital deposit required for legal establishment, subject to final approval.
+        </p>
+
+        <p className="text-base text-gray-700 leading-relaxed">
+          Upon completion and documentation validation, the refund will be issued to {companyData.subsidiaryName}'s designated account:
+        </p>
+
+        <div className="pl-6 space-y-1 text-sm text-gray-700 bg-gray-50 p-4 rounded">
+          <p>• Bank Name: [Bank Name]</p>
+          <p>• Account Name: {companyData.subsidiaryName}</p>
+          <p>• Account Number: [Account Number]</p>
+          <p>• SWIFT/BIC Code: [SWIFT/BIC Code]</p>
+        </div>
+
+        <p className="text-base text-gray-700 leading-relaxed">
+          All transaction steps must be completed through encrypted communication channels per the signed NDA confidentiality protocol.
+        </p>
+
+        {documentData.refundReason && (
+          <div className="pt-4 border-t border-gray-100">
+            <p className="text-base text-gray-700 leading-relaxed">
+              <strong>Additional Details:</strong>
+            </p>
+            <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
+              {documentData.refundReason}
+            </p>
+          </div>
+        )}
+
+        {documentData.customNotes && (
+          <div className="pt-4 border-t border-gray-100">
+            <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
+              {documentData.customNotes}
+            </p>
+          </div>
+        )}
+
+        <p className="text-base text-gray-700 mt-6">Sincerely,</p>
+      </div>
+
+      {/* Signature Section */}
+      <div className="pt-6 border-t border-gray-100">
+        <div className="border-b border-gray-200 mb-4 pb-6 min-h-[60px] flex items-end">
+          {companyData.ceoSignature && (
+            <img src={companyData.ceoSignature} alt="Signature" className="h-12" />
+          )}
+        </div>
         <div className="space-y-1">
-          <p className="text-base">To: {companyData.generalManagerName}</p>
-          <p className="text-base">{companyData.managerPosition || '[Manager\'s Position]'}</p>
-          <p className="text-base">{companyData.subsidiaryName}</p>
-          <p className="text-base">{companyData.subsidiaryAddress || '[Subsidiary Address]'}</p>
-          <p className="text-base">{companyData.subsidiaryCity || '[City]'}, {companyData.subsidiaryCountry || '[Country]'}</p>
-        </div>
-
-        <div className="space-y-3">
-          <p className="text-base">Dear {companyData.generalManagerName},</p>
-          
-          <p className="text-base text-gray-700 leading-relaxed">
-            This letter confirms our commitment to refund USD {documentData.refundAmount || '[amount]'} to {companyData.subsidiaryName} within ten (10) business days following the extraordinary payment transfer processed on behalf of {companyData.hqCompanyName}.
-          </p>
-
-          <p className="text-base text-gray-700 leading-relaxed">
-            {companyData.subsidiaryName} will initiate the down payment of USD {documentData.refundAmount || '[amount]'}, representing 10% of the total capital deposit required for legal establishment, subject to final approval.
-          </p>
-
-          <p className="text-base text-gray-700 leading-relaxed">
-            Upon completion and documentation validation, the refund will be issued to {companyData.subsidiaryName}'s designated account:
-          </p>
-
-          <div className="pl-4 space-y-1 text-sm text-gray-700">
-            <p>- Bank Name: [Bank Name]</p>
-            <p>- Account Name: {companyData.subsidiaryName}</p>
-            <p>- Account Number: [Account Number]</p>
-            <p>- SWIFT/BIC Code: [SWIFT/BIC Code]</p>
-          </div>
-
-          <p className="text-base text-gray-700 leading-relaxed">
-            All transaction steps must be completed through encrypted communication channels per the signed NDA confidentiality protocol.
-          </p>
-
-          {documentData.refundReason && (
-            <div className="pt-3 border-t border-gray-100">
-              <p className="text-base text-gray-700 leading-relaxed">
-                <strong>Additional Details:</strong>
-              </p>
-              <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
-                {documentData.refundReason}
-              </p>
-            </div>
-          )}
-
-          {documentData.customNotes && (
-            <div className="pt-3 border-t border-gray-100">
-              <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
-                {documentData.customNotes}
-              </p>
-            </div>
-          )}
-
-          <p className="text-base text-gray-700 mt-6">Sincerely,</p>
-        </div>
-
-        <div className="pt-6 border-t border-gray-100">
-          <div className="border-b border-gray-200 mb-3 pb-6 min-h-[50px] flex items-end">
-            {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="Signature" className="h-10" />
-            )}
-          </div>
-          <p className="font-semibold text-base">{companyData.hqCeoName}, CEO</p>
+          <p className="font-semibold text-base text-gray-900">{companyData.hqCeoName}, CEO</p>
           <p className="text-base text-gray-600">{companyData.hqCompanyName}</p>
-          <p className="text-base text-gray-600">Date: {currentDate}</p>
+          <p className="text-base text-gray-500">Date: {currentDate}</p>
         </div>
       </div>
 
