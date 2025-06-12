@@ -16,6 +16,7 @@ interface CompanyData {
   invoiceLogo: string;
   lawFirmLogo: string;
   lawFirmColor: string;
+  lawFirmGradientColor: string;
   subsidiaryAddress: string;
   subsidiaryCity: string;
   subsidiaryCountry: string;
@@ -156,7 +157,7 @@ export const CompanySettings = ({ companyData, setCompanyData }: CompanySettings
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="lawFirmColor">Law Firm Color</Label>
+            <Label htmlFor="lawFirmColor">Law Firm Color (Start)</Label>
             <div className="flex gap-2">
               <Input
                 id="lawFirmColor"
@@ -168,7 +169,26 @@ export const CompanySettings = ({ companyData, setCompanyData }: CompanySettings
               <Input
                 value={companyData.lawFirmColor}
                 onChange={(e) => handleInputChange('lawFirmColor', e.target.value)}
-                placeholder="#1e40af"
+                placeholder="#dc2626"
+                className="flex-1"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="lawFirmGradientColor">Law Firm Gradient Color (End)</Label>
+            <div className="flex gap-2">
+              <Input
+                id="lawFirmGradientColor"
+                type="color"
+                value={companyData.lawFirmGradientColor || '#b91c1c'}
+                onChange={(e) => handleInputChange('lawFirmGradientColor', e.target.value)}
+                className="w-20 h-10"
+              />
+              <Input
+                value={companyData.lawFirmGradientColor || '#b91c1c'}
+                onChange={(e) => handleInputChange('lawFirmGradientColor', e.target.value)}
+                placeholder="#b91c1c"
                 className="flex-1"
               />
             </div>
