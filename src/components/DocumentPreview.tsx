@@ -1,4 +1,3 @@
-
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -113,42 +112,56 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         ) : (
           <h1 className="text-3xl font-semibold text-gray-800 mb-2">{companyData.hqCompanyName}</h1>
         )}
-        <h2 className="text-2xl font-light text-gray-700">{documentData.customTitle || 'Payment Authorization Letter'}</h2>
+        <h2 className="text-2xl font-light text-gray-700">{documentData.customTitle || 'Special Authorization for Payment'}</h2>
       </div>
 
       <div className="mb-8">
         <p className="text-base text-gray-700 leading-relaxed">
-          To Whom It May Concern,
+          Date: {currentDate}
         </p>
         <p className="text-base text-gray-700 leading-relaxed mt-4">
-          This letter serves as authorization for the following payment:
+          To Whom It May Concern,
         </p>
       </div>
 
-      {documentData.authorizationDetails && (
-        <div className="mb-8">
-          <h3 className="text-base font-semibold text-gray-800 mb-2">Authorization Details:</h3>
-          <p className="text-base text-gray-700 leading-relaxed">{documentData.authorizationDetails}</p>
+      <div className="mb-8">
+        <p className="text-base text-gray-700 leading-relaxed">
+          I, {companyData.hqCeoName}, Chief Executive Officer of {companyData.hqCompanyName}, hereby authorize and instruct our subsidiary company, {companyData.subsidiaryName}, through its Managing Director, {companyData.generalManagerName}, to proceed with the following payment authorization:
+        </p>
+      </div>
+
+      <div className="mb-8">
+        <h3 className="text-base font-semibold text-gray-800 mb-4">Authorization Details:</h3>
+        <div className="bg-gray-50 p-4 rounded border-l-4 border-blue-500">
+          <p className="text-base text-gray-700 leading-relaxed">
+            {documentData.authorizationDetails || 'This authorization covers all payments related to operational expenses, vendor payments, and strategic business transactions as approved by the board of directors and in accordance with our established financial protocols.'}
+          </p>
         </div>
-      )}
+      </div>
 
       <div className="mb-8">
         <p className="text-base text-gray-700 leading-relaxed">
-          We appreciate your prompt attention to this matter.
+          This authorization is granted under the full corporate authority of {companyData.hqCompanyName} and is effective immediately upon execution of this document. All payments made under this authorization shall be properly documented and reported through our standard financial reporting procedures.
+        </p>
+      </div>
+
+      <div className="mb-8">
+        <p className="text-base text-gray-700 leading-relaxed">
+          Should you have any questions regarding this authorization, please do not hesitate to contact our corporate headquarters directly.
         </p>
       </div>
 
       <div className="mt-12">
         <div className="flex justify-between items-center">
           <div>
-            <p className="text-base text-gray-700">{companyData.generalManagerName}</p>
-            <p className="text-sm text-gray-600">{variablesData?.managerPosition || companyData.managerPosition || 'General Manager'}</p>
+            <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
+            <p className="text-sm text-gray-600">Chief Executive Officer</p>
+            <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
           </div>
           {companyData.ceoSignature && (
             <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain" />
           )}
         </div>
-        <p className="text-sm text-gray-500 mt-2">Date: {currentDate}</p>
       </div>
 
       {documentData.customNotes && (
@@ -158,7 +171,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         </div>
       )}
 
-      <div className="mt-12 text-center">
+      <div className="mt-12 text-center border-t pt-4">
         <p className="text-sm text-gray-500">
           {variablesData?.footerText || `© ${new Date().getFullYear()} ${companyData.hqCompanyName}. All rights reserved.`}
         </p>
@@ -174,45 +187,75 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         ) : (
           <h1 className="text-3xl font-semibold text-gray-800 mb-2">{companyData.hqCompanyName}</h1>
         )}
-        <h2 className="text-2xl font-light text-gray-700">{documentData.customTitle || 'Refund Confirmation Letter'}</h2>
+        <h2 className="text-2xl font-light text-gray-700">{documentData.customTitle || 'Letter of Refund Confirmation'}</h2>
       </div>
 
       <div className="mb-8">
         <p className="text-base text-gray-700 leading-relaxed">
-          Dear Customer,
+          Date: {currentDate}
         </p>
         <p className="text-base text-gray-700 leading-relaxed mt-4">
-          We are writing to confirm that we have processed a refund for the following amount:
-        </p>
-      </div>
-
-      <div className="mb-8">
-        <h3 className="text-base font-semibold text-gray-800 mb-2">Refund Details:</h3>
-        <p className="text-base text-gray-700 leading-relaxed">
-          Amount: ${documentData.refundAmount || '0.00'}
-        </p>
-        <p className="text-base text-gray-700 leading-relaxed">
-          Reason: {documentData.refundReason || 'No reason specified.'}
+          Dear Valued Customer,
         </p>
       </div>
 
       <div className="mb-8">
         <p className="text-base text-gray-700 leading-relaxed">
-          We appreciate your business and apologize for any inconvenience caused.
+          We are writing to formally confirm that {companyData.hqCompanyName} has processed and approved a refund request as detailed below. This letter serves as official documentation of the refund transaction and our commitment to customer satisfaction.
+        </p>
+      </div>
+
+      <div className="mb-8">
+        <h3 className="text-base font-semibold text-gray-800 mb-4">Refund Details:</h3>
+        <div className="bg-gray-50 p-4 rounded border-l-4 border-green-500">
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <p className="text-sm text-gray-600 font-medium">Refund Amount:</p>
+              <p className="text-lg text-gray-800 font-semibold">${documentData.refundAmount || '0.00'}</p>
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 font-medium">Processing Date:</p>
+              <p className="text-base text-gray-700">{currentDate}</p>
+            </div>
+          </div>
+          <div className="mt-4">
+            <p className="text-sm text-gray-600 font-medium">Reason for Refund:</p>
+            <p className="text-base text-gray-700 leading-relaxed">
+              {documentData.refundReason || 'Customer service adjustment as per company policy and customer satisfaction guarantee.'}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mb-8">
+        <p className="text-base text-gray-700 leading-relaxed">
+          The refund amount will be processed through the original payment method within 5-7 business days. You will receive a separate notification once the funds have been successfully transferred to your account.
+        </p>
+      </div>
+
+      <div className="mb-8">
+        <p className="text-base text-gray-700 leading-relaxed">
+          We sincerely apologize for any inconvenience that may have led to this refund request. At {companyData.hqCompanyName}, customer satisfaction is our top priority, and we are committed to continuously improving our services to better serve you in the future.
+        </p>
+      </div>
+
+      <div className="mb-8">
+        <p className="text-base text-gray-700 leading-relaxed">
+          If you have any questions regarding this refund or need further assistance, please do not hesitate to contact our customer service team.
         </p>
       </div>
 
       <div className="mt-12">
         <div className="flex justify-between items-center">
           <div>
-            <p className="text-base text-gray-700">{companyData.generalManagerName}</p>
-            <p className="text-sm text-gray-600">{variablesData?.managerPosition || companyData.managerPosition || 'General Manager'}</p>
+            <p className="text-base text-gray-700 font-semibold">{companyData.generalManagerName}</p>
+            <p className="text-sm text-gray-600">{variablesData?.managerPosition || companyData.managerPosition || 'Customer Service Manager'}</p>
+            <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
           </div>
           {companyData.ceoSignature && (
-            <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain" />
+            <img src={companyData.ceoSignature} alt="Signature" className="h-12 object-contain" />
           )}
         </div>
-        <p className="text-sm text-gray-500 mt-2">Date: {currentDate}</p>
       </div>
 
       {documentData.customNotes && (
@@ -222,7 +265,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         </div>
       )}
 
-      <div className="mt-12 text-center">
+      <div className="mt-12 text-center border-t pt-4">
         <p className="text-sm text-gray-500">
           {variablesData?.footerText || `© ${new Date().getFullYear()} ${companyData.hqCompanyName}. All rights reserved.`}
         </p>
@@ -247,44 +290,86 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           <h2 className="text-2xl font-light text-gray-700">{documentData.customTitle || 'Board of Directors Resolution'}</h2>
         </div>
 
+        {/* Document Header */}
+        <div className="mb-8">
+          <p className="text-base text-gray-700 leading-relaxed">
+            <strong>Date:</strong> {currentDate}
+          </p>
+          <p className="text-base text-gray-700 leading-relaxed">
+            <strong>Company:</strong> {companyData.hqCompanyName}
+          </p>
+        </div>
+
         {/* Introduction */}
         <div className="mb-8">
+          <h3 className="text-lg font-semibold text-gray-800 mb-4">Unanimous Written Consent of the Board of Directors</h3>
           <p className="text-base text-gray-700 leading-relaxed">
-            We, the undersigned, being all the members of the Board of Directors of {companyData.hqCompanyName},
-            hereby consent to the adoption of the following resolutions:
+            We, the undersigned, being all the members of the Board of Directors of {companyData.hqCompanyName} (the "Company"), 
+            hereby consent to the adoption of the following resolutions without a meeting, pursuant to the Company's bylaws and 
+            applicable corporate law provisions:
           </p>
         </div>
 
-        {/* Resolution Section */}
+        {/* Resolutions Section */}
         <div className="mb-8">
-          <h3 className="text-base font-semibold text-gray-800 mb-2">Resolutions:</h3>
-          <p className="text-base text-gray-700 leading-relaxed">
-            1. Approval of the appointment of {recipientFullName} as a new member of the Board of Directors.
-          </p>
-          <p className="text-base text-gray-700 leading-relaxed mt-4">
-            2. Approval of the establishment of a new subsidiary, {newEntityName}, to expand our operations in Europe.
-          </p>
+          <h3 className="text-lg font-semibold text-gray-800 mb-4">RESOLVED:</h3>
+          
+          <div className="space-y-6">
+            <div className="bg-gray-50 p-4 rounded border-l-4 border-blue-500">
+              <p className="text-base text-gray-700 leading-relaxed">
+                <strong>1. Board Appointment:</strong> That {recipientFullName} is hereby appointed as a member of the Board of Directors 
+                of the Company, effective immediately, to serve until the next annual meeting of shareholders or until a successor 
+                is duly elected and qualified.
+              </p>
+            </div>
+            
+            <div className="bg-gray-50 p-4 rounded border-l-4 border-blue-500">
+              <p className="text-base text-gray-700 leading-relaxed">
+                <strong>2. Subsidiary Establishment:</strong> That the Company is hereby authorized to establish a new subsidiary 
+                entity, {newEntityName}, for the purpose of expanding operations and strategic business development in the European market.
+              </p>
+            </div>
+            
+            <div className="bg-gray-50 p-4 rounded border-l-4 border-blue-500">
+              <p className="text-base text-gray-700 leading-relaxed">
+                <strong>3. Authority Delegation:</strong> That the Chief Executive Officer is hereby authorized to take all 
+                necessary actions to implement these resolutions, including but not limited to executing incorporation documents, 
+                appointing officers, and establishing corporate banking relationships for the new subsidiary.
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* Confirmation */}
+        {/* Effective Date */}
         <div className="mb-8">
           <p className="text-base text-gray-700 leading-relaxed">
-            This resolution is effective as of the date first written above.
+            <strong>FURTHER RESOLVED:</strong> That these resolutions shall be effective as of the date first written above and 
+            shall be inserted in the minute book of the Company as if adopted at a duly convened meeting of the Board of Directors.
           </p>
         </div>
 
         {/* Signature Section */}
-        <div className="mt-12">
-          <div className="flex justify-between items-center">
+        <div className="mt-12 pt-8 border-t border-gray-200">
+          <h4 className="text-lg font-semibold text-gray-800 mb-6">Director Signatures:</h4>
+          
+          <div className="space-y-8">
             <div>
-              <p className="text-base text-gray-700">{companyData.hqCeoName}</p>
-              <p className="text-sm text-gray-600">Chief Executive Officer</p>
+              <div className="flex justify-between items-center">
+                <div className="flex-1">
+                  <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
+                  <p className="text-sm text-gray-600">Chief Executive Officer & Director</p>
+                  <div className="mt-2 border-b border-gray-300 w-64"></div>
+                  <p className="text-xs text-gray-500 mt-1">Signature</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-sm text-gray-600">Date: {currentDate}</p>
+                  {companyData.ceoSignature && (
+                    <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain mt-2" />
+                  )}
+                </div>
+              </div>
             </div>
-            {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain" />
-            )}
           </div>
-          <p className="text-sm text-gray-500 mt-2">Date: {currentDate}</p>
         </div>
 
         {/* Additional Notes */}
@@ -296,7 +381,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         )}
 
         {/* Footer */}
-        <div className="mt-12 text-center">
+        <div className="mt-12 text-center border-t pt-4">
           <p className="text-sm text-gray-500">
             {variablesData?.footerText || `© ${new Date().getFullYear()} ${companyData.hqCompanyName}. All rights reserved.`}
           </p>
