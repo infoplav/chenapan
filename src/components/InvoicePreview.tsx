@@ -51,7 +51,19 @@ export const InvoicePreview = ({ companyData, invoiceData, variablesData }: Invo
   const dueDate = format(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), 'MMMM dd, yyyy');
 
   return (
-    <div className="bg-white w-full max-w-none mx-auto px-16 py-10 shadow-sm border border-gray-100 overflow-auto" id="invoice-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
+    <div 
+      className="bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100 overflow-auto" 
+      id="invoice-preview" 
+      style={{ 
+        width: '210mm', 
+        minHeight: '297mm', 
+        maxHeight: '100%',
+        paddingTop: '20mm',    // Top margin
+        paddingBottom: '20mm', // Bottom margin  
+        paddingLeft: '25mm',   // Left margin
+        paddingRight: '25mm'   // Right margin
+      }}
+    >
       {/* Header with Invoice Logo */}
       <div className="text-right mb-10">
         {companyData.invoiceLogo ? (
