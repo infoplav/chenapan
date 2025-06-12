@@ -398,7 +398,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
            width: '210mm', 
            minHeight: '297mm',
            position: 'relative',
-           paddingBottom: '60px' // Space for footer
+           paddingBottom: '80px' // More space for footer
          }}>
       
       {renderNDAHeader()}
@@ -589,25 +589,48 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         </div>
       </div>
 
-      {/* Footer that will repeat on each page */}
+      {/* Professional Footer matching Baker McKenzie template */}
       <div 
-        className="absolute bottom-0 left-0 right-0 h-12 bg-white border-t border-gray-200 flex items-center justify-center"
+        className="absolute bottom-0 left-0 right-0 h-16 bg-white border-t border-gray-200 flex items-center justify-between px-8"
         style={{
           position: 'absolute',
           bottom: '0',
           left: '0',
           right: '0',
-          height: '48px',
+          height: '64px',
           backgroundColor: 'white',
           borderTop: '1px solid #e5e7eb',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: 'space-between',
+          paddingLeft: '32px',
+          paddingRight: '32px',
           zIndex: 10
         }}
       >
-        <div className="text-sm text-gray-500">
-          www.bakermckenzie.com
+        {/* Baker McKenzie Logo */}
+        <div className="flex items-center">
+          {companyData.lawFirmLogo ? (
+            <img 
+              src={companyData.lawFirmLogo} 
+              alt="Baker McKenzie" 
+              className="h-8 object-contain"
+            />
+          ) : (
+            <div className="text-sm font-semibold text-red-600">
+              Baker McKenzie.
+            </div>
+          )}
+        </div>
+        
+        {/* Page Number with Red Bar */}
+        <div className="flex items-center">
+          <span className="text-sm text-gray-600 mr-3">Page 1/1</span>
+          <div 
+            className="w-8 h-8 flex items-center justify-center"
+            style={{ backgroundColor: '#dc2626' }}
+          >
+          </div>
         </div>
       </div>
     </div>
