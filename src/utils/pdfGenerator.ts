@@ -38,7 +38,6 @@ export const generatePDF = async (documentType: string, companyData: any, docume
     const pdfWidth = 210; // A4 width in mm
     const pdfHeight = 297; // A4 height in mm
     const footerHeight = 15; // Height reserved for footer (matching template)
-    const contentHeight = pdfHeight - footerHeight;
     
     // Define margins that match the preview (converting from mm to PDF points)
     const leftMargin = 25; // 25mm left margin
@@ -48,7 +47,7 @@ export const generatePDF = async (documentType: string, companyData: any, docume
     
     // Calculate content area within margins
     const contentWidth = pdfWidth - leftMargin - rightMargin; // 160mm usable width
-    const usableHeight = pdfHeight - topMargin - bottomMargin; // 257mm usable height
+    const usableHeight = pdfHeight - topMargin - bottomMargin - footerHeight; // Available height for content
     
     // Calculate image dimensions to fit within margins
     const imgWidth = contentWidth;
@@ -57,7 +56,7 @@ export const generatePDF = async (documentType: string, companyData: any, docume
     let heightLeft = imgHeight;
     let position = topMargin; // Start at top margin
     let pageNumber = 1;
-    let totalPages = Math.ceil(imgHeight / (usableHeight - footerHeight));
+    let totalPages = Math.ceil(imgHeight / usableHeight);
 
     // Add first page with proper margins
     pdf.addImage(imgData, 'PNG', leftMargin, position, imgWidth, imgHeight);
@@ -78,11 +77,12 @@ export const generatePDF = async (documentType: string, companyData: any, docume
       pdf.rect(pdfWidth - rightMargin - 15, pdfHeight - 12, 6, 6, 'F');
     }
     
-    heightLeft -= (usableHeight - footerHeight);
+    heightLeft -= usableHeight;
 
-    // Add additional pages if needed with proper margins
+    // Add additional pages if needed with proper margins and spacing
     while (heightLeft >= 0) {
-      position = topMargin - (imgHeight - heightLeft); // Adjust position for continuation
+      // Calculate position for next page content - start from top margin
+      position = topMargin - (imgHeight - heightLeft);
       pdf.addPage();
       pageNumber++;
       pdf.addImage(imgData, 'PNG', leftMargin, position, imgWidth, imgHeight);
@@ -103,7 +103,7 @@ export const generatePDF = async (documentType: string, companyData: any, docume
         pdf.rect(pdfWidth - rightMargin - 15, pdfHeight - 12, 6, 6, 'F');
       }
       
-      heightLeft -= (usableHeight - footerHeight);
+      heightLeft -= usableHeight;
     }
 
     const fileName = documentType === 'invoice' 
