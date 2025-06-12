@@ -13,16 +13,11 @@ export const generatePDF = async (documentType: string, companyData: any, docume
   try {
     // Add proper margins to the element before capturing
     const originalStyle = element.style.cssText;
-    element.style.padding = '40px 30px 80px 30px'; // Extra bottom padding for footer
+    element.style.padding = '0'; // Remove padding for exact capture
     element.style.maxWidth = '210mm'; // A4 width
     element.style.margin = '0 auto';
     element.style.backgroundColor = '#ffffff';
     element.style.boxSizing = 'border-box';
-
-    // For NDA documents, ensure footer spacing
-    if (documentType === 'nda') {
-      element.style.paddingBottom = '100px'; // More space for footer
-    }
 
     const canvas = await html2canvas(element, {
       scale: 2,
@@ -42,10 +37,10 @@ export const generatePDF = async (documentType: string, companyData: any, docume
     const pdf = new jsPDF('p', 'mm', 'a4');
     const pdfWidth = 210; // A4 width in mm
     const pdfHeight = 297; // A4 height in mm
-    const footerHeight = 20; // Height reserved for footer
+    const footerHeight = 15; // Height reserved for footer (matching template)
     const contentHeight = pdfHeight - footerHeight;
     
-    // Calculate image dimensions to fit A4 with margins
+    // Calculate image dimensions to fit A4
     const imgWidth = pdfWidth;
     const imgHeight = (canvas.height * imgWidth) / canvas.width;
     
@@ -59,18 +54,18 @@ export const generatePDF = async (documentType: string, companyData: any, docume
     
     // Add Baker McKenzie footer to first page if NDA
     if (documentType === 'nda') {
-      // Add Baker McKenzie text on left
-      pdf.setFontSize(10);
+      // Add Baker McKenzie text on left - exact positioning
+      pdf.setFontSize(9);
       pdf.setTextColor(220, 38, 38); // Red color
-      pdf.text('Baker McKenzie.', 15, pdfHeight - 8);
+      pdf.text('Baker McKenzie.', 25, pdfHeight - 6);
       
-      // Add page number on right
+      // Add page number on right - exact positioning
       pdf.setTextColor(100, 100, 100);
-      pdf.text(`Page ${pageNumber}/${totalPages}`, pdfWidth - 30, pdfHeight - 8);
+      pdf.text(`Page ${pageNumber}/${totalPages}`, pdfWidth - 35, pdfHeight - 6);
       
-      // Add red accent bar
+      // Add red accent bar - exact size and position
       pdf.setFillColor(220, 38, 38);
-      pdf.rect(pdfWidth - 8, pdfHeight - 15, 6, 8, 'F');
+      pdf.rect(pdfWidth - 15, pdfHeight - 12, 6, 6, 'F');
     }
     
     heightLeft -= contentHeight;
@@ -85,17 +80,17 @@ export const generatePDF = async (documentType: string, companyData: any, docume
       // Add Baker McKenzie footer to each page if NDA
       if (documentType === 'nda') {
         // Add Baker McKenzie text on left
-        pdf.setFontSize(10);
+        pdf.setFontSize(9);
         pdf.setTextColor(220, 38, 38); // Red color
-        pdf.text('Baker McKenzie.', 15, pdfHeight - 8);
+        pdf.text('Baker McKenzie.', 25, pdfHeight - 6);
         
         // Add page number on right
         pdf.setTextColor(100, 100, 100);
-        pdf.text(`Page ${pageNumber}/${totalPages}`, pdfWidth - 30, pdfHeight - 8);
+        pdf.text(`Page ${pageNumber}/${totalPages}`, pdfWidth - 35, pdfHeight - 6);
         
         // Add red accent bar
         pdf.setFillColor(220, 38, 38);
-        pdf.rect(pdfWidth - 8, pdfHeight - 15, 6, 8, 'F');
+        pdf.rect(pdfWidth - 15, pdfHeight - 12, 6, 6, 'F');
       }
       
       heightLeft -= contentHeight;
