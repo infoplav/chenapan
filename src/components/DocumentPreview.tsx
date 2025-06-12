@@ -1,3 +1,4 @@
+
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -391,13 +392,18 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   };
 
   const renderNDA = () => (
-    <div className="relative bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100 overflow-auto min-h-screen pb-20" 
+    <div className="bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100 overflow-auto" 
          id="document-preview" 
-         style={{ width: '210mm', minHeight: '297mm' }}>
+         style={{ 
+           width: '210mm', 
+           minHeight: '297mm',
+           position: 'relative',
+           paddingBottom: '60px' // Space for footer
+         }}>
       
       {renderNDAHeader()}
       
-      <div className="px-16 pb-20">
+      <div className="px-16">
         {/* Document Title */}
         <div className="mb-8">
           <div className="border-l-4 border-red-600 pl-4">
@@ -520,7 +526,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         </div>
 
         {/* Signature Section */}
-        <div className="mt-12 pt-8 border-t border-gray-200 mb-20">
+        <div className="mt-12 pt-8 border-t border-gray-200 mb-12">
           <div className="grid grid-cols-2 gap-8">
             <div>
               <p className="text-base text-gray-700 mb-4">
@@ -583,7 +589,27 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         </div>
       </div>
 
-      {renderNDAFooter()}
+      {/* Footer that will repeat on each page */}
+      <div 
+        className="absolute bottom-0 left-0 right-0 h-12 bg-white border-t border-gray-200 flex items-center justify-center"
+        style={{
+          position: 'absolute',
+          bottom: '0',
+          left: '0',
+          right: '0',
+          height: '48px',
+          backgroundColor: 'white',
+          borderTop: '1px solid #e5e7eb',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 10
+        }}
+      >
+        <div className="text-sm text-gray-500">
+          www.bakermckenzie.com
+        </div>
+      </div>
     </div>
   );
 

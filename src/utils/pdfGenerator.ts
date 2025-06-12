@@ -13,11 +13,16 @@ export const generatePDF = async (documentType: string, companyData: any, docume
   try {
     // Add proper margins to the element before capturing
     const originalStyle = element.style.cssText;
-    element.style.padding = '40px 30px'; // Add document margins
+    element.style.padding = '40px 30px 60px 30px'; // Extra bottom padding for footer
     element.style.maxWidth = '210mm'; // A4 width
     element.style.margin = '0 auto';
     element.style.backgroundColor = '#ffffff';
     element.style.boxSizing = 'border-box';
+
+    // For NDA documents, ensure footer spacing
+    if (documentType === 'nda') {
+      element.style.paddingBottom = '80px'; // More space for footer
+    }
 
     const canvas = await html2canvas(element, {
       scale: 2,
@@ -37,6 +42,8 @@ export const generatePDF = async (documentType: string, companyData: any, docume
     const pdf = new jsPDF('p', 'mm', 'a4');
     const pdfWidth = 210; // A4 width in mm
     const pdfHeight = 297; // A4 height in mm
+    const footerHeight = 15; // Height reserved for footer
+    const contentHeight = pdfHeight - footerHeight;
     
     // Calculate image dimensions to fit A4 with margins
     const imgWidth = pdfWidth;
@@ -44,17 +51,35 @@ export const generatePDF = async (documentType: string, companyData: any, docume
     
     let heightLeft = imgHeight;
     let position = 0;
+    let pageNumber = 1;
 
     // Add first page
     pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-    heightLeft -= pdfHeight;
+    
+    // Add footer to first page if NDA
+    if (documentType === 'nda') {
+      pdf.setFontSize(10);
+      pdf.setTextColor(100, 100, 100);
+      pdf.text('www.bakermckenzie.com', pdfWidth / 2, pdfHeight - 8, { align: 'center' });
+    }
+    
+    heightLeft -= contentHeight;
 
     // Add additional pages if needed
     while (heightLeft >= 0) {
       position = heightLeft - imgHeight;
       pdf.addPage();
       pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-      heightLeft -= pdfHeight;
+      
+      // Add footer to each page if NDA
+      if (documentType === 'nda') {
+        pdf.setFontSize(10);
+        pdf.setTextColor(100, 100, 100);
+        pdf.text('www.bakermckenzie.com', pdfWidth / 2, pdfHeight - 8, { align: 'center' });
+      }
+      
+      heightLeft -= contentHeight;
+      pageNumber++;
     }
 
     const fileName = documentType === 'invoice' 
