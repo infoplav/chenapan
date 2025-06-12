@@ -112,46 +112,75 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         ) : (
           <h1 className="text-3xl font-semibold text-gray-800 mb-2">{companyData.hqCompanyName}</h1>
         )}
-        <h2 className="text-2xl font-light text-gray-700">{documentData.customTitle || 'Special Authorization for Payment'}</h2>
+        <h2 className="text-2xl font-light text-gray-700">{documentData.customTitle || 'Extraordinary Payment Letter – Official Document'}</h2>
       </div>
 
       <div className="mb-8">
-        <p className="text-base text-gray-700 leading-relaxed">
-          Date: {currentDate}
-        </p>
-        <p className="text-base text-gray-700 leading-relaxed mt-4">
-          To Whom It May Concern,
-        </p>
-      </div>
-
-      <div className="mb-8">
-        <p className="text-base text-gray-700 leading-relaxed">
-          I, {companyData.hqCeoName}, Chief Executive Officer of {companyData.hqCompanyName}, hereby authorize and instruct our subsidiary company, {companyData.subsidiaryName}, through its Managing Director, {companyData.generalManagerName}, to proceed with the following payment authorization:
-        </p>
-      </div>
-
-      <div className="mb-8">
-        <h3 className="text-base font-semibold text-gray-800 mb-4">Authorization Details:</h3>
-        <div className="bg-gray-50 p-4 rounded border-l-4 border-blue-500">
-          <p className="text-base text-gray-700 leading-relaxed">
-            {documentData.authorizationDetails || 'This authorization covers all payments related to operational expenses, vendor payments, and strategic business transactions as approved by the board of directors and in accordance with our established financial protocols.'}
-          </p>
+        <div className="text-center mb-6">
+          <p className="text-base text-gray-700 font-medium">[Company Letterhead]</p>
+          <p className="text-base text-gray-700">{companyData.hqCompanyName}</p>
+          <p className="text-base text-gray-700">{variablesData?.companyAddress || '[Company Address]'}</p>
+          <p className="text-base text-gray-700">{variablesData?.companyCityStateZip || '[City, State, Zip Code]'}</p>
+          <p className="text-base text-gray-700">{currentDate}</p>
         </div>
       </div>
 
       <div className="mb-8">
-        <p className="text-base text-gray-700 leading-relaxed">
-          This authorization is granted under the full corporate authority of {companyData.hqCompanyName} and is effective immediately upon execution of this document. All payments made under this authorization shall be properly documented and reported through our standard financial reporting procedures.
+        <h3 className="text-base font-semibold text-gray-800 mb-4">Subject: Authorization for Extraordinary Payment – Initial Capital Deposit</h3>
+        
+        <div className="mb-6">
+          <p className="text-base text-gray-700 leading-relaxed">
+            <strong>To:</strong> {companyData.generalManagerName}
+          </p>
+          <p className="text-base text-gray-700 leading-relaxed">
+            {variablesData?.managerPosition || companyData.managerPosition || '[Manager\'s Title]'} {companyData.subsidiaryName}
+          </p>
+          <p className="text-base text-gray-700 leading-relaxed">
+            {variablesData?.subsidiaryAddress || '[Subsidiary Address]'}
+          </p>
+          <p className="text-base text-gray-700 leading-relaxed">
+            {variablesData?.subsidiaryCity || '[City]'}, {variablesData?.subsidiaryCountry || '[Country]'}
+          </p>
+        </div>
+
+        <p className="text-base text-gray-700 leading-relaxed mb-6">
+          Dear {companyData.generalManagerName.split(' ')[0]},
         </p>
       </div>
 
-      <div className="mb-8">
-        <p className="text-base text-gray-700 leading-relaxed">
-          Should you have any questions regarding this authorization, please do not hesitate to contact our corporate headquarters directly.
+      <div className="mb-8 space-y-4 text-base text-gray-700 leading-relaxed">
+        <p className="text-justify">
+          In the context of the Group's ongoing strategic project to establish a new holding company in Europe, and following the necessary internal validations, we hereby authorize you to execute an extraordinary payment of USD {documentData.authorizationDetails || '[amount]'} on behalf of {companyData.hqCompanyName}.
+        </p>
+
+        <p className="text-justify">
+          This payment corresponds to the initial down payment (10%) of the total capital deposit of USD 2.6 million, to be allocated to {documentData.newEntityName || '[Holding Legal Name]'}, our new entity currently undergoing final regulatory review and setup. This measure is part of the pre-approved structuring protocol, in alignment with both the Financial Market Authority (FMA) and the legal expectations of our partner representatives.
+        </p>
+
+        <p className="text-justify">
+          Please note the following mandatory compliance conditions:
+        </p>
+
+        <ul className="list-disc pl-6 space-y-2">
+          <li className="text-justify">The full payment documentation—including the official invoice, escrow agreement, and bank account information—will be transmitted to you separately by our legal counsel, [Attorney's Full Name, Law Office Name], for review and validation prior to execution.</li>
+          <li className="text-justify">This transaction must be executed strictly through encrypted channels, in accordance with the confidentiality protocol defined in the signed Non-Disclosure Agreement (NDA).</li>
+          <li className="text-justify">No further internal approvals are required for this transaction once you receive this formal authorization.</li>
+        </ul>
+
+        <p className="text-justify">
+          Your discretion and strict adherence to the legal framework are essential. Please coordinate directly with [Attorney's Full Name] for all operational and compliance matters related to this transfer.
+        </p>
+
+        <p className="text-justify">
+          We thank you for your collaboration and diligence.
         </p>
       </div>
 
       <div className="mt-12">
+        <p className="text-base text-gray-700 mb-8">
+          Sincerely,
+        </p>
+        
         <div className="flex justify-between items-center">
           <div>
             <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
