@@ -97,9 +97,9 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   );
 
   const renderNDAFooter = () => (
-    <div className="absolute bottom-0 left-0 right-0 h-16 border-t border-gray-200 bg-white flex items-center justify-center">
+    <div className="fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-gray-200 flex items-center justify-center z-10 print:absolute print:bottom-0">
       <div className="text-sm text-gray-500">
-        STRICTLY CONFIDENTIAL
+        www.bakermckenzie.com
       </div>
     </div>
   );
@@ -391,7 +391,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   };
 
   const renderNDA = () => (
-    <div className="relative bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100 overflow-auto min-h-screen" 
+    <div className="relative bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100 overflow-auto min-h-screen pb-20" 
          id="document-preview" 
          style={{ width: '210mm', minHeight: '297mm' }}>
       
@@ -520,7 +520,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         </div>
 
         {/* Signature Section */}
-        <div className="mt-12 pt-8 border-t border-gray-200">
+        <div className="mt-12 pt-8 border-t border-gray-200 mb-20">
           <div className="grid grid-cols-2 gap-8">
             <div>
               <p className="text-base text-gray-700 mb-4">
