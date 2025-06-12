@@ -397,12 +397,16 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
            width: '210mm', 
            minHeight: '297mm',
            position: 'relative',
-           fontFamily: 'Arial, sans-serif'
+           fontFamily: 'Arial, sans-serif',
+           paddingTop: '20mm',    // Top margin
+           paddingBottom: '20mm', // Bottom margin  
+           paddingLeft: '25mm',   // Left margin
+           paddingRight: '25mm'   // Right margin
          }}>
       
       {renderNDAHeader()}
       
-      <div className="px-12 pb-16">
+      <div className="pb-16">
         {/* Document Title - matching template spacing */}
         <div className="mb-6">
           <div className="border-l-4 border-red-600 pl-3">
@@ -587,9 +591,6 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           </div>
         </div>
       </div>
-
-      {/* Professional Footer - exact positioning and styling */}
-      
     </div>
   );
 
