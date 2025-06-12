@@ -274,99 +274,89 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   );
 
   const renderBOD = () => {
-    const recipientFullName = documentData.recipientName || 'John Smith';
-    const recipientLastName = documentData.recipientLastName || 'Smith';
+    const recipientFullName = documentData.recipientName || 'Mr. Jane Doe';
     const newEntityName = documentData.newEntityName || 'New European Holding S.A.';
 
     return (
       <div className="bg-white w-full max-w-none mx-auto px-16 py-10 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
-        {/* Header */}
-        <div className="text-center mb-10">
-          {companyData.logo ? (
-            <img src={companyData.logo} alt="Company Logo" className="h-20 object-contain mx-auto mb-4" />
-          ) : (
-            <h1 className="text-3xl font-semibold text-gray-800 mb-2">{companyData.hqCompanyName}</h1>
-          )}
-          <h2 className="text-2xl font-light text-gray-700">{documentData.customTitle || 'Board of Directors Resolution'}</h2>
+        {/* Header with company info */}
+        <div className="text-right mb-8">
+          <p className="text-sm text-gray-600">[City, Country] {currentDate}</p>
         </div>
 
-        {/* Document Header */}
+        {/* Address Section */}
         <div className="mb-8">
           <p className="text-base text-gray-700 leading-relaxed">
-            <strong>Date:</strong> {currentDate}
+            <strong>To the attention of:</strong> {recipientFullName}
           </p>
           <p className="text-base text-gray-700 leading-relaxed">
-            <strong>Company:</strong> {companyData.hqCompanyName}
+            Managing Director {companyData.subsidiaryName}
           </p>
+          <p className="text-base text-gray-700 leading-relaxed">[Address]</p>
         </div>
 
-        {/* Introduction */}
+        {/* Subject */}
         <div className="mb-8">
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">Unanimous Written Consent of the Board of Directors</h3>
           <p className="text-base text-gray-700 leading-relaxed">
-            We, the undersigned, being all the members of the Board of Directors of {companyData.hqCompanyName} (the "Company"), 
-            hereby consent to the adoption of the following resolutions without a meeting, pursuant to the Company's bylaws and 
-            applicable corporate law provisions:
+            <strong>Subject:</strong> Confidential Proposal for Nomination- Managing Director, {newEntityName}
           </p>
         </div>
 
-        {/* Resolutions Section */}
-        <div className="mb-8">
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">RESOLVED:</h3>
-          
-          <div className="space-y-6">
-            <div className="bg-gray-50 p-4 rounded border-l-4 border-blue-500">
-              <p className="text-base text-gray-700 leading-relaxed">
-                <strong>1. Board Appointment:</strong> That {recipientFullName} is hereby appointed as a member of the Board of Directors 
-                of the Company, effective immediately, to serve until the next annual meeting of shareholders or until a successor 
-                is duly elected and qualified.
-              </p>
-            </div>
-            
-            <div className="bg-gray-50 p-4 rounded border-l-4 border-blue-500">
-              <p className="text-base text-gray-700 leading-relaxed">
-                <strong>2. Subsidiary Establishment:</strong> That the Company is hereby authorized to establish a new subsidiary 
-                entity, {newEntityName}, for the purpose of expanding operations and strategic business development in the European market.
-              </p>
-            </div>
-            
-            <div className="bg-gray-50 p-4 rounded border-l-4 border-blue-500">
-              <p className="text-base text-gray-700 leading-relaxed">
-                <strong>3. Authority Delegation:</strong> That the Chief Executive Officer is hereby authorized to take all 
-                necessary actions to implement these resolutions, including but not limited to executing incorporation documents, 
-                appointing officers, and establishing corporate banking relationships for the new subsidiary.
-              </p>
-            </div>
-          </div>
+        {/* Salutation */}
+        <div className="mb-6">
+          <p className="text-base text-gray-700 leading-relaxed">
+            Dear {recipientFullName.split(' ')[0]} {recipientFullName.split(' ').pop()},
+          </p>
         </div>
 
-        {/* Effective Date */}
-        <div className="mb-8">
-          <p className="text-base text-gray-700 leading-relaxed">
-            <strong>FURTHER RESOLVED:</strong> That these resolutions shall be effective as of the date first written above and 
-            shall be inserted in the minute book of the Company as if adopted at a duly convened meeting of the Board of Directors.
+        {/* Main Content */}
+        <div className="space-y-6 text-base text-gray-700 leading-relaxed">
+          <p className="text-justify">
+            Further to confidential discussions at the highest level of the Group, we are pleased to inform you that you have been identified as the preferred candidate for nomination as Managing Director of {newEntityName}, a newly established corporate entity currently under legal and administrative structuring. This entity is intended to play a strategic role in the Group's future development, investment platform, and cross-border governance consolidation.
+          </p>
+
+          <p className="text-justify">
+            This letter constitutes a confidential proposal of nomination and does not form a binding appointment or employment agreement. The proposed role shall be considered in addition to your current responsibilities at {companyData.subsidiaryName}, subject to your acceptance and the completion of all necessary internal and regulatory formalities.
+          </p>
+
+          <p className="text-justify">
+            This nomination comes as a recognition of your outstanding performance at {companyData.subsidiaryName} and is made with the clear understanding that it is an additional role to your current responsibilities as General Manager of {companyData.subsidiaryName}. This new responsibility will not replace or diminish your current position but is a testament to your ability to handle broader strategic initiatives for the Group.
+          </p>
+
+          <p className="text-justify">
+            Upon receipt of your formal acceptance, and following the official public disclosure of the holding company's creation, the Group will convene a dedicated meeting between yourself, the Chief Executive Officer, and the undersigned Group Legal Counsel. This meeting will serve to finalize:
+          </p>
+
+          <ul className="list-disc pl-6 space-y-2">
+            <li>The scope of responsibilities and authority associated with the role;</li>
+            <li>Compensation structure and benefits package;</li>
+            <li>Governance framework and reporting structure;</li>
+            <li>Timeline for official appointment and transition;</li>
+            <li>Legal and regulatory compliance requirements.</li>
+          </ul>
+
+          <p className="text-justify">
+            We trust that this opportunity aligns with your professional aspirations and look forward to your positive response. Please confirm your acceptance of this confidential proposal at your earliest convenience.
           </p>
         </div>
 
         {/* Signature Section */}
-        <div className="mt-12 pt-8 border-t border-gray-200">
-          <h4 className="text-lg font-semibold text-gray-800 mb-6">Director Signatures:</h4>
-          
-          <div className="space-y-8">
-            <div>
+        <div className="mt-12 pt-8">
+          <div className="space-y-4">
+            <p className="text-base text-gray-700">
+              Sincerely,
+            </p>
+            
+            <div className="pt-6">
               <div className="flex justify-between items-center">
-                <div className="flex-1">
+                <div>
                   <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
-                  <p className="text-sm text-gray-600">Chief Executive Officer & Director</p>
-                  <div className="mt-2 border-b border-gray-300 w-64"></div>
-                  <p className="text-xs text-gray-500 mt-1">Signature</p>
+                  <p className="text-sm text-gray-600">Chief Executive Officer</p>
+                  <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
                 </div>
-                <div className="text-right">
-                  <p className="text-sm text-gray-600">Date: {currentDate}</p>
-                  {companyData.ceoSignature && (
-                    <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain mt-2" />
-                  )}
-                </div>
+                {companyData.ceoSignature && (
+                  <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain" />
+                )}
               </div>
             </div>
           </div>
