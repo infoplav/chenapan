@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ const Index = () => {
     invoiceLogo: '',
     lawFirmLogo: '',
     lawFirmColor: '#1e40af',
+    lawFirmGradientColor: '#b91c1c',
     subsidiaryAddress: '',
     subsidiaryCity: '',
     subsidiaryCountry: '',
