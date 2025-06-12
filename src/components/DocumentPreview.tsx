@@ -181,79 +181,71 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
 
   const renderRefundLetter = () => (
     <div className="bg-white w-full max-w-none mx-auto px-16 py-10 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
-      <div className="text-center mb-10">
-        {companyData.logo ? (
-          <img src={companyData.logo} alt="Company Logo" className="h-20 object-contain mx-auto mb-4" />
-        ) : (
-          <h1 className="text-3xl font-semibold text-gray-800 mb-2">{companyData.hqCompanyName}</h1>
-        )}
-        <h2 className="text-2xl font-light text-gray-700">{documentData.customTitle || 'Letter of Refund Confirmation'}</h2>
+      <div className="text-right mb-8">
+        <p className="text-sm text-gray-600">[City, Country] {currentDate}</p>
       </div>
 
       <div className="mb-8">
-        <p className="text-base text-gray-700 leading-relaxed">
-          Date: {currentDate}
-        </p>
-        <p className="text-base text-gray-700 leading-relaxed mt-4">
-          Dear Valued Customer,
-        </p>
-      </div>
-
-      <div className="mb-8">
-        <p className="text-base text-gray-700 leading-relaxed">
-          We are writing to formally confirm that {companyData.hqCompanyName} has processed and approved a refund request as detailed below. This letter serves as official documentation of the refund transaction and our commitment to customer satisfaction.
-        </p>
-      </div>
-
-      <div className="mb-8">
-        <h3 className="text-base font-semibold text-gray-800 mb-4">Refund Details:</h3>
-        <div className="bg-gray-50 p-4 rounded border-l-4 border-green-500">
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <p className="text-sm text-gray-600 font-medium">Refund Amount:</p>
-              <p className="text-lg text-gray-800 font-semibold">${documentData.refundAmount || '0.00'}</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-600 font-medium">Processing Date:</p>
-              <p className="text-base text-gray-700">{currentDate}</p>
-            </div>
-          </div>
-          <div className="mt-4">
-            <p className="text-sm text-gray-600 font-medium">Reason for Refund:</p>
-            <p className="text-base text-gray-700 leading-relaxed">
-              {documentData.refundReason || 'Customer service adjustment as per company policy and customer satisfaction guarantee.'}
-            </p>
-          </div>
+        <h2 className="text-lg font-semibold text-gray-800 mb-4">Subject: Confirmation of Refund Payment to {companyData.subsidiaryName}</h2>
+        
+        <div className="mb-6">
+          <p className="text-base text-gray-700 leading-relaxed">
+            <strong>To:</strong> {companyData.generalManagerName}
+          </p>
+          <p className="text-base text-gray-700 leading-relaxed">
+            {variablesData?.managerPosition || companyData.managerPosition || '[Manager\'s Position]'} {companyData.subsidiaryName}
+          </p>
+          <p className="text-base text-gray-700 leading-relaxed">
+            {variablesData?.subsidiaryAddress || '[Subsidiary Address]'}
+          </p>
+          <p className="text-base text-gray-700 leading-relaxed">
+            {variablesData?.subsidiaryCity || '[City]'}, {variablesData?.subsidiaryCountry || '[Country]'}
+          </p>
         </div>
-      </div>
 
-      <div className="mb-8">
-        <p className="text-base text-gray-700 leading-relaxed">
-          The refund amount will be processed through the original payment method within 5-7 business days. You will receive a separate notification once the funds have been successfully transferred to your account.
+        <p className="text-base text-gray-700 leading-relaxed mb-6">
+          Dear {companyData.generalManagerName},
         </p>
       </div>
 
-      <div className="mb-8">
-        <p className="text-base text-gray-700 leading-relaxed">
-          We sincerely apologize for any inconvenience that may have led to this refund request. At {companyData.hqCompanyName}, customer satisfaction is our top priority, and we are committed to continuously improving our services to better serve you in the future.
+      <div className="mb-8 space-y-4 text-base text-gray-700 leading-relaxed">
+        <p className="text-justify">
+          This letter confirms our commitment to refund USD {documentData.refundAmount || '[amount]'} to {companyData.subsidiaryName} within ten (10) business days following the extraordinary payment transfer processed on behalf of {companyData.hqCompanyName}.
         </p>
-      </div>
 
-      <div className="mb-8">
-        <p className="text-base text-gray-700 leading-relaxed">
-          If you have any questions regarding this refund or need further assistance, please do not hesitate to contact our customer service team.
+        <p className="text-justify">
+          {companyData.subsidiaryName} will initiate the down payment of USD {documentData.refundAmount || '[amount]'}, representing 10% of the total capital deposit required for legal establishment, subject to final approval.
+        </p>
+
+        <p className="text-justify">
+          Upon completion and documentation validation, the refund will be issued to {companyData.subsidiaryName}'s designated account:
+        </p>
+
+        <ul className="list-disc pl-6 space-y-1">
+          <li><strong>Bank Name:</strong> {variablesData?.bankName || '[Bank Name]'}</li>
+          <li><strong>Account Name:</strong> {variablesData?.accountName || companyData.subsidiaryName}</li>
+          <li><strong>Account Number:</strong> {variablesData?.accountNumber || '[Account Number]'}</li>
+          <li><strong>SWIFT/BIC Code:</strong> {variablesData?.swiftBicCode || '[SWIFT/BIC Code]'}</li>
+        </ul>
+
+        <p className="text-justify">
+          All transaction steps must be completed through encrypted communication channels per the signed NDA confidentiality protocol.
         </p>
       </div>
 
       <div className="mt-12">
+        <p className="text-base text-gray-700 mb-8">
+          Sincerely,
+        </p>
+        
         <div className="flex justify-between items-center">
           <div>
-            <p className="text-base text-gray-700 font-semibold">{companyData.generalManagerName}</p>
-            <p className="text-sm text-gray-600">{variablesData?.managerPosition || companyData.managerPosition || 'Customer Service Manager'}</p>
+            <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
+            <p className="text-sm text-gray-600">Chief Executive Officer</p>
             <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
           </div>
           {companyData.ceoSignature && (
-            <img src={companyData.ceoSignature} alt="Signature" className="h-12 object-contain" />
+            <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain" />
           )}
         </div>
       </div>
