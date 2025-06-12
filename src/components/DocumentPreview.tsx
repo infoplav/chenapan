@@ -397,7 +397,6 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
            width: '210mm', 
            minHeight: '297mm',
            position: 'relative',
-           paddingBottom: '60px', // Space for footer
            fontFamily: 'Arial, sans-serif'
          }}>
       
@@ -590,38 +589,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
       </div>
 
       {/* Professional Footer - exact positioning and styling */}
-      <div 
-        className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex items-center justify-between px-6 py-2"
-        style={{
-          height: '40px',
-          fontSize: '11px'
-        }}
-      >
-        {/* Baker McKenzie text */}
-        <div className="flex items-center">
-          {companyData.lawFirmLogo ? (
-            <img 
-              src={companyData.lawFirmLogo} 
-              alt="Baker McKenzie" 
-              className="h-5 object-contain"
-            />
-          ) : (
-            <div className="text-red-600 font-semibold">
-              Baker McKenzie.
-            </div>
-          )}
-        </div>
-        
-        {/* Page Number with Red Bar */}
-        <div className="flex items-center">
-          <span className="text-gray-600 mr-2">Page 1/1</span>
-          <div 
-            className="w-6 h-6"
-            style={{ backgroundColor: '#dc2626' }}
-          >
-          </div>
-        </div>
-      </div>
+      
     </div>
   );
 
