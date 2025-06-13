@@ -212,6 +212,12 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
 
   const renderRefundLetter = () => (
     <div className="bg-white w-full max-w-none mx-auto px-16 py-10 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
+      <div className="text-center mb-8">
+        {companyData.logo && (
+          <img src={companyData.logo} alt="Company Logo" className="h-16 object-contain mx-auto mb-6" />
+        )}
+      </div>
+
       <div className="text-right mb-8">
         <p className="text-sm text-gray-600">[City, Country] {currentDate}</p>
       </div>
@@ -302,6 +308,13 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
 
     return (
       <div className="bg-white w-full max-w-none mx-auto px-16 py-10 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
+        {/* Header with company logo */}
+        <div className="text-center mb-8">
+          {companyData.logo && (
+            <img src={companyData.logo} alt="Company Logo" className="h-16 object-contain mx-auto mb-6" />
+          )}
+        </div>
+
         {/* Header with company info */}
         <div className="text-right mb-8">
           <p className="text-sm text-gray-600">[City, Country] {currentDate}</p>
