@@ -1,4 +1,5 @@
 
+
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -505,14 +506,14 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </p>
           </div>
 
-          <div>
+          <div className="mb-8">
             <h4 className="text-base font-semibold text-gray-900 mb-2">8. Term</h4>
             <p className="text-justify">
               This Agreement shall remain in effect for thirty (30) calendar days from the Effective Date or until official written disclosure of the project by the Disclosing Party, whichever occurs first.
             </p>
           </div>
 
-          {/* Page break before section 9 */}
+          {/* Page break before section 9 with additional spacing */}
           <div className="break-before-page">
             <div>
               <h4 className="text-base font-semibold text-gray-900 mb-2">9. No License</h4>
@@ -626,3 +627,4 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
       );
   }
 };
+
