@@ -425,7 +425,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
            position: 'relative',
            fontFamily: 'Arial, sans-serif',
            paddingTop: '20mm',    // Top margin
-           paddingBottom: '20mm', // Bottom margin  
+           paddingBottom: '35mm', // Increased bottom margin to prevent content going to edge
            paddingLeft: '25mm',   // Left margin
            paddingRight: '25mm'   // Right margin
          }}>
@@ -526,6 +526,9 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </p>
           </div>
 
+          {/* Additional spacing before page break */}
+          <div className="mb-6"></div>
+
           {/* Page break before section 9 with additional spacing */}
           <div className="break-before-page">
             <div>
@@ -557,8 +560,8 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           </div>
         </div>
 
-        {/* Signature Section - compact spacing like template */}
-        <div className="mt-8 pt-6 border-t border-gray-200 mb-12">
+        {/* Signature Section - compact spacing like template with extra bottom margin */}
+        <div className="mt-8 pt-6 border-t border-gray-200 mb-16">
           <div className="grid grid-cols-2 gap-6">
             <div>
               <p className="text-sm text-gray-700 mb-3 font-medium">
@@ -640,4 +643,3 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
       );
   }
 };
-
