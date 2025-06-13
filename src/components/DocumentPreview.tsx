@@ -1,3 +1,4 @@
+
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -511,31 +512,34 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </p>
           </div>
 
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">9. No License</h4>
-            <p className="text-justify">
-              Nothing in this Agreement shall be construed as granting the Receiving Party any rights under the Disclosing Party's intellectual property or to act on behalf of the Disclosing Party.
-            </p>
-          </div>
+          {/* Page break before section 9 */}
+          <div className="break-before-page">
+            <div>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">9. No License</h4>
+              <p className="text-justify">
+                Nothing in this Agreement shall be construed as granting the Receiving Party any rights under the Disclosing Party's intellectual property or to act on behalf of the Disclosing Party.
+              </p>
+            </div>
 
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">10. Governing Law and Regulatory Oversight</h4>
-            <p className="text-justify">
-              This Agreement shall be governed by the laws of the jurisdictions of both the Disclosing Party's and Receiving Party's principal places of business. The Parties acknowledge that any breach may trigger obligations under applicable Financial Market Authority regulations. Both Parties agree to cooperate with relevant authorities in accordance with legal counsel instructions.
-            </p>
-          </div>
+            <div>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">10. Governing Law and Regulatory Oversight</h4>
+              <p className="text-justify">
+                This Agreement shall be governed by the laws of the jurisdictions of both the Disclosing Party's and Receiving Party's principal places of business. The Parties acknowledge that any breach may trigger obligations under applicable Financial Market Authority regulations. Both Parties agree to cooperate with relevant authorities in accordance with legal counsel instructions.
+              </p>
+            </div>
 
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">11. Miscellaneous</h4>
-            <ul className="list-disc pl-5 space-y-1 text-justify">
-              <li>This Agreement reflects the full understanding between the Parties and supersedes all prior communications.</li>
-              <li>Any modification must be in writing and signed by both Parties.</li>
-              <li>If any clause is found unenforceable, the remainder shall remain in effect.</li>
-            </ul>
-          </div>
+            <div>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">11. Miscellaneous</h4>
+              <ul className="list-disc pl-5 space-y-1 text-justify">
+                <li>This Agreement reflects the full understanding between the Parties and supersedes all prior communications.</li>
+                <li>Any modification must be in writing and signed by both Parties.</li>
+                <li>If any clause is found unenforceable, the remainder shall remain in effect.</li>
+              </ul>
+            </div>
 
-          <div className="mt-6 pt-4 border-t border-gray-300">
-            <h4 className="text-base font-semibold text-gray-900 mb-3">IN WITNESS WHEREOF, the Parties have executed this Agreement as of the date first written above.</h4>
+            <div className="mt-6 pt-4 border-t border-gray-300">
+              <h4 className="text-base font-semibold text-gray-900 mb-3">IN WITNESS WHEREOF, the Parties have executed this Agreement as of the date first written above.</h4>
+            </div>
           </div>
         </div>
 
