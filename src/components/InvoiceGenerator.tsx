@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -65,64 +64,77 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
   const [notes, setNotes] = useState("Payment is due within 30 days. Thank you for your business!");
 
   const parseAIResponse = (prompt: string) => {
-    // Simple AI simulation - in a real app, this would call an actual AI service
-    const sampleResponses = [
-      {
-        trigger: ["consulting", "consultation", "advisory"],
-        data: {
-          items: [
-            {
-              description: "Business Consulting Services",
-              subdescription: "Strategic planning and business analysis",
-              refNumber: "CONS-001",
-              quantity: 10,
-              price: 150.00,
-              total: 1500.00
-            }
-          ],
-          notes: "Consulting services provided as agreed. Payment due within 15 days."
-        }
-      },
-      {
-        trigger: ["design", "graphic", "logo"],
-        data: {
-          items: [
-            {
-              description: "Graphic Design Services",
-              subdescription: "Logo design and brand identity package",
-              refNumber: "DES-001",
-              quantity: 1,
-              price: 800.00,
-              total: 800.00
-            }
-          ],
-          notes: "Design package includes logo variations and brand guidelines."
-        }
-      },
-      {
-        trigger: ["marketing", "advertising", "campaign"],
-        data: {
-          items: [
-            {
-              description: "Digital Marketing Campaign",
-              subdescription: "Social media and online advertising management",
-              refNumber: "MKT-001",
-              quantity: 3,
-              price: 500.00,
-              total: 1500.00
-            }
-          ],
-          notes: "Monthly marketing services. Payment terms: Net 30 days."
-        }
-      }
-    ];
-
+    console.log("AI Prompt received:", prompt);
+    
     const lowerPrompt = prompt.toLowerCase();
-    const matchedResponse = sampleResponses.find(response =>
-      response.trigger.some(trigger => lowerPrompt.includes(trigger))
-    );
-
-    return matchedResponse?.data || {
+    
+    // Enhanced AI simulation with more scenarios
+    if (lowerPrompt.includes("consulting") || lowerPrompt.includes("consultation") || lowerPrompt.includes("advisory")) {
+      return {
+        items: [
+          {
+            description: "Business Consulting Services",
+            subdescription: "Strategic planning and business analysis",
+            refNumber: "CONS-001",
+            quantity: 10,
+            price: 150.00,
+            total: 1500.00
+          }
+        ],
+        notes: "Consulting services provided as agreed. Payment due within 15 days."
+      };
+    }
+    
+    if (lowerPrompt.includes("design") || lowerPrompt.includes("graphic") || lowerPrompt.includes("logo")) {
+      return {
+        items: [
+          {
+            description: "Graphic Design Services",
+            subdescription: "Logo design and brand identity package",
+            refNumber: "DES-001",
+            quantity: 1,
+            price: 800.00,
+            total: 800.00
+          }
+        ],
+        notes: "Design package includes logo variations and brand guidelines."
+      };
+    }
+    
+    if (lowerPrompt.includes("marketing") || lowerPrompt.includes("advertising") || lowerPrompt.includes("campaign")) {
+      return {
+        items: [
+          {
+            description: "Digital Marketing Campaign",
+            subdescription: "Social media and online advertising management",
+            refNumber: "MKT-001",
+            quantity: 3,
+            price: 500.00,
+            total: 1500.00
+          }
+        ],
+        notes: "Monthly marketing services. Payment terms: Net 30 days."
+      };
+    }
+    
+    if (lowerPrompt.includes("web") || lowerPrompt.includes("website") || lowerPrompt.includes("development")) {
+      return {
+        items: [
+          {
+            description: "Web Development Services",
+            subdescription: "Custom website development and implementation",
+            refNumber: "WEB-001",
+            quantity: 1,
+            price: 2500.00,
+            total: 2500.00
+          }
+        ],
+        notes: "Website development including responsive design and SEO optimization."
+      };
+    }
+    
+    // Default fallback
+    return {
       items: [
         {
           description: "Professional Services",
@@ -138,6 +150,8 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
   };
 
   const generateFromAI = async () => {
+    console.log("Generate from AI clicked, prompt:", aiPrompt);
+    
     if (!aiPrompt.trim()) {
       toast({
         title: "Error",
@@ -150,10 +164,14 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
     setIsGeneratingFromAI(true);
     
     try {
+      console.log("Starting AI generation...");
+      
       // Simulate AI processing delay
       await new Promise(resolve => setTimeout(resolve, 1500));
       
       const aiData = parseAIResponse(aiPrompt);
+      console.log("AI generated data:", aiData);
+      
       setItems(aiData.items);
       setNotes(aiData.notes);
       
@@ -161,7 +179,10 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
         title: "Success",
         description: "Invoice generated from AI prompt!",
       });
+      
+      console.log("AI generation completed successfully");
     } catch (error) {
+      console.error("Error generating from AI:", error);
       toast({
         title: "Error",
         description: "Failed to generate invoice from AI prompt",
