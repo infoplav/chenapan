@@ -185,12 +185,12 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         
         <div className="flex justify-start items-start">
           <div>
+            {companyData.ceoSignature && (
+              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-16 object-contain mb-2" />
+            )}
             <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
             <p className="text-sm text-gray-600">Chief Executive Officer</p>
             <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
-            {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain mt-2" />
-            )}
           </div>
         </div>
       </div>
@@ -277,12 +277,12 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         
         <div className="flex justify-start items-start">
           <div>
+            {companyData.ceoSignature && (
+              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-16 object-contain mb-2" />
+            )}
             <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
             <p className="text-sm text-gray-600">Chief Executive Officer</p>
             <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
-            {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain mt-2" />
-            )}
           </div>
         </div>
       </div>
@@ -392,12 +392,12 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             <div className="pt-6">
               <div className="flex justify-start items-start">
                 <div>
+                  {companyData.ceoSignature && (
+                    <img src={companyData.ceoSignature} alt="CEO Signature" className="h-16 object-contain mb-2" />
+                  )}
                   <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
                   <p className="text-sm text-gray-600">Chief Executive Officer</p>
                   <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
-                  {companyData.ceoSignature && (
-                    <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain mt-2" />
-                  )}
                 </div>
               </div>
             </div>
