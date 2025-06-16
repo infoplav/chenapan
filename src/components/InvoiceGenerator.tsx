@@ -233,8 +233,21 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
     notes
   };
 
-  const handleDownloadPDF = () => {
-    generatePDF('invoice-preview', `invoice-${invoiceNumber}-${selectedTemplate}.pdf`);
+  const handleDownloadPDF = async () => {
+    try {
+      await generatePDF('invoice', companyData, invoiceData);
+      toast({
+        title: "Success",
+        description: "PDF downloaded successfully!",
+      });
+    } catch (error) {
+      console.error('PDF generation error:', error);
+      toast({
+        title: "Error", 
+        description: "Failed to generate PDF. Please try again.",
+        variant: "destructive"
+      });
+    }
   };
 
   return (
