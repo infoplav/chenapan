@@ -5,10 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Sparkles } from "lucide-react";
 import { InvoicePreview } from "./InvoicePreview";
 import { InvoiceTemplateSelector } from "./InvoiceTemplateSelector";
 import { generatePDF } from "@/utils/pdfGenerator";
+import { useToast } from "@/hooks/use-toast";
 
 interface CompanyData {
   logo: string;
@@ -46,8 +47,11 @@ interface InvoiceGeneratorProps {
 }
 
 export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGeneratorProps) => {
+  const { toast } = useToast();
   const [selectedTemplate, setSelectedTemplate] = useState<'template1' | 'template2'>('template1');
   const [invoiceNumber, setInvoiceNumber] = useState("INV-2024-001");
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [isGeneratingFromAI, setIsGeneratingFromAI] = useState(false);
   const [items, setItems] = useState<InvoiceItem[]>([
     {
       description: "Web Development Services",
@@ -59,6 +63,114 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
     }
   ]);
   const [notes, setNotes] = useState("Payment is due within 30 days. Thank you for your business!");
+
+  const parseAIResponse = (prompt: string) => {
+    // Simple AI simulation - in a real app, this would call an actual AI service
+    const sampleResponses = [
+      {
+        trigger: ["consulting", "consultation", "advisory"],
+        data: {
+          items: [
+            {
+              description: "Business Consulting Services",
+              subdescription: "Strategic planning and business analysis",
+              refNumber: "CONS-001",
+              quantity: 10,
+              price: 150.00,
+              total: 1500.00
+            }
+          ],
+          notes: "Consulting services provided as agreed. Payment due within 15 days."
+        }
+      },
+      {
+        trigger: ["design", "graphic", "logo"],
+        data: {
+          items: [
+            {
+              description: "Graphic Design Services",
+              subdescription: "Logo design and brand identity package",
+              refNumber: "DES-001",
+              quantity: 1,
+              price: 800.00,
+              total: 800.00
+            }
+          ],
+          notes: "Design package includes logo variations and brand guidelines."
+        }
+      },
+      {
+        trigger: ["marketing", "advertising", "campaign"],
+        data: {
+          items: [
+            {
+              description: "Digital Marketing Campaign",
+              subdescription: "Social media and online advertising management",
+              refNumber: "MKT-001",
+              quantity: 3,
+              price: 500.00,
+              total: 1500.00
+            }
+          ],
+          notes: "Monthly marketing services. Payment terms: Net 30 days."
+        }
+      }
+    ];
+
+    const lowerPrompt = prompt.toLowerCase();
+    const matchedResponse = sampleResponses.find(response =>
+      response.trigger.some(trigger => lowerPrompt.includes(trigger))
+    );
+
+    return matchedResponse?.data || {
+      items: [
+        {
+          description: "Professional Services",
+          subdescription: "Custom service delivery based on requirements",
+          refNumber: "SERV-001",
+          quantity: 1,
+          price: 1000.00,
+          total: 1000.00
+        }
+      ],
+      notes: "Professional services as discussed. Thank you for your business!"
+    };
+  };
+
+  const generateFromAI = async () => {
+    if (!aiPrompt.trim()) {
+      toast({
+        title: "Error",
+        description: "Please enter a description for the invoice",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    setIsGeneratingFromAI(true);
+    
+    try {
+      // Simulate AI processing delay
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      const aiData = parseAIResponse(aiPrompt);
+      setItems(aiData.items);
+      setNotes(aiData.notes);
+      
+      toast({
+        title: "Success",
+        description: "Invoice generated from AI prompt!",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to generate invoice from AI prompt",
+        variant: "destructive"
+      });
+    } finally {
+      setIsGeneratingFromAI(false);
+    }
+  };
 
   const addItem = () => {
     const newItem: InvoiceItem = {
@@ -116,6 +228,37 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
             value={selectedTemplate}
             onChange={setSelectedTemplate}
           />
+          
+          {/* AI Prompt Section */}
+          <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-blue-700">
+                <Sparkles className="h-5 w-5" />
+                AI Invoice Generator
+              </CardTitle>
+              <CardDescription>Describe your invoice and let AI fill the details automatically</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="ai-prompt">Describe your invoice</Label>
+                <Textarea
+                  id="ai-prompt"
+                  value={aiPrompt}
+                  onChange={(e) => setAiPrompt(e.target.value)}
+                  placeholder="e.g., 'Invoice for 3 months of marketing consulting services at $500 per month' or 'Logo design project for a tech startup, $800 total'"
+                  rows={3}
+                />
+              </div>
+              <Button 
+                onClick={generateFromAI} 
+                disabled={isGeneratingFromAI}
+                className="w-full"
+              >
+                <Sparkles className="h-4 w-4 mr-2" />
+                {isGeneratingFromAI ? "Generating..." : "Generate Invoice with AI"}
+              </Button>
+            </CardContent>
+          </Card>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
