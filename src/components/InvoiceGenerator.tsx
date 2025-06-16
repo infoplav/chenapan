@@ -72,7 +72,45 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
     
     const lowerPrompt = prompt.toLowerCase();
     
-    // Enhanced AI simulation with more scenarios
+    // Extract monetary amounts from the prompt
+    const moneyRegex = /(\d+(?:,\d{3})*(?:\.\d{2})?)\s*(?:usd|dollars?|\$)/i;
+    const numberRegex = /(\d+(?:,\d{3})*(?:\.\d{2})?)/g;
+    const moneyMatch = prompt.match(moneyRegex);
+    const allNumbers = prompt.match(numberRegex);
+    
+    let extractedAmount = 1000; // default
+    if (moneyMatch) {
+      extractedAmount = parseFloat(moneyMatch[1].replace(/,/g, ''));
+    } else if (allNumbers && allNumbers.length > 0) {
+      // Take the largest number as likely the amount
+      const numbers = allNumbers.map(n => parseFloat(n.replace(/,/g, '')));
+      extractedAmount = Math.max(...numbers);
+    }
+    
+    // Extract quantity/duration
+    const monthsMatch = prompt.match(/(\d+)\s*months?/i);
+    const quantity = monthsMatch ? parseInt(monthsMatch[1]) : 1;
+    const pricePerUnit = quantity > 1 ? extractedAmount / quantity : extractedAmount;
+    
+    console.log("Extracted amount:", extractedAmount, "Quantity:", quantity, "Price per unit:", pricePerUnit);
+    
+    // Enhanced service type detection with IT services
+    if (lowerPrompt.includes("it ") || lowerPrompt.includes("information technology") || lowerPrompt.includes("tech support") || lowerPrompt.includes("software") || lowerPrompt.includes("system")) {
+      return {
+        items: [
+          {
+            description: "IT Services",
+            subdescription: "Information Technology support and services",
+            refNumber: "IT-001",
+            quantity: quantity,
+            price: pricePerUnit,
+            total: extractedAmount
+          }
+        ],
+        notes: "IT services provided as agreed. Payment due within 30 days."
+      };
+    }
+    
     if (lowerPrompt.includes("consulting") || lowerPrompt.includes("consultation") || lowerPrompt.includes("advisory")) {
       return {
         items: [
@@ -80,9 +118,9 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
             description: "Business Consulting Services",
             subdescription: "Strategic planning and business analysis",
             refNumber: "CONS-001",
-            quantity: 10,
-            price: 150.00,
-            total: 1500.00
+            quantity: quantity,
+            price: pricePerUnit,
+            total: extractedAmount
           }
         ],
         notes: "Consulting services provided as agreed. Payment due within 15 days."
@@ -96,9 +134,9 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
             description: "Graphic Design Services",
             subdescription: "Logo design and brand identity package",
             refNumber: "DES-001",
-            quantity: 1,
-            price: 800.00,
-            total: 800.00
+            quantity: quantity,
+            price: pricePerUnit,
+            total: extractedAmount
           }
         ],
         notes: "Design package includes logo variations and brand guidelines."
@@ -112,9 +150,9 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
             description: "Digital Marketing Campaign",
             subdescription: "Social media and online advertising management",
             refNumber: "MKT-001",
-            quantity: 3,
-            price: 500.00,
-            total: 1500.00
+            quantity: quantity,
+            price: pricePerUnit,
+            total: extractedAmount
           }
         ],
         notes: "Monthly marketing services. Payment terms: Net 30 days."
@@ -128,25 +166,25 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
             description: "Web Development Services",
             subdescription: "Custom website development and implementation",
             refNumber: "WEB-001",
-            quantity: 1,
-            price: 2500.00,
-            total: 2500.00
+            quantity: quantity,
+            price: pricePerUnit,
+            total: extractedAmount
           }
         ],
         notes: "Website development including responsive design and SEO optimization."
       };
     }
     
-    // Default fallback
+    // Default fallback with extracted amount
     return {
       items: [
         {
           description: "Professional Services",
           subdescription: "Custom service delivery based on requirements",
           refNumber: "SERV-001",
-          quantity: 1,
-          price: 1000.00,
-          total: 1000.00
+          quantity: quantity,
+          price: pricePerUnit,
+          total: extractedAmount
         }
       ],
       notes: "Professional services as discussed. Thank you for your business!"
