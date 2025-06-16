@@ -13,6 +13,7 @@ interface CompanyData {
   lawFirmColor?: string;
   lawFirmGradientColor?: string;
   managerPosition?: string;
+  logoPosition?: 'left' | 'center' | 'right';
 }
 
 interface VariablesData {
@@ -77,6 +78,22 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   console.log('DocumentPreview received variablesData:', variablesData);
   console.log('DocumentPreview received companyData:', companyData);
 
+  const getLogoAlignment = () => {
+    switch (companyData.logoPosition) {
+      case 'left': return 'justify-start';
+      case 'right': return 'justify-end';
+      default: return 'justify-center';
+    }
+  };
+
+  const getLogoTextAlign = () => {
+    switch (companyData.logoPosition) {
+      case 'left': return 'text-left';
+      case 'right': return 'text-right';
+      default: return 'text-center';
+    }
+  };
+
   const renderNDAHeader = () => (
     <div className="mb-8">
       <div 
@@ -108,13 +125,18 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
 
   const renderPaymentAuth = () => (
     <div className="bg-white w-full max-w-none mx-auto px-12 py-6 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
-      <div className="text-center mb-6">
+      <div className={`mb-6 flex ${getLogoAlignment()}`}>
         {companyData.logo ? (
-          <img src={companyData.logo} alt="Company Logo" className="h-16 object-contain mx-auto mb-3" />
+          <div className={getLogoTextAlign()}>
+            <img src={companyData.logo} alt="Company Logo" className="h-16 object-contain mb-3" />
+            <h2 className="text-xl font-light text-gray-700">{documentData.customTitle || 'Extraordinary Payment Letter – Official Document'}</h2>
+          </div>
         ) : (
-          <h1 className="text-2xl font-semibold text-gray-800 mb-2">{companyData.hqCompanyName}</h1>
+          <div className={getLogoTextAlign()}>
+            <h1 className="text-2xl font-semibold text-gray-800 mb-2">{companyData.hqCompanyName}</h1>
+            <h2 className="text-xl font-light text-gray-700">{documentData.customTitle || 'Extraordinary Payment Letter – Official Document'}</h2>
+          </div>
         )}
-        <h2 className="text-xl font-light text-gray-700">{documentData.customTitle || 'Extraordinary Payment Letter – Official Document'}</h2>
       </div>
 
       <div className="mb-6">
@@ -186,7 +208,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         <div className="flex justify-start items-start">
           <div>
             {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-16 object-contain mb-2" />
+              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-20 object-contain mb-2" />
             )}
             <p className="text-sm text-gray-700 font-semibold">{companyData.hqCeoName}</p>
             <p className="text-xs text-gray-600">Chief Executive Officer</p>
@@ -212,9 +234,9 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
 
   const renderRefundLetter = () => (
     <div className="bg-white w-full max-w-none mx-auto px-12 py-6 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
-      <div className="text-center mb-6">
+      <div className={`mb-6 flex ${getLogoAlignment()}`}>
         {companyData.logo && (
-          <img src={companyData.logo} alt="Company Logo" className="h-14 object-contain mx-auto mb-4" />
+          <img src={companyData.logo} alt="Company Logo" className="h-14 object-contain" />
         )}
       </div>
 
@@ -278,7 +300,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         <div className="flex justify-start items-start">
           <div>
             {companyData.ceoSignature && (
-              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-16 object-contain mb-2" />
+              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-20 object-contain mb-2" />
             )}
             <p className="text-sm text-gray-700 font-semibold">{companyData.hqCeoName}</p>
             <p className="text-xs text-gray-600">Chief Executive Officer</p>
@@ -314,9 +336,9 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
     return (
       <div className="bg-white w-full max-w-none mx-auto px-12 py-6 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
         {/* Header with company logo */}
-        <div className="text-center mb-6">
+        <div className={`mb-6 flex ${getLogoAlignment()}`}>
           {companyData.logo && (
-            <img src={companyData.logo} alt="Company Logo" className="h-14 object-contain mx-auto mb-4" />
+            <img src={companyData.logo} alt="Company Logo" className="h-14 object-contain" />
           )}
         </div>
 
@@ -393,7 +415,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
               <div className="flex justify-start items-start">
                 <div>
                   {companyData.ceoSignature && (
-                    <img src={companyData.ceoSignature} alt="CEO Signature" className="h-16 object-contain mb-2" />
+                    <img src={companyData.ceoSignature} alt="CEO Signature" className="h-20 object-contain mb-2" />
                   )}
                   <p className="text-sm text-gray-700 font-semibold">{companyData.hqCeoName}</p>
                   <p className="text-xs text-gray-600">Chief Executive Officer</p>

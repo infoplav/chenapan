@@ -25,7 +25,8 @@ const Index = () => {
     subsidiaryAddress: '',
     subsidiaryCity: '',
     subsidiaryCountry: '',
-    managerPosition: ''
+    managerPosition: '',
+    logoPosition: 'center' as 'left' | 'center' | 'right'
   });
 
   const [variablesData, setVariablesData] = useState({
