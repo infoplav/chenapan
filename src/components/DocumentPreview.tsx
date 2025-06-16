@@ -1,4 +1,3 @@
-
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -421,41 +420,34 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
            fontFamily: 'Arial, sans-serif'
          }}>
       
-      {/* PAGE 1 */}
-      <div style={{
-        width: '100%',
-        minHeight: '297mm',
-        paddingTop: '0mm',
-        paddingBottom: '25mm',
-        paddingLeft: '25mm',
-        paddingRight: '25mm',
-        pageBreakAfter: 'always',
+      {/* PAGE 1 - Complete separate container */}
+      <div className="bg-white border border-gray-200 mb-8" style={{
+        width: '210mm',
+        height: '297mm',
+        padding: '0',
         position: 'relative',
-        boxSizing: 'border-box'
+        overflow: 'hidden'
       }}>
-        {/* Header only on page 1 */}
-        <div className="mb-8">
-          <div 
-            className="w-full h-20 relative -mx-6"
-            style={{
-              background: `linear-gradient(90deg, ${companyData.lawFirmColor || '#dc2626'} 0%, ${companyData.lawFirmGradientColor || '#b91c1c'} 100%)`,
-              marginLeft: '-25mm',
-              marginRight: '-25mm'
-            }}
-          >
-            {companyData.lawFirmLogo && (
-              <div className="absolute top-4 left-6">
-                <img 
-                  src={companyData.lawFirmLogo} 
-                  alt="Law Firm Logo" 
-                  className="h-12 object-contain"
-                />
-              </div>
-            )}
-          </div>
+        {/* Header - only on page 1 */}
+        <div 
+          className="w-full h-20"
+          style={{
+            background: `linear-gradient(90deg, ${companyData.lawFirmColor || '#dc2626'} 0%, ${companyData.lawFirmGradientColor || '#b91c1c'} 100%)`
+          }}
+        >
+          {companyData.lawFirmLogo && (
+            <div className="absolute top-4 left-6 z-10">
+              <img 
+                src={companyData.lawFirmLogo} 
+                alt="Law Firm Logo" 
+                className="h-12 object-contain"
+              />
+            </div>
+          )}
         </div>
         
-        <div className="pb-8">
+        {/* Page 1 Content */}
+        <div className="px-6 py-6" style={{ height: 'calc(297mm - 80px - 40px)' }}>
           {/* Document Title */}
           <div className="mb-6">
             <div className="border-l-4 border-red-600 pl-3">
@@ -511,19 +503,40 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
               <p className="mb-2 text-justify">The Receiving Party agrees to:</p>
               <ul className="list-disc pl-5 space-y-1 text-justify">
                 <li>Treat all Confidential Information with the same degree of care it uses for its own confidential materials;</li>
-                <li>Not disclose, discuss, or confirm the existence of the project or Confidential Information with any internal or external party, including colleagues, assistants, or consultants, unless specifically authorized and bound by similar obligations;</li>
-                <li>Avoid verbal conversations in unsecure settings or casual environments (e.g., face-to-face, telephone, corridor discussions);</li>
-                <li>Prevent unauthorized access, reproduction, or transfer of Confidential Information by any means.</li>
+                <li>Not disclose, discuss, or confirm the existence of the project or Confidential Information with any internal or external party;</li>
+                <li>Avoid verbal conversations in unsecure settings;</li>
+                <li>Prevent unauthorized access, reproduction, or transfer of Confidential Information.</li>
               </ul>
             </div>
 
             <div>
               <h4 className="text-base font-semibold text-gray-900 mb-2">5. Encrypted Communication Channel</h4>
               <p className="text-justify">
-                All exchanges regarding the project shall be conducted exclusively through a dedicated encrypted communication channel established by the Disclosing Party. No other form of communication (email, messaging apps, verbal, printed material) shall be used. This channel shall remain the official medium for all confidential dialogue until the Disclosing Party formally discloses the project or authorizes a change in writing.
+                All exchanges regarding the project shall be conducted exclusively through a dedicated encrypted communication channel established by the Disclosing Party.
               </p>
             </div>
+          </div>
+        </div>
 
+        {/* Page 1 Footer */}
+        <div className="absolute bottom-4 left-6 right-6 flex justify-between items-center">
+          <div className="text-sm text-red-600">Baker McKenzie.</div>
+          <div className="text-sm text-gray-500">Page 1/2</div>
+          <div className="w-6 h-6 bg-red-600"></div>
+        </div>
+      </div>
+
+      {/* PAGE 2 - Complete separate container */}
+      <div className="bg-white border border-gray-200" style={{
+        width: '210mm',
+        height: '297mm',
+        padding: '0',
+        position: 'relative',
+        overflow: 'hidden'
+      }}>
+        {/* Page 2 Content - starts from top with padding */}
+        <div className="px-6 py-6" style={{ height: 'calc(297mm - 40px)' }}>
+          <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
             <div>
               <h4 className="text-base font-semibold text-gray-900 mb-2">6. Exclusions</h4>
               <p className="mb-2 text-justify">Confidential Information shall not include information that:</p>
@@ -548,139 +561,88 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
                 This Agreement shall remain in effect for thirty (30) calendar days from the Effective Date or until official written disclosure of the project by the Disclosing Party, whichever occurs first.
               </p>
             </div>
-          </div>
-        </div>
 
-        {/* PAGE 1 Footer - Fixed position at bottom */}
-        <div style={{
-          position: 'absolute',
-          bottom: '15mm',
-          left: '25mm',
-          right: '25mm',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center'
-        }}>
-          <div className="text-sm text-red-600">Baker McKenzie.</div>
-          <div className="text-sm text-gray-500">Page 1/2</div>
-          <div className="w-6 h-6 bg-red-600"></div>
-        </div>
-      </div>
-
-      {/* PAGE 2 - No header */}
-      <div style={{
-        width: '100%',
-        minHeight: '297mm',
-        paddingTop: '25mm',
-        paddingBottom: '25mm',
-        paddingLeft: '25mm',
-        paddingRight: '25mm',
-        position: 'relative',
-        boxSizing: 'border-box'
-      }}>
-        {/* Page 2 Content */}
-        <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">9. No License</h4>
-            <p className="text-justify">
-              Nothing in this Agreement shall be construed as granting the Receiving Party any rights under the Disclosing Party's intellectual property or to act on behalf of the Disclosing Party.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">10. Governing Law and Regulatory Oversight</h4>
-            <p className="text-justify">
-              This Agreement shall be governed by the laws of the jurisdictions of both the Disclosing Party's and Receiving Party's principal places of business. The Parties acknowledge that any breach may trigger obligations under applicable Financial Market Authority regulations. Both Parties agree to cooperate with relevant authorities in accordance with legal counsel instructions.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">11. Miscellaneous</h4>
-            <ul className="list-disc pl-5 space-y-1 text-justify">
-              <li>This Agreement reflects the full understanding between the Parties and supersedes all prior communications.</li>
-              <li>Any modification must be in writing and signed by both Parties.</li>
-              <li>If any clause is found unenforceable, the remainder shall remain in effect.</li>
-            </ul>
-          </div>
-
-          <div className="mt-6 pt-4 border-t border-gray-300">
-            <h4 className="text-base font-semibold text-gray-900 mb-3">IN WITNESS WHEREOF, the Parties have executed this Agreement as of the date first written above.</h4>
-          </div>
-        </div>
-
-        {/* Signature Section */}
-        <div className="mt-8 pt-6 border-t border-gray-200">
-          <div className="grid grid-cols-2 gap-6">
             <div>
-              <p className="text-sm text-gray-700 mb-3 font-medium">
-                Disclosing Party:
+              <h4 className="text-base font-semibold text-gray-900 mb-2">9. No License</h4>
+              <p className="text-justify">
+                Nothing in this Agreement shall be construed as granting the Receiving Party any rights under the Disclosing Party's intellectual property or to act on behalf of the Disclosing Party.
               </p>
-              <div className="space-y-2">
-                <div>
-                  <p className="text-xs text-gray-600 mb-0.5">Name:</p>
-                  <div className="border-b border-gray-300 h-6 flex items-end">
-                    <span className="text-xs text-gray-700">{companyData.hqCeoName}</span>
-                  </div>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-600 mb-0.5">Title:</p>
-                  <div className="border-b border-gray-300 h-6 flex items-end">
-                    <span className="text-xs text-gray-700">Chief Executive Officer, {companyData.hqCompanyName}</span>
-                  </div>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-600 mb-0.5">Signature:</p>
-                  <div className="border-b border-gray-300 h-8"></div>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-600 mb-0.5">Date:</p>
-                  <div className="border-b border-gray-300 h-6 flex items-end">
-                    <span className="text-xs text-gray-700">{currentDate}</span>
-                  </div>
-                </div>
-              </div>
             </div>
-            
+
             <div>
-              <p className="text-sm text-gray-700 mb-3 font-medium">
-                Receiving Party:
+              <h4 className="text-base font-semibold text-gray-900 mb-2">10. Governing Law and Regulatory Oversight</h4>
+              <p className="text-justify">
+                This Agreement shall be governed by the laws of the jurisdictions of both the Disclosing Party's and Receiving Party's principal places of business.
               </p>
-              <div className="space-y-2">
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-gray-300">
+              <h4 className="text-base font-semibold text-gray-900 mb-3">IN WITNESS WHEREOF, the Parties have executed this Agreement as of the date first written above.</h4>
+            </div>
+
+            {/* Signature Section */}
+            <div className="mt-8 pt-6 border-t border-gray-200">
+              <div className="grid grid-cols-2 gap-6">
                 <div>
-                  <p className="text-xs text-gray-600 mb-0.5">Name:</p>
-                  <div className="border-b border-gray-300 h-6 flex items-end">
-                    <span className="text-xs text-gray-700">{companyData.generalManagerName}</span>
+                  <p className="text-sm text-gray-700 mb-3 font-medium">Disclosing Party:</p>
+                  <div className="space-y-2">
+                    <div>
+                      <p className="text-xs text-gray-600 mb-0.5">Name:</p>
+                      <div className="border-b border-gray-300 h-6 flex items-end">
+                        <span className="text-xs text-gray-700">{companyData.hqCeoName}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 mb-0.5">Title:</p>
+                      <div className="border-b border-gray-300 h-6 flex items-end">
+                        <span className="text-xs text-gray-700">CEO, {companyData.hqCompanyName}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 mb-0.5">Signature:</p>
+                      <div className="border-b border-gray-300 h-8"></div>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 mb-0.5">Date:</p>
+                      <div className="border-b border-gray-300 h-6 flex items-end">
+                        <span className="text-xs text-gray-700">{currentDate}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
+                
                 <div>
-                  <p className="text-xs text-gray-600 mb-0.5">Title:</p>
-                  <div className="border-b border-gray-300 h-6 flex items-end">
-                    <span className="text-xs text-gray-700">Managing Director, {companyData.subsidiaryName}</span>
+                  <p className="text-sm text-gray-700 mb-3 font-medium">Receiving Party:</p>
+                  <div className="space-y-2">
+                    <div>
+                      <p className="text-xs text-gray-600 mb-0.5">Name:</p>
+                      <div className="border-b border-gray-300 h-6 flex items-end">
+                        <span className="text-xs text-gray-700">{companyData.generalManagerName}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 mb-0.5">Title:</p>
+                      <div className="border-b border-gray-300 h-6 flex items-end">
+                        <span className="text-xs text-gray-700">Managing Director, {companyData.subsidiaryName}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 mb-0.5">Signature:</p>
+                      <div className="border-b border-gray-300 h-8"></div>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 mb-0.5">Date:</p>
+                      <div className="border-b border-gray-300 h-6"></div>
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-600 mb-0.5">Signature:</p>
-                  <div className="border-b border-gray-300 h-8"></div>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-600 mb-0.5">Date:</p>
-                  <div className="border-b border-gray-300 h-6"></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* PAGE 2 Footer - Fixed position at bottom */}
-        <div style={{
-          position: 'absolute',
-          bottom: '15mm',
-          left: '25mm',
-          right: '25mm',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center'
-        }}>
+        {/* Page 2 Footer */}
+        <div className="absolute bottom-4 left-6 right-6 flex justify-between items-center">
           <div className="text-sm text-red-600">Baker McKenzie.</div>
           <div className="text-sm text-gray-500">Page 2/2</div>
           <div className="w-6 h-6 bg-red-600"></div>
