@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Upload, Save } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { LogoPositionSelect } from "./LogoPositionSelect";
 
 interface CompanyData {
   logo: string;
@@ -21,6 +22,7 @@ interface CompanyData {
   subsidiaryCity: string;
   subsidiaryCountry: string;
   managerPosition: string;
+  logoPosition: 'left' | 'center' | 'right';
 }
 
 interface CompanySettingsProps {
@@ -136,6 +138,11 @@ export const CompanySettings = ({ companyData, setCompanyData }: CompanySettings
               />
             </div>
           </div>
+
+          <LogoPositionSelect 
+            value={companyData.logoPosition}
+            onChange={(value) => handleInputChange('logoPosition', value)}
+          />
 
           <div className="space-y-2">
             <Label htmlFor="brandColor">Brand Color</Label>
