@@ -37,6 +37,8 @@ interface InvoiceData {
   tax: number;
   total: number;
   notes: string;
+  template2Color?: string;
+  template3Color?: string;
 }
 
 interface InvoicePreviewProps {
@@ -201,303 +203,288 @@ export const InvoicePreview = ({ companyData, invoiceData, variablesData, templa
     </div>
   );
 
-  const renderTemplate2 = () => (
-    <div 
-      className="bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100 overflow-auto" 
-      id="invoice-preview" 
-      style={{ 
-        width: '210mm', 
-        minHeight: '297mm', 
-        maxHeight: '100%',
-        paddingTop: '20mm',
-        paddingBottom: '20mm',
-        paddingLeft: '25mm',
-        paddingRight: '25mm'
-      }}
-    >
-      {/* Header with Blue Gradient Background */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-8 -mx-6 -mt-6 mb-10 rounded-lg">
-        <div className="flex justify-between items-start">
+  const renderTemplate2 = () => {
+    const accentColor = invoiceData.template2Color || '#2563eb';
+    
+    return (
+      <div 
+        className="bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100 overflow-auto" 
+        id="invoice-preview" 
+        style={{ 
+          width: '210mm', 
+          minHeight: '297mm', 
+          maxHeight: '100%',
+          paddingTop: '20mm',
+          paddingBottom: '20mm',
+          paddingLeft: '25mm',
+          paddingRight: '25mm'
+        }}
+      >
+        {/* Minimalist Header */}
+        <div className="flex justify-between items-start mb-16">
           <div>
             {companyData.invoiceLogo ? (
-              <img src={companyData.invoiceLogo} alt="Invoice Logo" className="h-16 object-contain mb-4 brightness-0 invert" />
+              <img src={companyData.invoiceLogo} alt="Invoice Logo" className="h-12 object-contain mb-6" />
             ) : (
-              <h1 className="text-4xl font-bold mb-2">{variablesData?.invoiceFromName || 'Vanguard'}</h1>
+              <h1 className="text-3xl font-light text-gray-900 mb-6">{variablesData?.invoiceFromName || 'Vanguard'}</h1>
             )}
-            <div className="text-blue-100 space-y-1">
+            <div className="text-sm text-gray-600 space-y-1">
               <p>{variablesData?.invoiceFromAddress || '100 Vanguard Blvd'}</p>
               <p>{variablesData?.invoiceFromCity || 'Malvern, PA 19355'}</p>
               <p>{variablesData?.invoiceFromCountry || 'United States'}</p>
             </div>
           </div>
-          <div className="text-right">
-            <h2 className="text-3xl font-bold mb-2">INVOICE</h2>
-            <div className="bg-white text-blue-800 px-4 py-2 rounded-lg">
-              <p className="font-bold">#{invoiceData.invoiceNumber}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Date and Bill To Section */}
-      <div className="grid grid-cols-2 gap-16 mb-10">
-        <div>
-          <div className="bg-gray-50 p-6 rounded-lg">
-            <h3 className="text-sm font-bold text-blue-800 mb-3 uppercase tracking-wider">Invoice Details</h3>
-            <div className="space-y-2 text-sm">
-              <div className="flex justify-between">
-                <span className="text-gray-600">Date:</span>
-                <span className="font-medium">{currentDate}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Due Date:</span>
-                <span className="font-medium">{dueDate}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div>
-          <div className="border-l-4 border-blue-600 pl-6">
-            <h3 className="text-sm font-bold text-blue-800 mb-3 uppercase tracking-wider">Bill To</h3>
-            <div className="text-gray-700 space-y-1">
-              <p className="font-bold text-lg text-blue-900">{companyData.subsidiaryName}</p>
-              <p className="font-medium">{companyData.generalManagerName}</p>
-              <p className="text-sm text-gray-600">General Manager</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Items Table with Modern Design */}
-      <div className="mb-10">
-        <div className="bg-blue-600 text-white p-4 rounded-t-lg">
-          <div className="grid grid-cols-12 gap-4 font-bold text-sm uppercase tracking-wide">
-            <div className="col-span-6">Description</div>
-            <div className="col-span-2 text-center">Quantity</div>
-            <div className="col-span-2 text-right">Rate</div>
-            <div className="col-span-2 text-right">Amount</div>
-          </div>
-        </div>
-        
-        <div className="border border-t-0 border-gray-200 rounded-b-lg overflow-hidden">
-          {invoiceData.items.map((item, index) => (
-            <div key={index} className={`grid grid-cols-12 gap-4 p-4 ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}>
-              <div className="col-span-6">
-                <div className="font-semibold text-gray-900">{item.description}</div>
-                {item.subdescription && (
-                  <div className="text-sm text-gray-600 mt-1">{item.subdescription}</div>
-                )}
-                {item.refNumber && (
-                  <div className="text-xs text-gray-500 mt-1">Ref: {item.refNumber}</div>
-                )}
-              </div>
-              <div className="col-span-2 text-center text-gray-700 font-medium">{item.quantity}</div>
-              <div className="col-span-2 text-right text-gray-700">${item.price.toFixed(2)}</div>
-              <div className="col-span-2 text-right font-bold text-blue-900">${item.total.toFixed(2)}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Totals with Blue Accent */}
-      <div className="flex justify-end mb-10">
-        <div className="w-80">
-          <div className="bg-gray-50 p-6 rounded-lg border">
-            <div className="space-y-3">
-              <div className="flex justify-between text-gray-700">
-                <span>Subtotal</span>
-                <span className="font-medium">${invoiceData.subtotal.toFixed(2)}</span>
-              </div>
-              <div className="flex justify-between text-gray-700">
-                <span>Tax (10%)</span>
-                <span className="font-medium">${invoiceData.tax.toFixed(2)}</span>
-              </div>
-              <div className="border-t-2 border-blue-600 pt-3">
-                <div className="flex justify-between text-blue-900">
-                  <span className="text-lg font-bold">Total</span>
-                  <span className="text-xl font-bold">${invoiceData.total.toFixed(2)}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Notes with Modern Styling */}
-      {invoiceData.notes && (
-        <div className="mb-10">
-          <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg">
-            <h3 className="font-bold text-yellow-800 mb-2 flex items-center">
-              <span className="w-2 h-2 bg-yellow-400 rounded-full mr-2"></span>
-              Notes
-            </h3>
-            <p className="text-yellow-700 leading-relaxed">{invoiceData.notes}</p>
-          </div>
-        </div>
-      )}
-
-      {/* Payment Information */}
-      <div className="bg-blue-50 p-6 rounded-lg mb-10">
-        <h3 className="font-bold text-blue-800 mb-4 uppercase tracking-wide">Payment Information</h3>
-        <div className="grid grid-cols-2 gap-6 text-sm">
-          <div className="space-y-2 text-blue-700">
-            <p><span className="font-semibold">Payment Terms:</span> Net 30 days</p>
-            <p><span className="font-semibold">Wire Transfer:</span> Available upon request</p>
-          </div>
-          <div className="text-blue-700">
-            <p><span className="font-semibold">Reference:</span> {invoiceData.invoiceNumber}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer with Blue Theme */}
-      <div className="text-center border-t-2 border-blue-600 pt-6">
-        <div className="text-blue-800 font-semibold text-lg mb-2">Thank you for your business!</div>
-        <div className="text-blue-600 text-sm">Generated by {companyData.hqCompanyName}</div>
-      </div>
-    </div>
-  );
-
-  const renderTemplate3 = () => (
-    <div 
-      className="bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100 overflow-auto" 
-      id="invoice-preview" 
-      style={{ 
-        width: '210mm', 
-        minHeight: '297mm', 
-        maxHeight: '100%',
-        paddingTop: '20mm',
-        paddingBottom: '20mm',
-        paddingLeft: '25mm',
-        paddingRight: '25mm'
-      }}
-    >
-      {/* Minimalist Header */}
-      <div className="flex justify-between items-start mb-16">
-        <div>
-          {companyData.invoiceLogo ? (
-            <img src={companyData.invoiceLogo} alt="Invoice Logo" className="h-12 object-contain mb-6" />
-          ) : (
-            <h1 className="text-2xl font-normal text-gray-900 mb-6">{variablesData?.invoiceFromName || 'Vanguard'}</h1>
-          )}
-          <div className="text-sm text-gray-600 space-y-1">
-            <p>{variablesData?.invoiceFromAddress || '100 Vanguard Blvd'}</p>
-            <p>{variablesData?.invoiceFromCity || 'Malvern, PA 19355'}</p>
-            <p>{variablesData?.invoiceFromCountry || 'United States'}</p>
-          </div>
-        </div>
-        
-        <div className="text-right">
-          <div className="mb-8">
-            <h2 className="text-4xl font-extralight text-gray-900 mb-2 tracking-wide">INVOICE</h2>
-            <div className="w-16 h-0.5 bg-emerald-500 ml-auto mb-4"></div>
-            <p className="text-sm text-gray-600">#{invoiceData.invoiceNumber}</p>
-          </div>
           
-          <div className="text-sm text-gray-600 space-y-1">
-            <p>Date: {currentDate}</p>
-            <p>Due: {dueDate}</p>
+          <div className="text-right">
+            <h2 className="text-4xl font-light text-gray-900 mb-4">INVOICE</h2>
+            <div className="w-16 h-0.5 ml-auto mb-4" style={{ backgroundColor: accentColor }}></div>
+            <p className="text-sm text-gray-600 mb-6">#{invoiceData.invoiceNumber}</p>
+            <div className="text-sm text-gray-600 space-y-1">
+              <p>Date: {currentDate}</p>
+              <p>Due: {dueDate}</p>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Bill To Section */}
-      <div className="mb-16">
-        <div className="inline-block">
-          <div className="border-l-2 border-emerald-500 pl-4">
-            <p className="text-xs font-medium text-emerald-600 uppercase tracking-widest mb-2">Bill To</p>
-            <div className="text-sm text-gray-900 space-y-1">
+        {/* Bill To Section */}
+        <div className="mb-16">
+          <div className="border-l-2 pl-4" style={{ borderColor: accentColor }}>
+            <p className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: accentColor }}>Bill To</p>
+            <div className="text-gray-900 space-y-1">
               <p className="font-medium text-base">{companyData.subsidiaryName}</p>
               <p>{companyData.generalManagerName}</p>
               <p className="text-gray-600">General Manager</p>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Clean Items Table */}
-      <div className="mb-16">
-        <div className="grid grid-cols-12 gap-6 py-4 border-b border-gray-200 text-xs font-medium text-gray-600 uppercase tracking-widest">
-          <div className="col-span-6">Description</div>
-          <div className="col-span-2 text-center">Qty</div>
-          <div className="col-span-2 text-right">Rate</div>
-          <div className="col-span-2 text-right">Amount</div>
-        </div>
-        
-        {invoiceData.items.map((item, index) => (
-          <div key={index} className="grid grid-cols-12 gap-6 py-6 border-b border-gray-100 last:border-b-0">
-            <div className="col-span-6">
-              <div className="font-medium text-gray-900 mb-1">{item.description}</div>
-              {item.subdescription && (
-                <div className="text-sm text-gray-500 mb-1">{item.subdescription}</div>
-              )}
-              {item.refNumber && (
-                <div className="text-xs text-gray-400">Ref: {item.refNumber}</div>
-              )}
-            </div>
-            <div className="col-span-2 text-center text-gray-700">{item.quantity}</div>
-            <div className="col-span-2 text-right text-gray-700">${item.price.toFixed(2)}</div>
-            <div className="col-span-2 text-right font-medium text-gray-900">${item.total.toFixed(2)}</div>
+        {/* Clean Items Table */}
+        <div className="mb-16">
+          <div className="grid grid-cols-12 gap-6 py-4 border-b border-gray-200 text-xs font-medium text-gray-600 uppercase tracking-widest">
+            <div className="col-span-6">Description</div>
+            <div className="col-span-2 text-center">Qty</div>
+            <div className="col-span-2 text-right">Rate</div>
+            <div className="col-span-2 text-right">Amount</div>
           </div>
-        ))}
-      </div>
+          
+          {invoiceData.items.map((item, index) => (
+            <div key={index} className="grid grid-cols-12 gap-6 py-6 border-b border-gray-100 last:border-b-0">
+              <div className="col-span-6">
+                <div className="font-medium text-gray-900 mb-1">{item.description}</div>
+                {item.subdescription && (
+                  <div className="text-sm text-gray-500 mb-1">{item.subdescription}</div>
+                )}
+                {item.refNumber && (
+                  <div className="text-xs text-gray-400">Ref: {item.refNumber}</div>
+                )}
+              </div>
+              <div className="col-span-2 text-center text-gray-700">{item.quantity}</div>
+              <div className="col-span-2 text-right text-gray-700">${item.price.toFixed(2)}</div>
+              <div className="col-span-2 text-right font-medium text-gray-900">${item.total.toFixed(2)}</div>
+            </div>
+          ))}
+        </div>
 
-      {/* Minimalist Totals */}
-      <div className="flex justify-end mb-16">
-        <div className="w-72">
-          <div className="space-y-4 text-sm">
-            <div className="flex justify-between py-2 text-gray-600">
-              <span>Subtotal</span>
-              <span>${invoiceData.subtotal.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between py-2 text-gray-600">
-              <span>Tax (10%)</span>
-              <span>${invoiceData.tax.toFixed(2)}</span>
-            </div>
-            <div className="border-t border-gray-200 pt-4">
-              <div className="flex justify-between py-2">
-                <span className="font-medium text-gray-900">Total</span>
-                <span className="text-xl font-light text-gray-900">${invoiceData.total.toFixed(2)}</span>
+        {/* Minimalist Totals */}
+        <div className="flex justify-end mb-16">
+          <div className="w-72">
+            <div className="space-y-4 text-sm">
+              <div className="flex justify-between py-2 text-gray-600">
+                <span>Subtotal</span>
+                <span>${invoiceData.subtotal.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between py-2 text-gray-600">
+                <span>Tax (10%)</span>
+                <span>${invoiceData.tax.toFixed(2)}</span>
+              </div>
+              <div className="border-t pt-4" style={{ borderColor: accentColor }}>
+                <div className="flex justify-between py-2">
+                  <span className="font-medium text-gray-900">Total</span>
+                  <span className="text-xl font-light text-gray-900">${invoiceData.total.toFixed(2)}</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Notes with Clean Styling */}
-      {invoiceData.notes && (
+        {/* Notes */}
+        {invoiceData.notes && (
+          <div className="mb-16">
+            <div className="max-w-lg">
+              <p className="text-xs font-medium uppercase tracking-widest mb-3" style={{ color: accentColor }}>Notes</p>
+              <p className="text-sm text-gray-700 leading-relaxed">{invoiceData.notes}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Payment Information */}
         <div className="mb-16">
           <div className="max-w-lg">
-            <p className="text-xs font-medium text-emerald-600 uppercase tracking-widest mb-3">Notes</p>
-            <p className="text-sm text-gray-700 leading-relaxed">{invoiceData.notes}</p>
+            <p className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: accentColor }}>Payment Information</p>
+            <div className="text-sm text-gray-700 space-y-2">
+              <p><span className="text-gray-500">Payment Terms:</span> Net 30 days</p>
+              <p><span className="text-gray-500">Wire Transfer:</span> Available upon request</p>
+              <p><span className="text-gray-500">Reference:</span> {invoiceData.invoiceNumber}</p>
+            </div>
           </div>
         </div>
-      )}
 
-      {/* Payment Information */}
-      <div className="mb-16">
-        <div className="max-w-lg">
-          <p className="text-xs font-medium text-emerald-600 uppercase tracking-widest mb-4">Payment Information</p>
-          <div className="text-sm text-gray-700 space-y-2">
-            <p><span className="text-gray-500">Payment Terms:</span> Net 30 days</p>
-            <p><span className="text-gray-500">Wire Transfer:</span> Available upon request</p>
-            <p><span className="text-gray-500">Reference:</span> {invoiceData.invoiceNumber}</p>
+        {/* Footer */}
+        <div className="pt-8 border-t border-gray-100">
+          <div className="flex justify-between items-center">
+            <div className="text-xs text-gray-500">
+              Generated by {companyData.hqCompanyName}
+            </div>
+            <div className="w-8 h-0.5" style={{ backgroundColor: accentColor }}></div>
           </div>
         </div>
       </div>
+    );
+  };
 
-      {/* Minimal Footer */}
-      <div className="pt-8 border-t border-gray-100">
-        <div className="flex justify-between items-center">
-          <div className="text-xs text-gray-500">
-            Generated by {companyData.hqCompanyName}
+  const renderTemplate3 = () => {
+    const accentColor = invoiceData.template3Color || '#059669';
+    
+    return (
+      <div 
+        className="bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100 overflow-auto" 
+        id="invoice-preview" 
+        style={{ 
+          width: '210mm', 
+          minHeight: '297mm', 
+          maxHeight: '100%',
+          paddingTop: '20mm',
+          paddingBottom: '20mm',
+          paddingLeft: '25mm',
+          paddingRight: '25mm'
+        }}
+      >
+        {/* Minimalist Header */}
+        <div className="flex justify-between items-start mb-16">
+          <div>
+            {companyData.invoiceLogo ? (
+              <img src={companyData.invoiceLogo} alt="Invoice Logo" className="h-12 object-contain mb-6" />
+            ) : (
+              <h1 className="text-2xl font-normal text-gray-900 mb-6">{variablesData?.invoiceFromName || 'Vanguard'}</h1>
+            )}
+            <div className="text-sm text-gray-600 space-y-1">
+              <p>{variablesData?.invoiceFromAddress || '100 Vanguard Blvd'}</p>
+              <p>{variablesData?.invoiceFromCity || 'Malvern, PA 19355'}</p>
+              <p>{variablesData?.invoiceFromCountry || 'United States'}</p>
+            </div>
           </div>
-          <div className="w-8 h-0.5 bg-emerald-500"></div>
+          
+          <div className="text-right">
+            <div className="mb-8">
+              <h2 className="text-4xl font-extralight text-gray-900 mb-2 tracking-wide">INVOICE</h2>
+              <div className="w-16 h-0.5 ml-auto mb-4" style={{ backgroundColor: accentColor }}></div>
+              <p className="text-sm text-gray-600">#{invoiceData.invoiceNumber}</p>
+            </div>
+            
+            <div className="text-sm text-gray-600 space-y-1">
+              <p>Date: {currentDate}</p>
+              <p>Due: {dueDate}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bill To Section */}
+        <div className="mb-16">
+          <div className="inline-block">
+            <div className="border-l-2 pl-4" style={{ borderColor: accentColor }}>
+              <p className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: accentColor }}>Bill To</p>
+              <div className="text-sm text-gray-900 space-y-1">
+                <p className="font-medium text-base">{companyData.subsidiaryName}</p>
+                <p>{companyData.generalManagerName}</p>
+                <p className="text-gray-600">General Manager</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Clean Items Table */}
+        <div className="mb-16">
+          <div className="grid grid-cols-12 gap-6 py-4 border-b border-gray-200 text-xs font-medium text-gray-600 uppercase tracking-widest">
+            <div className="col-span-6">Description</div>
+            <div className="col-span-2 text-center">Qty</div>
+            <div className="col-span-2 text-right">Rate</div>
+            <div className="col-span-2 text-right">Amount</div>
+          </div>
+          
+          {invoiceData.items.map((item, index) => (
+            <div key={index} className="grid grid-cols-12 gap-6 py-6 border-b border-gray-100 last:border-b-0">
+              <div className="col-span-6">
+                <div className="font-medium text-gray-900 mb-1">{item.description}</div>
+                {item.subdescription && (
+                  <div className="text-sm text-gray-500 mb-1">{item.subdescription}</div>
+                )}
+                {item.refNumber && (
+                  <div className="text-xs text-gray-400">Ref: {item.refNumber}</div>
+                )}
+              </div>
+              <div className="col-span-2 text-center text-gray-700">{item.quantity}</div>
+              <div className="col-span-2 text-right text-gray-700">${item.price.toFixed(2)}</div>
+              <div className="col-span-2 text-right font-medium text-gray-900">${item.total.toFixed(2)}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Minimalist Totals */}
+        <div className="flex justify-end mb-16">
+          <div className="w-72">
+            <div className="space-y-4 text-sm">
+              <div className="flex justify-between py-2 text-gray-600">
+                <span>Subtotal</span>
+                <span>${invoiceData.subtotal.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between py-2 text-gray-600">
+                <span>Tax (10%)</span>
+                <span>${invoiceData.tax.toFixed(2)}</span>
+              </div>
+              <div className="border-t border-gray-200 pt-4">
+                <div className="flex justify-between py-2">
+                  <span className="font-medium text-gray-900">Total</span>
+                  <span className="text-xl font-light text-gray-900">${invoiceData.total.toFixed(2)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Notes with Clean Styling */}
+        {invoiceData.notes && (
+          <div className="mb-16">
+            <div className="max-w-lg">
+              <p className="text-xs font-medium uppercase tracking-widest mb-3" style={{ color: accentColor }}>Notes</p>
+              <p className="text-sm text-gray-700 leading-relaxed">{invoiceData.notes}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Payment Information */}
+        <div className="mb-16">
+          <div className="max-w-lg">
+            <p className="text-xs font-medium uppercase tracking-widest mb-4" style={{ color: accentColor }}>Payment Information</p>
+            <div className="text-sm text-gray-700 space-y-2">
+              <p><span className="text-gray-500">Payment Terms:</span> Net 30 days</p>
+              <p><span className="text-gray-500">Wire Transfer:</span> Available upon request</p>
+              <p><span className="text-gray-500">Reference:</span> {invoiceData.invoiceNumber}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Minimal Footer */}
+        <div className="pt-8 border-t border-gray-100">
+          <div className="flex justify-between items-center">
+            <div className="text-xs text-gray-500">
+              Generated by {companyData.hqCompanyName}
+            </div>
+            <div className="w-8 h-0.5" style={{ backgroundColor: accentColor }}></div>
+          </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   if (template === 'template3') return renderTemplate3();
   return template === 'template2' ? renderTemplate2() : renderTemplate1();

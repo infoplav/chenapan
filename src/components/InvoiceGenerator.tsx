@@ -51,18 +51,9 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
   const [invoiceNumber, setInvoiceNumber] = useState("INV-2024-001");
   const [aiPrompt, setAiPrompt] = useState("");
   const [isGeneratingFromAI, setIsGeneratingFromAI] = useState(false);
-  const [items, setItems] = useState<InvoiceItem[]>([
-    {
-      description: "Web Development Services",
-      subdescription: "Custom website development and design",
-      refNumber: "WEB-001",
-      quantity: 1,
-      price: 2500.00,
-      total: 2500.00
-    }
-  ]);
-  const [notes, setNotes] = useState("Payment is due within 30 days. Thank you for your business!");
-
+  const [template2Color, setTemplate2Color] = useState("#2563eb"); // Default blue
+  const [template3Color, setTemplate3Color] = useState("#059669"); // Default emerald
+  
   const parseAIResponse = (prompt: string) => {
     console.log("AI Prompt received:", prompt);
     
@@ -230,7 +221,9 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
     subtotal,
     tax,
     total,
-    notes
+    notes,
+    template2Color,
+    template3Color
   };
 
   const handleDownloadPDF = async () => {
@@ -262,6 +255,26 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
             value={selectedTemplate}
             onChange={setSelectedTemplate}
           />
+
+          {/* Template Color Customization */}
+          {(selectedTemplate === 'template2' || selectedTemplate === 'template3') && (
+            <div className="space-y-4">
+              <h3 className="text-sm font-medium">Template Color</h3>
+              <div className="flex items-center space-x-4">
+                <Label htmlFor="template-color">Accent Color</Label>
+                <input
+                  id="template-color"
+                  type="color"
+                  value={selectedTemplate === 'template2' ? template2Color : template3Color}
+                  onChange={(e) => selectedTemplate === 'template2' ? setTemplate2Color(e.target.value) : setTemplate3Color(e.target.value)}
+                  className="w-12 h-8 rounded border border-gray-300 cursor-pointer"
+                />
+                <span className="text-sm text-gray-600">
+                  {selectedTemplate === 'template2' ? template2Color : template3Color}
+                </span>
+              </div>
+            </div>
+          )}
           
           {/* AI Prompt Section */}
           <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200">
