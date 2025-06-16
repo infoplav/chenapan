@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { FileText, Building, CreditCard, RefreshCw, Users, Handshake, Receipt, Settings } from "lucide-react";
 import { CompanySettings } from "@/components/CompanySettings";
 import { DocumentGenerator } from "@/components/DocumentGenerator";
-import { InvoiceGeneratorWithTemplate } from "@/components/InvoiceGeneratorWithTemplate";
+import { InvoiceGenerator } from "@/components/InvoiceGenerator";
 import { VariablesSettings } from "@/components/VariablesSettings";
 
 const Index = () => {
@@ -194,7 +194,7 @@ const Index = () => {
         )}
 
         {activeTab === 'invoices' && (
-          <InvoiceGeneratorWithTemplate companyData={companyData} variablesData={variablesData} />
+          <InvoiceGenerator companyData={companyData} variablesData={variablesData} />
         )}
       </div>
     </div>
