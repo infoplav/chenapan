@@ -421,147 +421,190 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
          id="document-preview" 
          style={{ 
            width: '210mm', 
-           minHeight: '297mm',
+           minHeight: '594mm', // Double height for 2 pages
            position: 'relative',
-           fontFamily: 'Arial, sans-serif',
-           paddingTop: '20mm',    // Top margin
-           paddingBottom: '35mm', // Increased bottom margin to prevent content going to edge
-           paddingLeft: '25mm',   // Left margin
-           paddingRight: '25mm'   // Right margin
+           fontFamily: 'Arial, sans-serif'
          }}>
       
-      {renderNDAHeader()}
-      
-      <div className="pb-16">
-        {/* Document Title - matching template spacing */}
-        <div className="mb-6">
-          <div className="border-l-4 border-red-600 pl-3">
-            <h1 className="text-xl font-bold text-gray-900 mb-1 tracking-wide">NON-DISCLOSURE AGREEMENT</h1>
-            <p className="text-xs text-gray-600 uppercase tracking-widest font-medium">STRICTLY CONFIDENTIAL</p>
-          </div>
-        </div>
-
-        {/* Introduction - exact font size and spacing */}
-        <div className="mb-6">
-          <p className="text-sm text-gray-700 leading-relaxed">
-            This Non-Disclosure Agreement (the "Agreement") is entered into as of {currentDate}, by and between:
-          </p>
-        </div>
-
-        {/* Parties Section - matching template layout */}
-        <div className="grid grid-cols-2 gap-6 mb-6">
-          <div>
-            <h3 className="text-sm font-semibold text-red-600 mb-2">Disclosing Party:</h3>
-            <div className="text-sm text-gray-700 space-y-0.5">
-              <p className="font-medium">{companyData.hqCompanyName}</p>
-              <p>[Address]</p>
+      {/* PAGE 1 */}
+      <div style={{
+        width: '100%',
+        height: '297mm', // A4 height
+        paddingTop: '20mm',
+        paddingBottom: '20mm',
+        paddingLeft: '25mm',
+        paddingRight: '25mm',
+        pageBreakAfter: 'always',
+        position: 'relative'
+      }}>
+        {renderNDAHeader()}
+        
+        <div className="pb-8">
+          {/* Document Title */}
+          <div className="mb-6">
+            <div className="border-l-4 border-red-600 pl-3">
+              <h1 className="text-xl font-bold text-gray-900 mb-1 tracking-wide">NON-DISCLOSURE AGREEMENT</h1>
+              <p className="text-xs text-gray-600 uppercase tracking-widest font-medium">STRICTLY CONFIDENTIAL</p>
             </div>
           </div>
-          
-          <div>
-            <h3 className="text-sm font-semibold text-red-600 mb-2">Receiving Party:</h3>
-            <div className="text-sm text-gray-700 space-y-0.5">
-              <p className="font-medium">{companyData.subsidiaryName}</p>
-              <p>[Address]</p>
-            </div>
-          </div>
-        </div>
 
-        {/* Main Content Sections - exact spacing and font sizes */}
-        <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">2. Purpose</h4>
-            <p className="text-justify">
-              The Disclosing Party intends to disclose certain confidential and proprietary information to the Receiving Party for the sole purpose of evaluating and facilitating a strategic corporate project involving the potential establishment of a new holding structure and related executive governance considerations (the "Purpose").
+          {/* Introduction */}
+          <div className="mb-6">
+            <p className="text-sm text-gray-700 leading-relaxed">
+              This Non-Disclosure Agreement (the "Agreement") is entered into as of {currentDate}, by and between:
             </p>
           </div>
 
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">3. Definition of Confidential Information</h4>
-            <p className="text-justify">
-              "Confidential Information" shall mean all written, oral, digital, visual, or other forms of information disclosed by the Disclosing Party to the Receiving Party that is marked or reasonably understood to be confidential, including but not limited to legal documents, strategic plans, organizational structures, business proposals, and project-specific communications.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">4. Confidentiality Obligations</h4>
-            <p className="mb-2 text-justify">The Receiving Party agrees to:</p>
-            <ul className="list-disc pl-5 space-y-1 text-justify">
-              <li>Treat all Confidential Information with the same degree of care it uses for its own confidential materials;</li>
-              <li>Not disclose, discuss, or confirm the existence of the project or Confidential Information with any internal or external party, including colleagues, assistants, or consultants, unless specifically authorized and bound by similar obligations;</li>
-              <li>Avoid verbal conversations in unsecure settings or casual environments (e.g., face-to-face, telephone, corridor discussions);</li>
-              <li>Prevent unauthorized access, reproduction, or transfer of Confidential Information by any means.</li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">5. Encrypted Communication Channel</h4>
-            <p className="text-justify">
-              All exchanges regarding the project shall be conducted exclusively through a dedicated encrypted communication channel established by the Disclosing Party. No other form of communication (email, messaging apps, verbal, printed material) shall be used. This channel shall remain the official medium for all confidential dialogue until the Disclosing Party formally discloses the project or authorizes a change in writing.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">6. Exclusions</h4>
-            <p className="mb-2 text-justify">Confidential Information shall not include information that:</p>
-            <ul className="list-disc pl-5 space-y-1 text-justify">
-              <li>(i) Was public at the time of disclosure or becomes public through no fault of the Receiving Party;</li>
-              <li>(ii) Was lawfully known to the Receiving Party prior to disclosure;</li>
-              <li>(iii) Was independently developed without use of the Confidential Information;</li>
-              <li>(iv) Is disclosed with the written consent of the Disclosing Party.</li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-base font-semibold text-gray-900 mb-2">7. Return or Destruction</h4>
-            <p className="text-justify">
-              Upon written request or termination of this Agreement, the Receiving Party shall return or securely destroy all documents or data containing Confidential Information and confirm such action in writing.
-            </p>
-          </div>
-
-          <div className="mb-8">
-            <h4 className="text-base font-semibold text-gray-900 mb-2">8. Term</h4>
-            <p className="text-justify">
-              This Agreement shall remain in effect for thirty (30) calendar days from the Effective Date or until official written disclosure of the project by the Disclosing Party, whichever occurs first.
-            </p>
-          </div>
-
-          {/* Additional spacing before page break */}
-          <div className="mb-6"></div>
-
-          {/* Page break before section 9 with additional spacing */}
-          <div className="break-before-page">
+          {/* Parties Section */}
+          <div className="grid grid-cols-2 gap-6 mb-6">
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">9. No License</h4>
+              <h3 className="text-sm font-semibold text-red-600 mb-2">Disclosing Party:</h3>
+              <div className="text-sm text-gray-700 space-y-0.5">
+                <p className="font-medium">{companyData.hqCompanyName}</p>
+                <p>[Address]</p>
+              </div>
+            </div>
+            
+            <div>
+              <h3 className="text-sm font-semibold text-red-600 mb-2">Receiving Party:</h3>
+              <div className="text-sm text-gray-700 space-y-0.5">
+                <p className="font-medium">{companyData.subsidiaryName}</p>
+                <p>[Address]</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Main Content Sections - Page 1 */}
+          <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
+            <div>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">2. Purpose</h4>
               <p className="text-justify">
-                Nothing in this Agreement shall be construed as granting the Receiving Party any rights under the Disclosing Party's intellectual property or to act on behalf of the Disclosing Party.
+                The Disclosing Party intends to disclose certain confidential and proprietary information to the Receiving Party for the sole purpose of evaluating and facilitating a strategic corporate project involving the potential establishment of a new holding structure and related executive governance considerations (the "Purpose").
               </p>
             </div>
 
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">10. Governing Law and Regulatory Oversight</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">3. Definition of Confidential Information</h4>
               <p className="text-justify">
-                This Agreement shall be governed by the laws of the jurisdictions of both the Disclosing Party's and Receiving Party's principal places of business. The Parties acknowledge that any breach may trigger obligations under applicable Financial Market Authority regulations. Both Parties agree to cooperate with relevant authorities in accordance with legal counsel instructions.
+                "Confidential Information" shall mean all written, oral, digital, visual, or other forms of information disclosed by the Disclosing Party to the Receiving Party that is marked or reasonably understood to be confidential, including but not limited to legal documents, strategic plans, organizational structures, business proposals, and project-specific communications.
               </p>
             </div>
 
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">11. Miscellaneous</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">4. Confidentiality Obligations</h4>
+              <p className="mb-2 text-justify">The Receiving Party agrees to:</p>
               <ul className="list-disc pl-5 space-y-1 text-justify">
-                <li>This Agreement reflects the full understanding between the Parties and supersedes all prior communications.</li>
-                <li>Any modification must be in writing and signed by both Parties.</li>
-                <li>If any clause is found unenforceable, the remainder shall remain in effect.</li>
+                <li>Treat all Confidential Information with the same degree of care it uses for its own confidential materials;</li>
+                <li>Not disclose, discuss, or confirm the existence of the project or Confidential Information with any internal or external party, including colleagues, assistants, or consultants, unless specifically authorized and bound by similar obligations;</li>
+                <li>Avoid verbal conversations in unsecure settings or casual environments (e.g., face-to-face, telephone, corridor discussions);</li>
+                <li>Prevent unauthorized access, reproduction, or transfer of Confidential Information by any means.</li>
               </ul>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-gray-300">
-              <h4 className="text-base font-semibold text-gray-900 mb-3">IN WITNESS WHEREOF, the Parties have executed this Agreement as of the date first written above.</h4>
+            <div>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">5. Encrypted Communication Channel</h4>
+              <p className="text-justify">
+                All exchanges regarding the project shall be conducted exclusively through a dedicated encrypted communication channel established by the Disclosing Party. No other form of communication (email, messaging apps, verbal, printed material) shall be used. This channel shall remain the official medium for all confidential dialogue until the Disclosing Party formally discloses the project or authorizes a change in writing.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">6. Exclusions</h4>
+              <p className="mb-2 text-justify">Confidential Information shall not include information that:</p>
+              <ul className="list-disc pl-5 space-y-1 text-justify">
+                <li>(i) Was public at the time of disclosure or becomes public through no fault of the Receiving Party;</li>
+                <li>(ii) Was lawfully known to the Receiving Party prior to disclosure;</li>
+                <li>(iii) Was independently developed without use of the Confidential Information;</li>
+                <li>(iv) Is disclosed with the written consent of the Disclosing Party.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">7. Return or Destruction</h4>
+              <p className="text-justify">
+                Upon written request or termination of this Agreement, the Receiving Party shall return or securely destroy all documents or data containing Confidential Information and confirm such action in writing.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">8. Term</h4>
+              <p className="text-justify">
+                This Agreement shall remain in effect for thirty (30) calendar days from the Effective Date or until official written disclosure of the project by the Disclosing Party, whichever occurs first.
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Signature Section - compact spacing like template with extra bottom margin */}
-        <div className="mt-8 pt-6 border-t border-gray-200 mb-16">
+        {/* PAGE 1 Footer */}
+        <div className="absolute bottom-4 left-0 right-0 flex justify-between items-center px-6">
+          <div className="text-sm text-red-600">Baker McKenzie.</div>
+          <div className="text-sm text-gray-500">Page 1/2</div>
+          <div className="w-6 h-6 bg-red-600"></div>
+        </div>
+      </div>
+
+      {/* PAGE 2 */}
+      <div style={{
+        width: '100%',
+        height: '297mm', // A4 height
+        paddingTop: '20mm',
+        paddingBottom: '20mm',
+        paddingLeft: '25mm',
+        paddingRight: '25mm',
+        position: 'relative'
+      }}>
+        {/* Page 2 Header */}
+        <div className="relative mb-8">
+          <div 
+            className="w-full h-20"
+            style={{
+              background: `linear-gradient(90deg, ${companyData.lawFirmColor || '#dc2626'} 0%, ${companyData.lawFirmGradientColor || '#b91c1c'} 100%)`
+            }}
+          >
+            {companyData.lawFirmLogo && (
+              <div className="absolute top-4 left-6">
+                <img 
+                  src={companyData.lawFirmLogo} 
+                  alt="Law Firm Logo" 
+                  className="h-12 object-contain"
+                />
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Page 2 Content */}
+        <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
+          <div>
+            <h4 className="text-base font-semibold text-gray-900 mb-2">9. No License</h4>
+            <p className="text-justify">
+              Nothing in this Agreement shall be construed as granting the Receiving Party any rights under the Disclosing Party's intellectual property or to act on behalf of the Disclosing Party.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="text-base font-semibold text-gray-900 mb-2">10. Governing Law and Regulatory Oversight</h4>
+            <p className="text-justify">
+              This Agreement shall be governed by the laws of the jurisdictions of both the Disclosing Party's and Receiving Party's principal places of business. The Parties acknowledge that any breach may trigger obligations under applicable Financial Market Authority regulations. Both Parties agree to cooperate with relevant authorities in accordance with legal counsel instructions.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="text-base font-semibold text-gray-900 mb-2">11. Miscellaneous</h4>
+            <ul className="list-disc pl-5 space-y-1 text-justify">
+              <li>This Agreement reflects the full understanding between the Parties and supersedes all prior communications.</li>
+              <li>Any modification must be in writing and signed by both Parties.</li>
+              <li>If any clause is found unenforceable, the remainder shall remain in effect.</li>
+            </ul>
+          </div>
+
+          <div className="mt-6 pt-4 border-t border-gray-300">
+            <h4 className="text-base font-semibold text-gray-900 mb-3">IN WITNESS WHEREOF, the Parties have executed this Agreement as of the date first written above.</h4>
+          </div>
+        </div>
+
+        {/* Signature Section */}
+        <div className="mt-8 pt-6 border-t border-gray-200">
           <div className="grid grid-cols-2 gap-6">
             <div>
               <p className="text-sm text-gray-700 mb-3 font-medium">
@@ -621,6 +664,13 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
               </div>
             </div>
           </div>
+        </div>
+
+        {/* PAGE 2 Footer */}
+        <div className="absolute bottom-4 left-0 right-0 flex justify-between items-center px-6">
+          <div className="text-sm text-red-600">Baker McKenzie.</div>
+          <div className="text-sm text-gray-500">Page 2/2</div>
+          <div className="w-6 h-6 bg-red-600"></div>
         </div>
       </div>
     </div>
