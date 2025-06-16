@@ -54,6 +54,19 @@ export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGenerato
   const [template2Color, setTemplate2Color] = useState("#2563eb"); // Default blue
   const [template3Color, setTemplate3Color] = useState("#059669"); // Default emerald
   
+  // Add missing state declarations
+  const [items, setItems] = useState<InvoiceItem[]>([
+    {
+      description: "",
+      subdescription: "",
+      refNumber: "",
+      quantity: 1,
+      price: 0,
+      total: 0
+    }
+  ]);
+  const [notes, setNotes] = useState("");
+  
   const parseAIResponse = (prompt: string) => {
     console.log("AI Prompt received:", prompt);
     
