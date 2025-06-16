@@ -517,13 +517,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </div>
           </div>
         </div>
-
-        {/* Page 1 Footer */}
-        <div className="absolute bottom-4 left-6 right-6 flex justify-between items-center">
-          <div className="text-sm text-red-600">Baker McKenzie.</div>
-          <div className="text-sm text-gray-500">Page 1/2</div>
-          <div className="w-6 h-6 bg-red-600"></div>
-        </div>
+        {/* No footer on page 1 - PDF generator will add it */}
       </div>
 
       {/* PAGE 2 - Complete separate container */}
@@ -534,7 +528,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         position: 'relative',
         overflow: 'hidden'
       }}>
-        {/* Page 2 Content - starts from top with padding */}
+        {/* Page 2 Content - starts from top with padding, no header */}
         <div className="px-6 py-6" style={{ height: 'calc(297mm - 40px)' }}>
           <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
             <div>
@@ -640,13 +634,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </div>
           </div>
         </div>
-
-        {/* Page 2 Footer */}
-        <div className="absolute bottom-4 left-6 right-6 flex justify-between items-center">
-          <div className="text-sm text-red-600">Baker McKenzie.</div>
-          <div className="text-sm text-gray-500">Page 2/2</div>
-          <div className="w-6 h-6 bg-red-600"></div>
-        </div>
+        {/* No footer on page 2 - PDF generator will add it */}
       </div>
     </div>
   );
