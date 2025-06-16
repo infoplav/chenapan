@@ -107,50 +107,50 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   );
 
   const renderPaymentAuth = () => (
-    <div className="bg-white w-full max-w-none mx-auto px-16 py-10 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
-      <div className="text-center mb-10">
+    <div className="bg-white w-full max-w-none mx-auto px-12 py-6 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
+      <div className="text-center mb-6">
         {companyData.logo ? (
-          <img src={companyData.logo} alt="Company Logo" className="h-20 object-contain mx-auto mb-4" />
+          <img src={companyData.logo} alt="Company Logo" className="h-16 object-contain mx-auto mb-3" />
         ) : (
-          <h1 className="text-3xl font-semibold text-gray-800 mb-2">{companyData.hqCompanyName}</h1>
+          <h1 className="text-2xl font-semibold text-gray-800 mb-2">{companyData.hqCompanyName}</h1>
         )}
-        <h2 className="text-2xl font-light text-gray-700">{documentData.customTitle || 'Extraordinary Payment Letter – Official Document'}</h2>
+        <h2 className="text-xl font-light text-gray-700">{documentData.customTitle || 'Extraordinary Payment Letter – Official Document'}</h2>
       </div>
 
-      <div className="mb-8">
-        <div className="text-center mb-6">
-          <p className="text-base text-gray-700 font-medium">{variablesData?.companyLetterhead || '[Company Letterhead]'}</p>
-          <p className="text-base text-gray-700">{companyData.hqCompanyName}</p>
-          <p className="text-base text-gray-700">{variablesData?.companyAddress || '[Company Address]'}</p>
-          <p className="text-base text-gray-700">{variablesData?.companyCityStateZip || '[City, State, Zip Code]'}</p>
-          <p className="text-base text-gray-700">{currentDate}</p>
+      <div className="mb-6">
+        <div className="text-center mb-4">
+          <p className="text-sm text-gray-700 font-medium">{variablesData?.companyLetterhead || '[Company Letterhead]'}</p>
+          <p className="text-sm text-gray-700">{companyData.hqCompanyName}</p>
+          <p className="text-sm text-gray-700">{variablesData?.companyAddress || '[Company Address]'}</p>
+          <p className="text-sm text-gray-700">{variablesData?.companyCityStateZip || '[City, State, Zip Code]'}</p>
+          <p className="text-sm text-gray-700">{currentDate}</p>
         </div>
       </div>
 
-      <div className="mb-8">
-        <h3 className="text-base font-semibold text-gray-800 mb-4">Subject: Authorization for Extraordinary Payment – Initial Capital Deposit</h3>
+      <div className="mb-6">
+        <h3 className="text-sm font-semibold text-gray-800 mb-3">Subject: Authorization for Extraordinary Payment – Initial Capital Deposit</h3>
         
-        <div className="mb-6">
-          <p className="text-base text-gray-700 leading-relaxed">
+        <div className="mb-4">
+          <p className="text-sm text-gray-700 leading-relaxed">
             <strong>To:</strong> {companyData.generalManagerName}
           </p>
-          <p className="text-base text-gray-700 leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             {variablesData?.managerPosition || companyData.managerPosition || '[Manager\'s Title]'} {variablesData?.subsidiaryName || companyData.subsidiaryName}
           </p>
-          <p className="text-base text-gray-700 leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             {variablesData?.subsidiaryAddress || '[Subsidiary Address]'}
           </p>
-          <p className="text-base text-gray-700 leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             {variablesData?.subsidiaryCity || '[City]'}, {variablesData?.subsidiaryCountry || '[Country]'}
           </p>
         </div>
 
-        <p className="text-base text-gray-700 leading-relaxed mb-6">
+        <p className="text-sm text-gray-700 leading-relaxed mb-4">
           Dear {companyData.generalManagerName.split(' ')[0]},
         </p>
       </div>
 
-      <div className="mb-8 space-y-4 text-base text-gray-700 leading-relaxed">
+      <div className="mb-6 space-y-3 text-sm text-gray-700 leading-relaxed">
         <p className="text-justify">
           In the context of the Group's ongoing strategic project to establish a new holding company in Europe, and following the necessary internal validations, we hereby authorize you to execute an extraordinary payment of USD {documentData.authorizationDetails || '[amount]'} on behalf of {companyData.hqCompanyName}.
         </p>
@@ -163,7 +163,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           Please note the following mandatory compliance conditions:
         </p>
 
-        <ul className="list-disc pl-6 space-y-2">
+        <ul className="list-disc pl-5 space-y-1">
           <li className="text-justify">The full payment documentation—including the official invoice, escrow agreement, and bank account information—will be transmitted to you separately by our legal counsel, [Attorney's Full Name, Law Office Name], for review and validation prior to execution.</li>
           <li className="text-justify">This transaction must be executed strictly through encrypted channels, in accordance with the confidentiality protocol defined in the signed Non-Disclosure Agreement (NDA).</li>
           <li className="text-justify">No further internal approvals are required for this transaction once you receive this formal authorization.</li>
@@ -178,8 +178,8 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         </p>
       </div>
 
-      <div className="mt-12">
-        <p className="text-base text-gray-700 mb-8">
+      <div className="mt-8">
+        <p className="text-sm text-gray-700 mb-4">
           Sincerely,
         </p>
         
@@ -188,22 +188,22 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             {companyData.ceoSignature && (
               <img src={companyData.ceoSignature} alt="CEO Signature" className="h-16 object-contain mb-2" />
             )}
-            <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
-            <p className="text-sm text-gray-600">Chief Executive Officer</p>
-            <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
+            <p className="text-sm text-gray-700 font-semibold">{companyData.hqCeoName}</p>
+            <p className="text-xs text-gray-600">Chief Executive Officer</p>
+            <p className="text-xs text-gray-600">{companyData.hqCompanyName}</p>
           </div>
         </div>
       </div>
 
       {documentData.customNotes && (
-        <div className="mt-10">
-          <h3 className="text-base font-semibold text-gray-800 mb-2">Additional Notes:</h3>
-          <p className="text-base text-gray-700 leading-relaxed">{documentData.customNotes}</p>
+        <div className="mt-6">
+          <h3 className="text-sm font-semibold text-gray-800 mb-2">Additional Notes:</h3>
+          <p className="text-sm text-gray-700 leading-relaxed">{documentData.customNotes}</p>
         </div>
       )}
 
-      <div className="mt-12 text-center border-t pt-4">
-        <p className="text-sm text-gray-500">
+      <div className="mt-8 text-center border-t pt-3">
+        <p className="text-xs text-gray-500">
           {variablesData?.footerText || `© ${new Date().getFullYear()} ${companyData.hqCompanyName}. All rights reserved.`}
         </p>
       </div>
@@ -211,41 +211,41 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   );
 
   const renderRefundLetter = () => (
-    <div className="bg-white w-full max-w-none mx-auto px-16 py-10 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
-      <div className="text-center mb-8">
+    <div className="bg-white w-full max-w-none mx-auto px-12 py-6 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
+      <div className="text-center mb-6">
         {companyData.logo && (
-          <img src={companyData.logo} alt="Company Logo" className="h-16 object-contain mx-auto mb-6" />
+          <img src={companyData.logo} alt="Company Logo" className="h-14 object-contain mx-auto mb-4" />
         )}
       </div>
 
-      <div className="text-right mb-8">
-        <p className="text-sm text-gray-600">[City, Country] {currentDate}</p>
+      <div className="text-right mb-6">
+        <p className="text-xs text-gray-600">[City, Country] {currentDate}</p>
       </div>
 
-      <div className="mb-8">
-        <h2 className="text-lg font-semibold text-gray-800 mb-4">Subject: Confirmation of Refund Payment to {companyData.subsidiaryName}</h2>
+      <div className="mb-6">
+        <h2 className="text-base font-semibold text-gray-800 mb-3">Subject: Confirmation of Refund Payment to {companyData.subsidiaryName}</h2>
         
-        <div className="mb-6">
-          <p className="text-base text-gray-700 leading-relaxed">
+        <div className="mb-4">
+          <p className="text-sm text-gray-700 leading-relaxed">
             <strong>To:</strong> {companyData.generalManagerName}
           </p>
-          <p className="text-base text-gray-700 leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             {variablesData?.managerPosition || companyData.managerPosition || '[Manager\'s Position]'} {companyData.subsidiaryName}
           </p>
-          <p className="text-base text-gray-700 leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             {variablesData?.subsidiaryAddress || '[Subsidiary Address]'}
           </p>
-          <p className="text-base text-gray-700 leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             {variablesData?.subsidiaryCity || '[City]'}, {variablesData?.subsidiaryCountry || '[Country]'}
           </p>
         </div>
 
-        <p className="text-base text-gray-700 leading-relaxed mb-6">
+        <p className="text-sm text-gray-700 leading-relaxed mb-4">
           Dear {companyData.generalManagerName},
         </p>
       </div>
 
-      <div className="mb-8 space-y-4 text-base text-gray-700 leading-relaxed">
+      <div className="mb-6 space-y-3 text-sm text-gray-700 leading-relaxed">
         <p className="text-justify">
           This letter confirms our commitment to refund USD {documentData.refundAmount || '[amount]'} to {companyData.subsidiaryName} within ten (10) business days following the extraordinary payment transfer processed on behalf of {companyData.hqCompanyName}.
         </p>
@@ -258,7 +258,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           Upon completion and documentation validation, the refund will be issued to {companyData.subsidiaryName}'s designated account:
         </p>
 
-        <ul className="list-disc pl-6 space-y-1">
+        <ul className="list-disc pl-5 space-y-1">
           <li><strong>Bank Name:</strong> {variablesData?.bankName || '[Bank Name]'}</li>
           <li><strong>Account Name:</strong> {variablesData?.accountName || companyData.subsidiaryName}</li>
           <li><strong>Account Number:</strong> {variablesData?.accountNumber || '[Account Number]'}</li>
@@ -270,8 +270,8 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         </p>
       </div>
 
-      <div className="mt-12">
-        <p className="text-base text-gray-700 mb-8">
+      <div className="mt-8">
+        <p className="text-sm text-gray-700 mb-4">
           Sincerely,
         </p>
         
@@ -280,22 +280,22 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             {companyData.ceoSignature && (
               <img src={companyData.ceoSignature} alt="CEO Signature" className="h-16 object-contain mb-2" />
             )}
-            <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
-            <p className="text-sm text-gray-600">Chief Executive Officer</p>
-            <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
+            <p className="text-sm text-gray-700 font-semibold">{companyData.hqCeoName}</p>
+            <p className="text-xs text-gray-600">Chief Executive Officer</p>
+            <p className="text-xs text-gray-600">{companyData.hqCompanyName}</p>
           </div>
         </div>
       </div>
 
       {documentData.customNotes && (
-        <div className="mt-10">
-          <h3 className="text-base font-semibold text-gray-800 mb-2">Additional Notes:</h3>
-          <p className="text-base text-gray-700 leading-relaxed">{documentData.customNotes}</p>
+        <div className="mt-6">
+          <h3 className="text-sm font-semibold text-gray-800 mb-2">Additional Notes:</h3>
+          <p className="text-sm text-gray-700 leading-relaxed">{documentData.customNotes}</p>
         </div>
       )}
 
-      <div className="mt-12 text-center border-t pt-4">
-        <p className="text-sm text-gray-500">
+      <div className="mt-8 text-center border-t pt-3">
+        <p className="text-xs text-gray-500">
           {variablesData?.footerText || `© ${new Date().getFullYear()} ${companyData.hqCompanyName}. All rights reserved.`}
         </p>
       </div>
@@ -312,47 +312,47 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
     const managerPosition = variablesData?.managerPosition || companyData.managerPosition || 'Managing Director';
 
     return (
-      <div className="bg-white w-full max-w-none mx-auto px-16 py-10 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
+      <div className="bg-white w-full max-w-none mx-auto px-12 py-6 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
         {/* Header with company logo */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6">
           {companyData.logo && (
-            <img src={companyData.logo} alt="Company Logo" className="h-16 object-contain mx-auto mb-6" />
+            <img src={companyData.logo} alt="Company Logo" className="h-14 object-contain mx-auto mb-4" />
           )}
         </div>
 
         {/* Header with company info */}
-        <div className="text-right mb-8">
-          <p className="text-sm text-gray-600">{subsidiaryCity}, {subsidiaryCountry} {currentDate}</p>
+        <div className="text-right mb-6">
+          <p className="text-xs text-gray-600">{subsidiaryCity}, {subsidiaryCountry} {currentDate}</p>
         </div>
 
         {/* Address Section */}
-        <div className="mb-8">
-          <p className="text-base text-gray-700 leading-relaxed">
+        <div className="mb-6">
+          <p className="text-sm text-gray-700 leading-relaxed">
             <strong>To the attention of:</strong> {recipientFullName}
           </p>
-          <p className="text-base text-gray-700 leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             {managerPosition} {subsidiaryName}
           </p>
-          <p className="text-base text-gray-700 leading-relaxed">{subsidiaryAddress}</p>
-          <p className="text-base text-gray-700 leading-relaxed">{subsidiaryCity}, {subsidiaryCountry}</p>
+          <p className="text-sm text-gray-700 leading-relaxed">{subsidiaryAddress}</p>
+          <p className="text-sm text-gray-700 leading-relaxed">{subsidiaryCity}, {subsidiaryCountry}</p>
         </div>
 
         {/* Subject */}
-        <div className="mb-8">
-          <p className="text-base text-gray-700 leading-relaxed">
+        <div className="mb-6">
+          <p className="text-sm text-gray-700 leading-relaxed">
             <strong>Subject:</strong> Confidential Proposal for Nomination- Managing Director, {newEntityName}
           </p>
         </div>
 
         {/* Salutation */}
-        <div className="mb-6">
-          <p className="text-base text-gray-700 leading-relaxed">
+        <div className="mb-4">
+          <p className="text-sm text-gray-700 leading-relaxed">
             Dear {recipientFullName.split(' ')[0]} {recipientFullName.split(' ').pop()},
           </p>
         </div>
 
         {/* Main Content */}
-        <div className="space-y-6 text-base text-gray-700 leading-relaxed">
+        <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
           <p className="text-justify">
             Further to confidential discussions at the highest level of the Group, we are pleased to inform you that you have been identified as the preferred candidate for nomination as Managing Director of {newEntityName}, a newly established corporate entity currently under legal and administrative structuring. This entity is intended to play a strategic role in the Group's future development, investment platform, and cross-border governance consolidation.
           </p>
@@ -369,7 +369,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             Upon receipt of your formal acceptance, and following the official public disclosure of the holding company's creation, the Group will convene a dedicated meeting between yourself, the Chief Executive Officer, and the undersigned Group Legal Counsel. This meeting will serve to finalize:
           </p>
 
-          <ul className="list-disc pl-6 space-y-2">
+          <ul className="list-disc pl-5 space-y-1">
             <li>The scope of responsibilities and authority associated with the role;</li>
             <li>Compensation structure and benefits package;</li>
             <li>Governance framework and reporting structure;</li>
@@ -383,21 +383,21 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         </div>
 
         {/* Signature Section */}
-        <div className="mt-12 pt-8">
-          <div className="space-y-4">
-            <p className="text-base text-gray-700">
+        <div className="mt-8 pt-4">
+          <div className="space-y-3">
+            <p className="text-sm text-gray-700">
               Sincerely,
             </p>
             
-            <div className="pt-6">
+            <div className="pt-4">
               <div className="flex justify-start items-start">
                 <div>
                   {companyData.ceoSignature && (
                     <img src={companyData.ceoSignature} alt="CEO Signature" className="h-16 object-contain mb-2" />
                   )}
-                  <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
-                  <p className="text-sm text-gray-600">Chief Executive Officer</p>
-                  <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
+                  <p className="text-sm text-gray-700 font-semibold">{companyData.hqCeoName}</p>
+                  <p className="text-xs text-gray-600">Chief Executive Officer</p>
+                  <p className="text-xs text-gray-600">{companyData.hqCompanyName}</p>
                 </div>
               </div>
             </div>
@@ -406,15 +406,15 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
 
         {/* Additional Notes */}
         {documentData.customNotes && (
-          <div className="mt-10">
-            <h3 className="text-base font-semibold text-gray-800 mb-2">Additional Notes:</h3>
-            <p className="text-base text-gray-700 leading-relaxed">{documentData.customNotes}</p>
+          <div className="mt-6">
+            <h3 className="text-sm font-semibold text-gray-800 mb-2">Additional Notes:</h3>
+            <p className="text-sm text-gray-700 leading-relaxed">{documentData.customNotes}</p>
           </div>
         )}
 
         {/* Footer */}
-        <div className="mt-12 text-center border-t pt-4">
-          <p className="text-sm text-gray-500">
+        <div className="mt-8 text-center border-t pt-3">
+          <p className="text-xs text-gray-500">
             {variablesData?.footerText || `© ${new Date().getFullYear()} ${companyData.hqCompanyName}. All rights reserved.`}
           </p>
         </div>
