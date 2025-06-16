@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { FileText, Building, CreditCard, RefreshCw, Users, Handshake, Receipt, Settings } from "lucide-react";
 import { CompanySettings } from "@/components/CompanySettings";
 import { DocumentGenerator } from "@/components/DocumentGenerator";
-import { InvoiceGenerator } from "@/components/InvoiceGenerator";
+import { InvoiceGeneratorWithTemplate } from "@/components/InvoiceGeneratorWithTemplate";
 import { VariablesSettings } from "@/components/VariablesSettings";
 
 const Index = () => {
@@ -165,9 +165,9 @@ const Index = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Receipt className="h-5 w-5" />
-                  AI Invoice Generator
+                  Invoice Generator
                 </CardTitle>
-                <CardDescription>Generate invoices with detailed product information and AI assistance</CardDescription>
+                <CardDescription>Generate invoices with multiple template styles and detailed customization</CardDescription>
               </CardHeader>
               <CardContent>
                 <Button 
@@ -194,7 +194,7 @@ const Index = () => {
         )}
 
         {activeTab === 'invoices' && (
-          <InvoiceGenerator companyData={companyData} variablesData={variablesData} />
+          <InvoiceGeneratorWithTemplate companyData={companyData} variablesData={variablesData} />
         )}
       </div>
     </div>
