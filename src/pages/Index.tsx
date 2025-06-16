@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileText, Building, CreditCard, RefreshCw, Users, Handshake, Receipt, Settings } from "lucide-react";
@@ -10,6 +9,7 @@ import { VariablesSettings } from "@/components/VariablesSettings";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'settings' | 'documents' | 'invoices' | 'variables'>('dashboard');
+  
   const [companyData, setCompanyData] = useState({
     logo: '',
     hqCompanyName: 'Headquarters Inc.',
@@ -48,6 +48,40 @@ const Index = () => {
     invoiceFromCity: 'Malvern, PA 19355',
     invoiceFromCountry: 'United States'
   });
+
+  // Load saved data from localStorage on component mount
+  useEffect(() => {
+    const savedCompanyData = localStorage.getItem('companyData');
+    const savedVariablesData = localStorage.getItem('variablesData');
+    
+    if (savedCompanyData) {
+      try {
+        const parsedCompanyData = JSON.parse(savedCompanyData);
+        setCompanyData(parsedCompanyData);
+      } catch (error) {
+        console.error('Error parsing saved company data:', error);
+      }
+    }
+    
+    if (savedVariablesData) {
+      try {
+        const parsedVariablesData = JSON.parse(savedVariablesData);
+        setVariablesData(parsedVariablesData);
+      } catch (error) {
+        console.error('Error parsing saved variables data:', error);
+      }
+    }
+  }, []);
+
+  // Save to localStorage whenever companyData changes
+  useEffect(() => {
+    localStorage.setItem('companyData', JSON.stringify(companyData));
+  }, [companyData]);
+
+  // Save to localStorage whenever variablesData changes
+  useEffect(() => {
+    localStorage.setItem('variablesData', JSON.stringify(variablesData));
+  }, [variablesData]);
 
   const documentTypes = [
     { id: 'nda', name: 'NDA', icon: FileText, description: 'Non-Disclosure Agreement' },
