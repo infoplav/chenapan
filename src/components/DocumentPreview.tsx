@@ -135,7 +135,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             <strong>To:</strong> {companyData.generalManagerName}
           </p>
           <p className="text-base text-gray-700 leading-relaxed">
-            {variablesData?.managerPosition || companyData.managerPosition || '[Manager\'s Title]'} {companyData.subsidiaryName}
+            {variablesData?.managerPosition || companyData.managerPosition || '[Manager\'s Title]'} {variablesData?.subsidiaryName || companyData.subsidiaryName}
           </p>
           <p className="text-base text-gray-700 leading-relaxed">
             {variablesData?.subsidiaryAddress || '[Subsidiary Address]'}
@@ -303,8 +303,13 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   );
 
   const renderBOD = () => {
-    const recipientFullName = documentData.recipientName || 'Mr. Jane Doe';
+    const recipientFullName = documentData.recipientName || companyData.generalManagerName || 'Mr. Jane Doe';
     const newEntityName = documentData.newEntityName || 'New European Holding S.A.';
+    const subsidiaryName = variablesData?.subsidiaryName || companyData.subsidiaryName || 'Subsidiary Ltd.';
+    const subsidiaryAddress = variablesData?.subsidiaryAddress || '[Address]';
+    const subsidiaryCity = variablesData?.subsidiaryCity || '[City]';
+    const subsidiaryCountry = variablesData?.subsidiaryCountry || '[Country]';
+    const managerPosition = variablesData?.managerPosition || companyData.managerPosition || 'Managing Director';
 
     return (
       <div className="bg-white w-full max-w-none mx-auto px-16 py-10 shadow-sm border border-gray-100 overflow-auto" id="document-preview" style={{ width: '210mm', minHeight: '297mm', maxHeight: '100%' }}>
@@ -317,7 +322,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
 
         {/* Header with company info */}
         <div className="text-right mb-8">
-          <p className="text-sm text-gray-600">[City, Country] {currentDate}</p>
+          <p className="text-sm text-gray-600">{subsidiaryCity}, {subsidiaryCountry} {currentDate}</p>
         </div>
 
         {/* Address Section */}
@@ -326,9 +331,10 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             <strong>To the attention of:</strong> {recipientFullName}
           </p>
           <p className="text-base text-gray-700 leading-relaxed">
-            Managing Director {companyData.subsidiaryName}
+            {managerPosition} {subsidiaryName}
           </p>
-          <p className="text-base text-gray-700 leading-relaxed">[Address]</p>
+          <p className="text-base text-gray-700 leading-relaxed">{subsidiaryAddress}</p>
+          <p className="text-base text-gray-700 leading-relaxed">{subsidiaryCity}, {subsidiaryCountry}</p>
         </div>
 
         {/* Subject */}
@@ -352,11 +358,11 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           </p>
 
           <p className="text-justify">
-            This letter constitutes a confidential proposal of nomination and does not form a binding appointment or employment agreement. The proposed role shall be considered in addition to your current responsibilities at {companyData.subsidiaryName}, subject to your acceptance and the completion of all necessary internal and regulatory formalities.
+            This letter constitutes a confidential proposal of nomination and does not form a binding appointment or employment agreement. The proposed role shall be considered in addition to your current responsibilities at {subsidiaryName}, subject to your acceptance and the completion of all necessary internal and regulatory formalities.
           </p>
 
           <p className="text-justify">
-            This nomination comes as a recognition of your outstanding performance at {companyData.subsidiaryName} and is made with the clear understanding that it is an additional role to your current responsibilities as General Manager of {companyData.subsidiaryName}. This new responsibility will not replace or diminish your current position but is a testament to your ability to handle broader strategic initiatives for the Group.
+            This nomination comes as a recognition of your outstanding performance at {subsidiaryName} and is made with the clear understanding that it is an additional role to your current responsibilities as {managerPosition} of {subsidiaryName}. This new responsibility will not replace or diminish your current position but is a testament to your ability to handle broader strategic initiatives for the Group.
           </p>
 
           <p className="text-justify">
