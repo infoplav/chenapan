@@ -147,12 +147,22 @@ export const VariablesSettings = ({ variablesData, setVariablesData }: Variables
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="subsidiaryCity">Subsidiary City, Country</Label>
+              <Label htmlFor="subsidiaryCity">Subsidiary City</Label>
               <Input
                 id="subsidiaryCity"
                 value={variablesData.subsidiaryCity}
                 onChange={(e) => handleInputChange('subsidiaryCity', e.target.value)}
-                placeholder="Enter city, country"
+                placeholder="Enter subsidiary city"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="subsidiaryCountry">Subsidiary Country</Label>
+              <Input
+                id="subsidiaryCountry"
+                value={variablesData.subsidiaryCountry}
+                onChange={(e) => handleInputChange('subsidiaryCountry', e.target.value)}
+                placeholder="Enter subsidiary country"
               />
             </div>
 
