@@ -47,7 +47,7 @@ interface InvoiceGeneratorProps {
 
 export const InvoiceGenerator = ({ companyData, variablesData }: InvoiceGeneratorProps) => {
   const { toast } = useToast();
-  const [selectedTemplate, setSelectedTemplate] = useState<'template1' | 'template2'>('template1');
+  const [selectedTemplate, setSelectedTemplate] = useState<'template1' | 'template2' | 'template3'>('template1');
   const [invoiceNumber, setInvoiceNumber] = useState("INV-2024-001");
   const [aiPrompt, setAiPrompt] = useState("");
   const [isGeneratingFromAI, setIsGeneratingFromAI] = useState(false);
