@@ -183,15 +183,15 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           Sincerely,
         </p>
         
-        <div className="flex justify-between items-center">
+        <div className="flex justify-start items-start">
           <div>
+            {companyData.ceoSignature && (
+              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain mb-2" />
+            )}
             <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
             <p className="text-sm text-gray-600">Chief Executive Officer</p>
             <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
           </div>
-          {companyData.ceoSignature && (
-            <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain" />
-          )}
         </div>
       </div>
 
@@ -275,15 +275,15 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           Sincerely,
         </p>
         
-        <div className="flex justify-between items-center">
+        <div className="flex justify-start items-start">
           <div>
+            {companyData.ceoSignature && (
+              <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain mb-2" />
+            )}
             <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
             <p className="text-sm text-gray-600">Chief Executive Officer</p>
             <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
           </div>
-          {companyData.ceoSignature && (
-            <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain" />
-          )}
         </div>
       </div>
 
@@ -390,15 +390,15 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </p>
             
             <div className="pt-6">
-              <div className="flex justify-between items-center">
+              <div className="flex justify-start items-start">
                 <div>
+                  {companyData.ceoSignature && (
+                    <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain mb-2" />
+                  )}
                   <p className="text-base text-gray-700 font-semibold">{companyData.hqCeoName}</p>
                   <p className="text-sm text-gray-600">Chief Executive Officer</p>
                   <p className="text-sm text-gray-600">{companyData.hqCompanyName}</p>
                 </div>
-                {companyData.ceoSignature && (
-                  <img src={companyData.ceoSignature} alt="CEO Signature" className="h-12 object-contain" />
-                )}
               </div>
             </div>
           </div>
