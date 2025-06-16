@@ -37,6 +37,7 @@ export const VariablesSettings = ({ variablesData, setVariablesData }: Variables
   const { toast } = useToast();
 
   const handleSave = () => {
+    console.log('Saving variables data:', variablesData);
     toast({
       title: "Success",
       description: "Variables saved successfully!",
@@ -44,6 +45,7 @@ export const VariablesSettings = ({ variablesData, setVariablesData }: Variables
   };
 
   const handleInputChange = (field: keyof VariablesData, value: string) => {
+    console.log(`Updating ${field} to:`, value);
     setVariablesData({
       ...variablesData,
       [field]: value

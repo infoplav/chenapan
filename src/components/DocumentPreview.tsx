@@ -73,6 +73,10 @@ interface DocumentPreviewProps {
 export const DocumentPreview = ({ documentType, companyData, documentData, variablesData }: DocumentPreviewProps) => {
   const currentDate = format(new Date(), 'MMMM dd, yyyy');
 
+  // Debug logging to see what data is being received
+  console.log('DocumentPreview received variablesData:', variablesData);
+  console.log('DocumentPreview received companyData:', companyData);
+
   const renderNDAHeader = () => (
     <div className="mb-8">
       <div 
@@ -115,7 +119,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
 
       <div className="mb-8">
         <div className="text-center mb-6">
-          <p className="text-base text-gray-700 font-medium">[Company Letterhead]</p>
+          <p className="text-base text-gray-700 font-medium">{variablesData?.companyLetterhead || '[Company Letterhead]'}</p>
           <p className="text-base text-gray-700">{companyData.hqCompanyName}</p>
           <p className="text-base text-gray-700">{variablesData?.companyAddress || '[Company Address]'}</p>
           <p className="text-base text-gray-700">{variablesData?.companyCityStateZip || '[City, State, Zip Code]'}</p>
