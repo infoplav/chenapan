@@ -11,108 +11,161 @@ export const generatePDF = async (documentType: string, companyData: any, docume
   }
 
   try {
-    // Add proper margins to the element before capturing
-    const originalStyle = element.style.cssText;
-    element.style.padding = '0'; // Remove padding for exact capture
-    element.style.maxWidth = '210mm'; // A4 width
-    element.style.margin = '0 auto';
-    element.style.backgroundColor = '#ffffff';
-    element.style.boxSizing = 'border-box';
-
-    const canvas = await html2canvas(element, {
-      scale: 2,
-      useCORS: true,
-      logging: false,
-      backgroundColor: '#ffffff',
-      width: element.scrollWidth,
-      height: element.scrollHeight
-    });
-
-    // Restore original styles
-    element.style.cssText = originalStyle;
-
-    const imgData = canvas.toDataURL('image/png');
-    
-    // Use A4 format with proper dimensions
-    const pdf = new jsPDF('p', 'mm', 'a4');
-    const pdfWidth = 210; // A4 width in mm
-    const pdfHeight = 297; // A4 height in mm
-    const footerHeight = 15; // Height reserved for footer (matching template)
-    
-    // Define margins that match the preview (converting from mm to PDF points)
-    const leftMargin = 25; // 25mm left margin
-    const rightMargin = 25; // 25mm right margin  
-    const topMargin = 20; // 20mm top margin
-    const bottomMargin = 20; // 20mm bottom margin
-    
-    // Calculate content area within margins
-    const contentWidth = pdfWidth - leftMargin - rightMargin; // 160mm usable width
-    const usableHeight = pdfHeight - topMargin - bottomMargin - footerHeight; // Available height for content
-    
-    // Calculate image dimensions to fit within margins
-    const imgWidth = contentWidth;
-    const imgHeight = (canvas.height * imgWidth) / canvas.width;
-    
-    let heightLeft = imgHeight;
-    let position = topMargin; // Start at top margin
-    let pageNumber = 1;
-    let totalPages = Math.ceil(imgHeight / usableHeight);
-
-    // Add first page with proper margins
-    pdf.addImage(imgData, 'PNG', leftMargin, position, imgWidth, imgHeight);
-    
-    // Add Baker McKenzie footer to first page if NDA
     if (documentType === 'nda') {
-      // Add Baker McKenzie text on left - within margins
-      pdf.setFontSize(9);
-      pdf.setTextColor(220, 38, 38); // Red color
-      pdf.text('Baker McKenzie.', leftMargin, pdfHeight - 6);
-      
-      // Add page number on right - within margins
-      pdf.setTextColor(100, 100, 100);
-      pdf.text(`Page ${pageNumber}/${totalPages}`, pdfWidth - rightMargin - 35, pdfHeight - 6);
-      
-      // Add red accent bar - within margins
-      pdf.setFillColor(220, 38, 38);
-      pdf.rect(pdfWidth - rightMargin - 15, pdfHeight - 12, 6, 6, 'F');
+      return await generateNDAPDF(element, companyData);
     }
     
-    heightLeft -= usableHeight;
-
-    // Add additional pages if needed with proper margins and spacing
-    while (heightLeft >= 0) {
-      // Calculate position for next page content - start from top margin
-      position = topMargin - (imgHeight - heightLeft);
-      pdf.addPage();
-      pageNumber++;
-      pdf.addImage(imgData, 'PNG', leftMargin, position, imgWidth, imgHeight);
-      
-      // Add Baker McKenzie footer to each page if NDA - within margins
-      if (documentType === 'nda') {
-        // Add Baker McKenzie text on left
-        pdf.setFontSize(9);
-        pdf.setTextColor(220, 38, 38); // Red color
-        pdf.text('Baker McKenzie.', leftMargin, pdfHeight - 6);
-        
-        // Add page number on right
-        pdf.setTextColor(100, 100, 100);
-        pdf.text(`Page ${pageNumber}/${totalPages}`, pdfWidth - rightMargin - 35, pdfHeight - 6);
-        
-        // Add red accent bar
-        pdf.setFillColor(220, 38, 38);
-        pdf.rect(pdfWidth - rightMargin - 15, pdfHeight - 12, 6, 6, 'F');
-      }
-      
-      heightLeft -= usableHeight;
-    }
-
-    const fileName = documentType === 'invoice' 
-      ? `invoice-${documentData?.invoiceNumber || Date.now()}.pdf`
-      : `${documentType}-${Date.now()}.pdf`;
-    
-    pdf.save(fileName);
+    return await generateStandardPDF(element, documentType, companyData, documentData);
   } catch (error) {
     console.error('Error generating PDF:', error);
     throw new Error('Failed to generate PDF');
   }
+};
+
+const generateNDAPDF = async (element: HTMLElement, companyData: any) => {
+  // Find the two page containers
+  const page1 = element.querySelector('[data-page="1"]') as HTMLElement;
+  const page2 = element.querySelector('[data-page="2"]') as HTMLElement;
+  
+  if (!page1 || !page2) {
+    throw new Error('NDA pages not found');
+  }
+
+  const pdf = new jsPDF('p', 'mm', 'a4');
+  const pdfWidth = 210; // A4 width in mm
+  const pdfHeight = 297; // A4 height in mm
+
+  // Prepare page elements for capture
+  const originalStyles: string[] = [];
+  [page1, page2].forEach((page, index) => {
+    originalStyles[index] = page.style.cssText;
+    page.style.padding = '0';
+    page.style.margin = '0';
+    page.style.border = 'none';
+    page.style.backgroundColor = '#ffffff';
+    page.style.boxSizing = 'border-box';
+    page.style.width = '210mm';
+    page.style.height = '297mm';
+  });
+
+  // Capture Page 1
+  const canvas1 = await html2canvas(page1, {
+    scale: 2,
+    useCORS: true,
+    logging: false,
+    backgroundColor: '#ffffff',
+    width: page1.scrollWidth,
+    height: page1.scrollHeight
+  });
+
+  const imgData1 = canvas1.toDataURL('image/png');
+  pdf.addImage(imgData1, 'PNG', 0, 0, pdfWidth, pdfHeight);
+  
+  // Add Baker McKenzie footer to page 1
+  pdf.setFontSize(9);
+  pdf.setTextColor(220, 38, 38);
+  pdf.text('Baker McKenzie.', 25, pdfHeight - 6);
+  
+  pdf.setTextColor(100, 100, 100);
+  pdf.text('Page 1/2', pdfWidth - 60, pdfHeight - 6);
+  
+  pdf.setFillColor(220, 38, 38);
+  pdf.rect(pdfWidth - 40, pdfHeight - 12, 6, 6, 'F');
+
+  // Add Page 2
+  pdf.addPage();
+  
+  const canvas2 = await html2canvas(page2, {
+    scale: 2,
+    useCORS: true,
+    logging: false,
+    backgroundColor: '#ffffff',
+    width: page2.scrollWidth,
+    height: page2.scrollHeight
+  });
+
+  const imgData2 = canvas2.toDataURL('image/png');
+  pdf.addImage(imgData2, 'PNG', 0, 0, pdfWidth, pdfHeight);
+  
+  // Add Baker McKenzie footer to page 2
+  pdf.setFontSize(9);
+  pdf.setTextColor(220, 38, 38);
+  pdf.text('Baker McKenzie.', 25, pdfHeight - 6);
+  
+  pdf.setTextColor(100, 100, 100);
+  pdf.text('Page 2/2', pdfWidth - 60, pdfHeight - 6);
+  
+  pdf.setFillColor(220, 38, 38);
+  pdf.rect(pdfWidth - 40, pdfHeight - 12, 6, 6, 'F');
+
+  // Restore original styles
+  [page1, page2].forEach((page, index) => {
+    page.style.cssText = originalStyles[index];
+  });
+
+  const fileName = `nda-${Date.now()}.pdf`;
+  pdf.save(fileName);
+};
+
+const generateStandardPDF = async (element: HTMLElement, documentType: string, companyData: any, documentData?: any) => {
+  // Original standard PDF generation logic for other document types
+  const originalStyle = element.style.cssText;
+  element.style.padding = '0';
+  element.style.maxWidth = '210mm';
+  element.style.margin = '0 auto';
+  element.style.backgroundColor = '#ffffff';
+  element.style.boxSizing = 'border-box';
+  element.style.border = 'none';
+
+  const canvas = await html2canvas(element, {
+    scale: 2,
+    useCORS: true,
+    logging: false,
+    backgroundColor: '#ffffff',
+    width: element.scrollWidth,
+    height: element.scrollHeight
+  });
+
+  element.style.cssText = originalStyle;
+
+  const imgData = canvas.toDataURL('image/png');
+  
+  const pdf = new jsPDF('p', 'mm', 'a4');
+  const pdfWidth = 210;
+  const pdfHeight = 297;
+  const footerHeight = 15;
+  
+  const leftMargin = 25;
+  const rightMargin = 25;
+  const topMargin = 20;
+  const bottomMargin = 20;
+  
+  const contentWidth = pdfWidth - leftMargin - rightMargin;
+  const usableHeight = pdfHeight - topMargin - bottomMargin - footerHeight;
+  
+  const imgWidth = contentWidth;
+  const imgHeight = (canvas.height * imgWidth) / canvas.width;
+  
+  let heightLeft = imgHeight;
+  let position = topMargin;
+  let pageNumber = 1;
+  let totalPages = Math.ceil(imgHeight / usableHeight);
+
+  pdf.addImage(imgData, 'PNG', leftMargin, position, imgWidth, imgHeight);
+  
+  heightLeft -= usableHeight;
+
+  while (heightLeft >= 0) {
+    position = topMargin - (imgHeight - heightLeft);
+    pdf.addPage();
+    pageNumber++;
+    pdf.addImage(imgData, 'PNG', leftMargin, position, imgWidth, imgHeight);
+    heightLeft -= usableHeight;
+  }
+
+  const fileName = documentType === 'invoice' 
+    ? `invoice-${documentData?.invoiceNumber || Date.now()}.pdf`
+    : `${documentType}-${Date.now()}.pdf`;
+  
+  pdf.save(fileName);
 };

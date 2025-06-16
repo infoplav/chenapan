@@ -413,22 +413,28 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   };
 
   const renderNDA = () => (
-    <div className="bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100" 
+    <div className="bg-white w-full max-w-none mx-auto" 
          id="document-preview" 
          style={{ 
            width: '210mm',
            fontFamily: 'Arial, sans-serif'
          }}>
       
-      {/* PAGE 1 - Complete separate container */}
-      <div className="bg-white border border-gray-200 mb-8" style={{
-        width: '210mm',
-        height: '297mm',
-        padding: '0',
-        position: 'relative',
-        overflow: 'hidden'
-      }}>
-        {/* Header - only on page 1 */}
+      {/* PAGE 1 */}
+      <div 
+        data-page="1"
+        className="bg-white" 
+        style={{
+          width: '210mm',
+          height: '297mm',
+          padding: '0',
+          margin: '0',
+          position: 'relative',
+          overflow: 'hidden',
+          pageBreakAfter: 'always'
+        }}
+      >
+        {/* Header */}
         <div 
           className="w-full h-20"
           style={{
@@ -482,7 +488,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </div>
           </div>
 
-          {/* Page 1 Content - Sections 1-5 */}
+          {/* Sections 1-5 */}
           <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
             <div>
               <h4 className="text-base font-semibold text-gray-900 mb-2">1. Purpose</h4>
@@ -528,18 +534,22 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </div>
           </div>
         </div>
-        {/* No footer on page 1 - PDF generator will add it */}
       </div>
 
-      {/* PAGE 2 - Complete separate container */}
-      <div className="bg-white border border-gray-200" style={{
-        width: '210mm',
-        height: '297mm',
-        padding: '0',
-        position: 'relative',
-        overflow: 'hidden'
-      }}>
-        {/* Page 2 Content - starts from top with padding, no header */}
+      {/* PAGE 2 */}
+      <div 
+        data-page="2"
+        className="bg-white" 
+        style={{
+          width: '210mm',
+          height: '297mm',
+          padding: '0',
+          margin: '0',
+          position: 'relative',
+          overflow: 'hidden'
+        }}
+      >
+        {/* Page 2 Content - starts from top with padding */}
         <div className="px-6 py-6" style={{ height: 'calc(297mm - 40px)' }}>
           <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
             <div>
@@ -634,7 +644,6 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             </div>
           </div>
         </div>
-        {/* No footer on page 2 - PDF generator will add it */}
       </div>
     </div>
   );
