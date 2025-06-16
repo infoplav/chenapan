@@ -1,5 +1,4 @@
 
-
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -76,15 +75,13 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   const currentDate = format(new Date(), 'MMMM dd, yyyy');
 
   const renderNDAHeader = () => (
-    <div className="relative mb-8">
-      {/* Top gradient bar - exact height from template */}
+    <div className="mb-8">
       <div 
-        className="w-full h-20"
+        className="w-full h-20 relative"
         style={{
           background: `linear-gradient(90deg, ${companyData.lawFirmColor || '#dc2626'} 0%, ${companyData.lawFirmGradientColor || '#b91c1c'} 100%)`
         }}
       >
-        {/* Logo positioned in the header */}
         {companyData.lawFirmLogo && (
           <div className="absolute top-4 left-6">
             <img 
@@ -417,27 +414,46 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
   };
 
   const renderNDA = () => (
-    <div className="bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100 overflow-auto" 
+    <div className="bg-white w-full max-w-none mx-auto shadow-sm border border-gray-100" 
          id="document-preview" 
          style={{ 
-           width: '210mm', 
-           minHeight: '594mm', // Double height for 2 pages
-           position: 'relative',
+           width: '210mm',
            fontFamily: 'Arial, sans-serif'
          }}>
       
       {/* PAGE 1 */}
       <div style={{
         width: '100%',
-        height: '297mm', // A4 height
-        paddingTop: '20mm',
-        paddingBottom: '20mm',
+        minHeight: '297mm',
+        paddingTop: '0mm',
+        paddingBottom: '25mm',
         paddingLeft: '25mm',
         paddingRight: '25mm',
         pageBreakAfter: 'always',
-        position: 'relative'
+        position: 'relative',
+        boxSizing: 'border-box'
       }}>
-        {renderNDAHeader()}
+        {/* Header only on page 1 */}
+        <div className="mb-8">
+          <div 
+            className="w-full h-20 relative -mx-6"
+            style={{
+              background: `linear-gradient(90deg, ${companyData.lawFirmColor || '#dc2626'} 0%, ${companyData.lawFirmGradientColor || '#b91c1c'} 100%)`,
+              marginLeft: '-25mm',
+              marginRight: '-25mm'
+            }}
+          >
+            {companyData.lawFirmLogo && (
+              <div className="absolute top-4 left-6">
+                <img 
+                  src={companyData.lawFirmLogo} 
+                  alt="Law Firm Logo" 
+                  className="h-12 object-contain"
+                />
+              </div>
+            )}
+          </div>
+        </div>
         
         <div className="pb-8">
           {/* Document Title */}
@@ -535,44 +551,33 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           </div>
         </div>
 
-        {/* PAGE 1 Footer */}
-        <div className="absolute bottom-4 left-0 right-0 flex justify-between items-center px-6">
+        {/* PAGE 1 Footer - Fixed position at bottom */}
+        <div style={{
+          position: 'absolute',
+          bottom: '15mm',
+          left: '25mm',
+          right: '25mm',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center'
+        }}>
           <div className="text-sm text-red-600">Baker McKenzie.</div>
           <div className="text-sm text-gray-500">Page 1/2</div>
           <div className="w-6 h-6 bg-red-600"></div>
         </div>
       </div>
 
-      {/* PAGE 2 */}
+      {/* PAGE 2 - No header */}
       <div style={{
         width: '100%',
-        height: '297mm', // A4 height
-        paddingTop: '20mm',
-        paddingBottom: '20mm',
+        minHeight: '297mm',
+        paddingTop: '25mm',
+        paddingBottom: '25mm',
         paddingLeft: '25mm',
         paddingRight: '25mm',
-        position: 'relative'
+        position: 'relative',
+        boxSizing: 'border-box'
       }}>
-        {/* Page 2 Header */}
-        <div className="relative mb-8">
-          <div 
-            className="w-full h-20"
-            style={{
-              background: `linear-gradient(90deg, ${companyData.lawFirmColor || '#dc2626'} 0%, ${companyData.lawFirmGradientColor || '#b91c1c'} 100%)`
-            }}
-          >
-            {companyData.lawFirmLogo && (
-              <div className="absolute top-4 left-6">
-                <img 
-                  src={companyData.lawFirmLogo} 
-                  alt="Law Firm Logo" 
-                  className="h-12 object-contain"
-                />
-              </div>
-            )}
-          </div>
-        </div>
-
         {/* Page 2 Content */}
         <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
           <div>
@@ -666,8 +671,16 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           </div>
         </div>
 
-        {/* PAGE 2 Footer */}
-        <div className="absolute bottom-4 left-0 right-0 flex justify-between items-center px-6">
+        {/* PAGE 2 Footer - Fixed position at bottom */}
+        <div style={{
+          position: 'absolute',
+          bottom: '15mm',
+          left: '25mm',
+          right: '25mm',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center'
+        }}>
           <div className="text-sm text-red-600">Baker McKenzie.</div>
           <div className="text-sm text-gray-500">Page 2/2</div>
           <div className="w-6 h-6 bg-red-600"></div>
