@@ -1,3 +1,4 @@
+
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -636,7 +637,15 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
                     </div>
                     <div>
                       <p className="text-xs text-gray-600 mb-0.5">Signature:</p>
-                      <div className="border-b border-gray-300 h-8"></div>
+                      <div className="border-b border-gray-300 h-12 flex items-center">
+                        {companyData.ceoSignature && (
+                          <img 
+                            src={companyData.ceoSignature} 
+                            alt="CEO Signature" 
+                            className="h-10 object-contain"
+                          />
+                        )}
+                      </div>
                     </div>
                     <div>
                       <p className="text-xs text-gray-600 mb-0.5">Date:</p>
@@ -664,7 +673,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
                     </div>
                     <div>
                       <p className="text-xs text-gray-600 mb-0.5">Signature:</p>
-                      <div className="border-b border-gray-300 h-8"></div>
+                      <div className="border-b border-gray-300 h-12"></div>
                     </div>
                     <div>
                       <p className="text-xs text-gray-600 mb-0.5">Date:</p>
