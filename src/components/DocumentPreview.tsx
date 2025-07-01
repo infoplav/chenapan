@@ -508,15 +508,17 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
               <h3 className="text-sm font-semibold text-red-600 mb-2">Disclosing Party:</h3>
               <div className="text-sm text-gray-700 space-y-0.5">
                 <p className="font-medium">{companyData.hqCompanyName}</p>
-                <p>[Address]</p>
+                <p>{variablesData?.companyAddress || '[Company Address]'}</p>
+                <p>{variablesData?.companyCityStateZip || '[City, State, Zip]'}</p>
               </div>
             </div>
             
             <div>
               <h3 className="text-sm font-semibold text-red-600 mb-2">Receiving Party:</h3>
               <div className="text-sm text-gray-700 space-y-0.5">
-                <p className="font-medium">{companyData.subsidiaryName}</p>
-                <p>[Address]</p>
+                <p className="font-medium">{variablesData?.subsidiaryName || companyData.subsidiaryName}</p>
+                <p>{variablesData?.subsidiaryAddress || '[Subsidiary Address]'}</p>
+                <p>{variablesData?.subsidiaryCity || '[City]'}, {variablesData?.subsidiaryCountry || '[Country]'}</p>
               </div>
             </div>
           </div>
@@ -668,7 +670,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
                     <div>
                       <p className="text-xs text-gray-600 mb-0.5">Title:</p>
                       <div className="border-b border-gray-300 h-6 flex items-end">
-                        <span className="text-xs text-gray-700">Managing Director, {companyData.subsidiaryName}</span>
+                        <span className="text-xs text-gray-700">{variablesData?.managerPosition || companyData.managerPosition || 'Managing Director'}, {variablesData?.subsidiaryName || companyData.subsidiaryName}</span>
                       </div>
                     </div>
                     <div>
