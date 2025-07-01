@@ -503,75 +503,69 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
           </div>
 
           {/* Parties Section */}
-          <div className="mb-6">
-            <h4 className="text-base font-semibold text-gray-900 mb-3">1. Parties</h4>
-            
-            <div className="space-y-4">
-              <div>
-                <p className="text-sm text-gray-700 font-semibold mb-1">Disclosing Party:</p>
-                <div className="text-sm text-gray-700 space-y-0.5 ml-4">
-                  <p>{companyData.hqCompanyName}</p>
-                  <p>{variablesData?.companyAddress || '[Company Address]'}</p>
-                  <p>{variablesData?.companyCityStateZip || '[City, State, Zip]'}</p>
-                  <p className="italic">(Hereinafter referred to as the "Disclosing Party")</p>
-                </div>
+          <div className="grid grid-cols-2 gap-6 mb-6">
+            <div>
+              <h3 className="text-sm font-semibold text-red-600 mb-2">Disclosing Party:</h3>
+              <div className="text-sm text-gray-700 space-y-0.5">
+                <p className="font-medium">{companyData.hqCompanyName}</p>
+                <p>{variablesData?.companyAddress || '[Company Address]'}</p>
+                <p>{variablesData?.companyCityStateZip || '[City, State, Zip]'}</p>
               </div>
-              
-              <div>
-                <p className="text-sm text-gray-700 font-semibold mb-1">Receiving Party:</p>
-                <div className="text-sm text-gray-700 space-y-0.5 ml-4">
-                  <p>{variablesData?.subsidiaryName || companyData.subsidiaryName}</p>
-                  <p>{variablesData?.subsidiaryAddress || '[Subsidiary Address]'}</p>
-                  <p>{variablesData?.subsidiaryCity || '[City]'}, {variablesData?.subsidiaryCountry || '[Country]'}</p>
-                  <p className="italic">(Hereinafter referred to as the "Receiving Party")</p>
-                </div>
+            </div>
+            
+            <div>
+              <h3 className="text-sm font-semibold text-red-600 mb-2">Receiving Party:</h3>
+              <div className="text-sm text-gray-700 space-y-0.5">
+                <p className="font-medium">{variablesData?.subsidiaryName || companyData.subsidiaryName}</p>
+                <p>{variablesData?.subsidiaryAddress || '[Subsidiary Address]'}</p>
+                <p>{variablesData?.subsidiaryCity || '[City]'}, {variablesData?.subsidiaryCountry || '[Country]'}</p>
               </div>
             </div>
           </div>
 
-          {/* Sections 2-6 */}
+          {/* Sections 1-5 */}
           <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">2. Purpose</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">1. Purpose</h4>
               <p className="text-justify">
-                The Disclosing Party intends to disclose certain confidential and proprietary information to the Receiving Party for the sole purpose of evaluating and facilitating a strategic corporate and development project for the Group that requires strict legal, compliance, and regulatory oversight (the "Purpose").
+                The Disclosing Party intends to disclose certain confidential and proprietary information to the Receiving Party for the sole purpose of evaluating and facilitating a strategic corporate project involving the potential establishment of a new holding structure and related executive governance considerations (the "Purpose").
               </p>
             </div>
 
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">3. Definition of Confidential Information</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">2. Definition of Confidential Information</h4>
               <p className="text-justify">
                 "Confidential Information" shall mean all written, oral, digital, visual, or other forms of information disclosed by the Disclosing Party to the Receiving Party that is marked or reasonably understood to be confidential, including but not limited to legal documents, strategic plans, organizational structures, business proposals, and project-specific communications.
               </p>
             </div>
 
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">4. Confidentiality Obligations</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">3. Confidentiality Obligations</h4>
               <p className="mb-2 text-justify">The Receiving Party agrees to:</p>
               <ul className="list-disc pl-5 space-y-1 text-justify">
                 <li>Treat all Confidential Information with the same degree of care it uses for its own confidential materials;</li>
-                <li>Not disclose, discuss, or confirm the existence of the project or Confidential Information with any internal or external party, including colleagues, assistants, or consultants, unless specifically authorized and bound by similar obligations;</li>
-                <li>Avoid verbal conversations in unsecure settings or casual environments (e.g., face-to-face, telephone, corridor discussions);</li>
-                <li>Prevent unauthorized access, reproduction, or transfer of Confidential Information by any means.</li>
+                <li>Not disclose, discuss, or confirm the existence of the project or Confidential Information with any internal or external party;</li>
+                <li>Avoid verbal conversations in unsecure settings;</li>
+                <li>Prevent unauthorized access, reproduction, or transfer of Confidential Information.</li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">5. Encrypted Communication Channel</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">4. Encrypted Communication Channel</h4>
               <p className="text-justify">
-                All exchanges regarding the project shall be conducted <strong>exclusively through a dedicated encrypted communication channel</strong> established by the Disclosing Party. No other form of communication (email, messaging apps, verbal, printed material) shall be used. This channel shall remain the official medium for all confidential dialogue until the Disclosing Party formally discloses the project or authorizes a change in writing.
+                All exchanges regarding the project shall be conducted exclusively through a dedicated encrypted communication channel established by the Disclosing Party.
               </p>
             </div>
 
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">6. Exclusions</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">5. Exclusions</h4>
               <p className="mb-2 text-justify">Confidential Information shall not include information that:</p>
-              <p className="text-justify">
-                (i) Was public at the time of disclosure or becomes public through no fault of the Receiving Party;
-                (ii) Was lawfully known to the Receiving Party prior to disclosure;
-                (iii) Was independently developed without use of the Confidential Information;
-                (iv) Is disclosed with the written consent of the Disclosing Party.
-              </p>
+              <ul className="list-disc pl-5 space-y-1 text-justify">
+                <li>(i) Was public at the time of disclosure or becomes public through no fault of the Receiving Party;</li>
+                <li>(ii) Was lawfully known to the Receiving Party prior to disclosure;</li>
+                <li>(iii) Was independently developed without use of the Confidential Information;</li>
+                <li>(iv) Is disclosed with the written consent of the Disclosing Party.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -594,40 +588,31 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
         <div className="px-6 py-6" style={{ height: 'calc(297mm - 40px)' }}>
           <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">7. Return or Destruction</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">6. Return or Destruction</h4>
               <p className="text-justify">
                 Upon written request or termination of this Agreement, the Receiving Party shall return or securely destroy all documents or data containing Confidential Information and confirm such action in writing.
               </p>
             </div>
 
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">8. Term</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">7. Term</h4>
               <p className="text-justify">
                 This Agreement shall remain in effect for thirty (30) calendar days from the Effective Date or until official written disclosure of the project by the Disclosing Party, whichever occurs first.
               </p>
             </div>
 
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">9. No License</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">8. No License</h4>
               <p className="text-justify">
                 Nothing in this Agreement shall be construed as granting the Receiving Party any rights under the Disclosing Party's intellectual property or to act on behalf of the Disclosing Party.
               </p>
             </div>
 
             <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">10. Governing Law and Regulatory Oversight</h4>
+              <h4 className="text-base font-semibold text-gray-900 mb-2">9. Governing Law and Regulatory Oversight</h4>
               <p className="text-justify">
-                This Agreement shall be governed by the laws of [Jurisdiction]. The Parties acknowledge that any breach may trigger obligations under applicable Financial Market Authority regulations. Both Parties agree to cooperate with relevant authorities in accordance with legal counsel instructions.
+                This Agreement shall be governed by the laws of the jurisdictions of both the Disclosing Party's and Receiving Party's principal places of business.
               </p>
-            </div>
-
-            <div>
-              <h4 className="text-base font-semibold text-gray-900 mb-2">11. Miscellaneous</h4>
-              <ul className="list-disc pl-5 space-y-1 text-justify">
-                <li>This Agreement reflects the full understanding between the Parties and supersedes all prior communications.</li>
-                <li>Any modification must be in writing and signed by both Parties.</li>
-                <li>If any clause is found unenforceable, the remainder shall remain in effect.</li>
-              </ul>
             </div>
 
             <div className="mt-6 pt-4 border-t border-gray-300">
