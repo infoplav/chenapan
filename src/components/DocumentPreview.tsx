@@ -1,4 +1,5 @@
 
+
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -586,9 +587,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
               <p className="mb-2 text-justify">Confidential Information shall not include information that:</p>
               <ul className="list-disc pl-5 space-y-1 text-justify">
                 <li>(i) Was public at the time of disclosure or becomes public through no fault of the Receiving Party;</li>
-                <li>(ii) Was lawfully known to the Receiving Party prior to disclosure;</li>
-                <li>(iii) Was independently developed without use of the Confidential Information;</li>
-                <li>(iv) Is disclosed with the written consent of the Disclosing Party.</li>
+                <li>(ii) Was lawfully known to the Receiving Party prior to disclosure.</li>
               </ul>
             </div>
 
@@ -722,3 +721,4 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
       );
   }
 };
+
