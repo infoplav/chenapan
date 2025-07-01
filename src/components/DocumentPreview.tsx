@@ -1,3 +1,4 @@
+
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -615,7 +616,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             <div>
               <h4 className="text-base font-semibold text-gray-900 mb-2">10. Governing Law and Regulatory Oversight</h4>
               <p className="text-justify">
-                This Agreement shall be governed by the laws of the jurisdictions of both the Disclosing Party's and Receiving Party's principal places of business. The Parties acknowledge that any breach may trigger obligations under applicable Financial Market Authority regulations. Both Parties agree to cooperate with relevant authorities in accordance with legal counsel instructions.
+                This Agreement shall be governed by the laws of [Jurisdiction]. The Parties acknowledge that any breach may trigger obligations under applicable Financial Market Authority regulations. Both Parties agree to cooperate with relevant authorities in accordance with legal counsel instructions.
               </p>
             </div>
 
