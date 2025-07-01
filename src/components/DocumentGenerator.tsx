@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -37,6 +36,7 @@ interface VariablesData {
   companyCityStateZip: string;
   companyLetterhead: string;
   footerText: string;
+  jurisdiction: string;
 }
 
 interface DocumentType {

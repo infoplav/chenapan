@@ -48,7 +48,8 @@ const Index = () => {
     invoiceFromName: 'Vanguard',
     invoiceFromAddress: '100 Vanguard Blvd',
     invoiceFromCity: 'Malvern, PA 19355',
-    invoiceFromCountry: 'United States'
+    invoiceFromCountry: 'United States',
+    jurisdiction: 'Delaware, United States'
   };
 
   const [companyData, setCompanyData] = useState(defaultCompanyData);
