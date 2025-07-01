@@ -37,6 +37,7 @@ interface VariablesData {
   companyLetterhead: string;
   footerText: string;
   jurisdiction: string;
+  lawsCountry: string;
 }
 
 interface DocumentType {
