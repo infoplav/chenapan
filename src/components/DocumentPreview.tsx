@@ -1,5 +1,3 @@
-
-
 import { format } from "date-fns";
 
 interface CompanyData {
@@ -511,8 +509,8 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
                 <h5 className="text-sm font-semibold text-red-600 mb-2">Disclosing Party:</h5>
                 <div className="text-sm text-gray-700 space-y-0.5">
                   <p className="font-medium">{companyData.hqCompanyName}</p>
-                  <p>{variablesData?.companyAddress || '[Company Address]'}</p>
-                  <p>{variablesData?.companyCityStateZip || '[City, State, Zip]'}</p>
+                  <p>{variablesData?.companyAddress || ''}</p>
+                  <p>{variablesData?.companyCityStateZip || ''}</p>
                   <p className="text-xs text-gray-600 mt-1">(Hereinafter referred to as the "Disclosing Party")</p>
                 </div>
               </div>
@@ -521,8 +519,8 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
                 <h5 className="text-sm font-semibold text-red-600 mb-2">Receiving Party:</h5>
                 <div className="text-sm text-gray-700 space-y-0.5">
                   <p className="font-medium">{variablesData?.subsidiaryName || companyData.subsidiaryName}</p>
-                  <p>{variablesData?.subsidiaryAddress || '[Subsidiary Address]'}</p>
-                  <p>{variablesData?.subsidiaryCity || '[City]'}, {variablesData?.subsidiaryCountry || '[Country]'}</p>
+                  <p>{variablesData?.subsidiaryAddress || ''}</p>
+                  <p>{variablesData?.subsidiaryCity || ''}{variablesData?.subsidiaryCity && variablesData?.subsidiaryCountry ? ', ' : ''}{variablesData?.subsidiaryCountry || ''}</p>
                   <p className="text-xs text-gray-600 mt-1">(Hereinafter referred to as the "Receiving Party")</p>
                 </div>
               </div>
@@ -721,4 +719,3 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
       );
   }
 };
-
