@@ -38,6 +38,8 @@ interface VariablesData {
   footerText: string;
   jurisdiction: string;
   lawsCountry: string;
+  ceoName: string;
+  generalManagerName: string;
 }
 
 interface DocumentType {

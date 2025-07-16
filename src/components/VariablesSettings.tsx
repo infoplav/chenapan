@@ -28,6 +28,8 @@ interface VariablesData {
   invoiceFromCountry: string;
   jurisdiction: string;
   lawsCountry: string;
+  ceoName: string;
+  generalManagerName: string;
 }
 
 interface VariablesSettingsProps {
@@ -302,6 +304,26 @@ export const VariablesSettings = ({ variablesData, setVariablesData }: Variables
                 value={variablesData.jurisdiction}
                 onChange={(e) => handleInputChange('jurisdiction', e.target.value)}
                 placeholder="e.g., Delaware, United States"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="ceoName">CEO Name (for NDA)</Label>
+              <Input
+                id="ceoName"
+                value={variablesData.ceoName}
+                onChange={(e) => handleInputChange('ceoName', e.target.value)}
+                placeholder="e.g., John Smith"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="generalManagerName">General Manager Name (for NDA)</Label>
+              <Input
+                id="generalManagerName"
+                value={variablesData.generalManagerName}
+                onChange={(e) => handleInputChange('generalManagerName', e.target.value)}
+                placeholder="e.g., Jane Doe"
               />
             </div>
           </CardContent>

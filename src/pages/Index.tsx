@@ -50,7 +50,9 @@ const Index = () => {
     invoiceFromCity: 'Malvern, PA 19355',
     invoiceFromCountry: 'United States',
     jurisdiction: 'Delaware, United States',
-    lawsCountry: 'Delaware'
+    lawsCountry: 'Delaware',
+    ceoName: '',
+    generalManagerName: ''
   };
 
   const [companyData, setCompanyData] = useState(defaultCompanyData);
