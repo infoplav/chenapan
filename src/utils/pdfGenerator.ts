@@ -64,13 +64,13 @@ const generateNDAPDF = async (element: HTMLElement, companyData: any) => {
   // Add Baker McKenzie footer to page 1
   pdf.setFontSize(9);
   pdf.setTextColor(220, 38, 38);
-  pdf.text('Baker McKenzie.', 25, pdfHeight - 6);
+  pdf.text('Baker McKenzie.', 25, pdfHeight - 12);
   
   pdf.setTextColor(100, 100, 100);
-  pdf.text('Page 1/2', pdfWidth - 60, pdfHeight - 6);
+  pdf.text('Page 1/2', pdfWidth - 60, pdfHeight - 12);
   
   pdf.setFillColor(220, 38, 38);
-  pdf.rect(pdfWidth - 40, pdfHeight - 12, 6, 6, 'F');
+  pdf.rect(pdfWidth - 40, pdfHeight - 18, 6, 6, 'F');
 
   // Add Page 2
   pdf.addPage();
@@ -90,13 +90,13 @@ const generateNDAPDF = async (element: HTMLElement, companyData: any) => {
   // Add Baker McKenzie footer to page 2
   pdf.setFontSize(9);
   pdf.setTextColor(220, 38, 38);
-  pdf.text('Baker McKenzie.', 25, pdfHeight - 6);
+  pdf.text('Baker McKenzie.', 25, pdfHeight - 12);
   
   pdf.setTextColor(100, 100, 100);
-  pdf.text('Page 2/2', pdfWidth - 60, pdfHeight - 6);
+  pdf.text('Page 2/2', pdfWidth - 60, pdfHeight - 12);
   
   pdf.setFillColor(220, 38, 38);
-  pdf.rect(pdfWidth - 40, pdfHeight - 12, 6, 6, 'F');
+  pdf.rect(pdfWidth - 40, pdfHeight - 18, 6, 6, 'F');
 
   // Restore original styles
   [page1, page2].forEach((page, index) => {
