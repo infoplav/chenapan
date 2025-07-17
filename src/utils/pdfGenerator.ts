@@ -59,20 +59,20 @@ const generateNDAPDF = async (element: HTMLElement, companyData: any) => {
   });
 
   const imgData1 = canvas1.toDataURL('image/png');
-  const footerSpace = 40; // Reserve more space for footer
+  const footerSpace = 60; // Reserve much more space for footer
   const availableHeight = pdfHeight - footerSpace;
   pdf.addImage(imgData1, 'PNG', 0, 0, pdfWidth, availableHeight);
   
-  // Add Baker McKenzie footer to page 1 in the reserved space
+  // Add Baker McKenzie footer to page 1 well within margins
   pdf.setFontSize(9);
   pdf.setTextColor(220, 38, 38);
-  pdf.text('Baker McKenzie.', 25, availableHeight + 15);
+  pdf.text('Baker McKenzie.', 25, 250);
   
   pdf.setTextColor(100, 100, 100);
-  pdf.text('Page 1/2', pdfWidth - 60, availableHeight + 15);
+  pdf.text('Page 1/2', pdfWidth - 60, 250);
   
   pdf.setFillColor(220, 38, 38);
-  pdf.rect(pdfWidth - 40, availableHeight + 9, 6, 6, 'F');
+  pdf.rect(pdfWidth - 40, 244, 6, 6, 'F');
 
   // Add Page 2
   pdf.addPage();
@@ -89,16 +89,16 @@ const generateNDAPDF = async (element: HTMLElement, companyData: any) => {
   const imgData2 = canvas2.toDataURL('image/png');
   pdf.addImage(imgData2, 'PNG', 0, 0, pdfWidth, availableHeight);
   
-  // Add Baker McKenzie footer to page 2 in the reserved space
+  // Add Baker McKenzie footer to page 2 well within margins
   pdf.setFontSize(9);
   pdf.setTextColor(220, 38, 38);
-  pdf.text('Baker McKenzie.', 25, availableHeight + 15);
+  pdf.text('Baker McKenzie.', 25, 250);
   
   pdf.setTextColor(100, 100, 100);
-  pdf.text('Page 2/2', pdfWidth - 60, availableHeight + 15);
+  pdf.text('Page 2/2', pdfWidth - 60, 250);
   
   pdf.setFillColor(220, 38, 38);
-  pdf.rect(pdfWidth - 40, availableHeight + 9, 6, 6, 'F');
+  pdf.rect(pdfWidth - 40, 244, 6, 6, 'F');
 
   // Restore original styles
   [page1, page2].forEach((page, index) => {
