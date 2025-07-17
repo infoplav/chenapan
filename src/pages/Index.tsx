@@ -52,7 +52,9 @@ const Index = () => {
     jurisdiction: 'Delaware, United States',
     lawsCountry: 'Delaware',
     ceoName: '',
-    generalManagerName: ''
+    generalManagerName: '',
+    bodAttentionCity: '',
+    bodAttentionCountry: ''
   };
 
   const [companyData, setCompanyData] = useState(defaultCompanyData);

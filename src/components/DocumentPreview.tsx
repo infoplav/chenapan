@@ -34,6 +34,8 @@ interface VariablesData {
   lawsCountry: string;
   ceoName: string;
   generalManagerName: string;
+  bodAttentionCity: string;
+  bodAttentionCountry: string;
 }
 
 interface InvoiceItem {
@@ -360,7 +362,7 @@ export const DocumentPreview = ({ documentType, companyData, documentData, varia
             {managerPosition} {subsidiaryName}
           </p>
           <p className="text-sm text-gray-700 leading-relaxed">{subsidiaryAddress}</p>
-          <p className="text-sm text-gray-700 leading-relaxed">{subsidiaryCity}, {subsidiaryCountry}</p>
+          <p className="text-sm text-gray-700 leading-relaxed">{variablesData?.bodAttentionCity || subsidiaryCity}, {variablesData?.bodAttentionCountry || subsidiaryCountry}</p>
         </div>
 
         {/* Subject */}

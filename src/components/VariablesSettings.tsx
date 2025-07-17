@@ -30,6 +30,8 @@ interface VariablesData {
   lawsCountry: string;
   ceoName: string;
   generalManagerName: string;
+  bodAttentionCity: string;
+  bodAttentionCountry: string;
 }
 
 interface VariablesSettingsProps {
@@ -324,6 +326,26 @@ export const VariablesSettings = ({ variablesData, setVariablesData }: Variables
                 value={variablesData.generalManagerName}
                 onChange={(e) => handleInputChange('generalManagerName', e.target.value)}
                 placeholder="e.g., Jane Doe"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="bodAttentionCity">BOD Attention City</Label>
+              <Input
+                id="bodAttentionCity"
+                value={variablesData.bodAttentionCity}
+                onChange={(e) => handleInputChange('bodAttentionCity', e.target.value)}
+                placeholder="e.g., London"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="bodAttentionCountry">BOD Attention Country</Label>
+              <Input
+                id="bodAttentionCountry"
+                value={variablesData.bodAttentionCountry}
+                onChange={(e) => handleInputChange('bodAttentionCountry', e.target.value)}
+                placeholder="e.g., United Kingdom"
               />
             </div>
           </CardContent>

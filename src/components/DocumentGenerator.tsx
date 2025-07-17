@@ -40,6 +40,8 @@ interface VariablesData {
   lawsCountry: string;
   ceoName: string;
   generalManagerName: string;
+  bodAttentionCity: string;
+  bodAttentionCountry: string;
 }
 
 interface DocumentType {
