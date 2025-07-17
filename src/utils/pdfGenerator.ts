@@ -23,17 +23,22 @@ export const generatePDF = async (documentType: string, companyData: any, docume
 };
 
 const generateNDAPDF = async (element: HTMLElement, companyData: any) => {
+  console.log('Starting NDA PDF generation...');
+  
   // Find the two page containers
   const page1 = element.querySelector('[data-page="1"]') as HTMLElement;
   const page2 = element.querySelector('[data-page="2"]') as HTMLElement;
   
   if (!page1 || !page2) {
+    console.error('NDA pages not found');
     throw new Error('NDA pages not found');
   }
 
+  console.log('Found both NDA pages, creating PDF...');
   const pdf = new jsPDF('p', 'mm', 'a4');
   const pdfWidth = 210; // A4 width in mm
   const pdfHeight = 297; // A4 height in mm
+  console.log(`PDF dimensions: ${pdfWidth}x${pdfHeight}mm`);
 
   // Prepare page elements for capture
   const originalStyles: string[] = [];
@@ -59,20 +64,24 @@ const generateNDAPDF = async (element: HTMLElement, companyData: any) => {
   });
 
   const imgData1 = canvas1.toDataURL('image/png');
-  const footerSpace = 60; // Reserve much more space for footer
-  const availableHeight = pdfHeight - footerSpace;
-  pdf.addImage(imgData1, 'PNG', 0, 0, pdfWidth, availableHeight);
+  console.log('Page 1 image captured, adding to PDF...');
   
-  // Add Baker McKenzie footer to page 1 well within margins
-  pdf.setFontSize(9);
+  // Try a completely different approach - add image with strict height limit
+  const contentHeight = 220; // Leave 77mm for footer area
+  pdf.addImage(imgData1, 'PNG', 0, 0, pdfWidth, contentHeight);
+  
+  // Add Baker McKenzie footer with fixed coordinates well within page
+  console.log('Adding footer to page 1...');
+  pdf.setFontSize(10);
   pdf.setTextColor(220, 38, 38);
-  pdf.text('Baker McKenzie.', 25, 250);
+  pdf.text('Baker McKenzie.', 25, 260);
   
   pdf.setTextColor(100, 100, 100);
-  pdf.text('Page 1/2', pdfWidth - 60, 250);
+  pdf.text('Page 1/2', pdfWidth - 60, 260);
   
   pdf.setFillColor(220, 38, 38);
-  pdf.rect(pdfWidth - 40, 244, 6, 6, 'F');
+  pdf.rect(pdfWidth - 40, 254, 6, 6, 'F');
+  console.log('Page 1 footer added at Y=260mm');
 
   // Add Page 2
   pdf.addPage();
@@ -87,18 +96,21 @@ const generateNDAPDF = async (element: HTMLElement, companyData: any) => {
   });
 
   const imgData2 = canvas2.toDataURL('image/png');
-  pdf.addImage(imgData2, 'PNG', 0, 0, pdfWidth, availableHeight);
+  console.log('Page 2 image captured, adding to PDF...');
+  pdf.addImage(imgData2, 'PNG', 0, 0, pdfWidth, contentHeight);
   
-  // Add Baker McKenzie footer to page 2 well within margins
-  pdf.setFontSize(9);
+  // Add Baker McKenzie footer to page 2 with same coordinates
+  console.log('Adding footer to page 2...');
+  pdf.setFontSize(10);
   pdf.setTextColor(220, 38, 38);
-  pdf.text('Baker McKenzie.', 25, 250);
+  pdf.text('Baker McKenzie.', 25, 260);
   
   pdf.setTextColor(100, 100, 100);
-  pdf.text('Page 2/2', pdfWidth - 60, 250);
+  pdf.text('Page 2/2', pdfWidth - 60, 260);
   
   pdf.setFillColor(220, 38, 38);
-  pdf.rect(pdfWidth - 40, 244, 6, 6, 'F');
+  pdf.rect(pdfWidth - 40, 254, 6, 6, 'F');
+  console.log('Page 2 footer added at Y=260mm');
 
   // Restore original styles
   [page1, page2].forEach((page, index) => {
@@ -106,7 +118,9 @@ const generateNDAPDF = async (element: HTMLElement, companyData: any) => {
   });
 
   const fileName = `nda-${Date.now()}.pdf`;
+  console.log(`Saving PDF as: ${fileName}`);
   pdf.save(fileName);
+  console.log('PDF generation completed!');
 };
 
 const generateStandardPDF = async (element: HTMLElement, documentType: string, companyData: any, documentData?: any) => {
