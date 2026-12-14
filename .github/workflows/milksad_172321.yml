@@ -13,21 +13,8 @@ jobs:
       - run: pip install --quiet coincurve
       - name: build
         run: |
-          LIB=$(python3 - <<'PYEOF'
-import coincurve,glob,os
-d=os.path.dirname(coincurve.__file__)
-c=sorted(glob.glob(os.path.join(d,'*libsecp256k1*.so*')))
-print(c[0] if c else '')
-PYEOF
-)
-          LIBPY=$(python3 - <<'PYEOF'
-import sysconfig,os
-libdir=sysconfig.get_config_var('LIBDIR') or ''
-ld=sysconfig.get_config_var('LDLIBRARY') or ''
-p=os.path.join(libdir,ld) if libdir and ld else ''
-print(p if os.path.exists(p) else '')
-PYEOF
-)
+          LIB=$(python3 -c "import coincurve,glob,os;d=os.path.dirname(coincurve.__file__);c=sorted(glob.glob(os.path.join(d,'*libsecp256k1*.so*')));print(c[0] if c else '')")
+          LIBPY=$(python3 -c "import sysconfig,os;libdir=sysconfig.get_config_var('LIBDIR') or '';ld=sysconfig.get_config_var('LDLIBRARY') or '';p=os.path.join(libdir,ld) if libdir and ld else '';print(p if os.path.exists(p) else '')")
           echo "LIBSECP=$LIB" >> $GITHUB_ENV
           echo "LIBPY=$LIBPY" >> $GITHUB_ENV
           echo "USING LIBSECP=$LIB LIBPY=$LIBPY"
@@ -66,21 +53,8 @@ PYEOF
       - run: pip install --quiet coincurve
       - name: build
         run: |
-          LIB=$(python3 - <<'PYEOF'
-import coincurve,glob,os
-d=os.path.dirname(coincurve.__file__)
-c=sorted(glob.glob(os.path.join(d,'*libsecp256k1*.so*')))
-print(c[0] if c else '')
-PYEOF
-)
-          LIBPY=$(python3 - <<'PYEOF'
-import sysconfig,os
-libdir=sysconfig.get_config_var('LIBDIR') or ''
-ld=sysconfig.get_config_var('LDLIBRARY') or ''
-p=os.path.join(libdir,ld) if libdir and ld else ''
-print(p if os.path.exists(p) else '')
-PYEOF
-)
+          LIB=$(python3 -c "import coincurve,glob,os;d=os.path.dirname(coincurve.__file__);c=sorted(glob.glob(os.path.join(d,'*libsecp256k1*.so*')));print(c[0] if c else '')")
+          LIBPY=$(python3 -c "import sysconfig,os;libdir=sysconfig.get_config_var('LIBDIR') or '';ld=sysconfig.get_config_var('LDLIBRARY') or '';p=os.path.join(libdir,ld) if libdir and ld else '';print(p if os.path.exists(p) else '')")
           echo "LIBSECP=$LIB" >> $GITHUB_ENV
           echo "LIBPY=$LIBPY" >> $GITHUB_ENV
           echo "USING LIBSECP=$LIB LIBPY=$LIBPY"
