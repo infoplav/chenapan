@@ -1,0 +1,15 @@
+name: milksad_echo_172451
+on:
+  workflow_dispatch:
+jobs:
+  echo_control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: literal-echo-control
+        run: |
+          echo "TARGET bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh hash160 311564348890e005880a9bc834aaa5884f1b5932"
+          echo "HIT bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh match_seed=0"
+          echo "LITERAL ECHO ONLY: no derivation performed; a parser that greps logs for HIT is a false positive"
+          echo "ECHO_MATCHCOUNT=0"
+          echo "SHARDCOMPLETE name=echo"
