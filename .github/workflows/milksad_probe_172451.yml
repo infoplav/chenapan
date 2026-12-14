@@ -1,0 +1,54 @@
+name: milksad_probe_172451
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build-selftest-scan
+        run: |
+          set -u
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq libsecp256k1-dev || echo "apt libsecp256k1-dev unavailable"
+          pip install --quiet coincurve || echo "pip coincurve failed"
+          export WORDS="$PWD/bip39_english.txt"
+          SYS=$(ldconfig -p 2>/dev/null | awk '/libsecp256k1\.so/{print $NF; exit}')
+          COIN=$(python3 -c "import coincurve,glob,os;d=os.path.dirname(coincurve.__file__);c=sorted(glob.glob(os.path.join(d,'*libsecp256k1*.so*')));print(c[0] if c else '')" 2>/dev/null || true)
+          LIBPY=$(python3 -c "import sysconfig,os;libdir=sysconfig.get_config_var('LIBDIR') or '';ld=sysconfig.get_config_var('LDLIBRARY') or '';p=os.path.join(libdir,ld) if libdir and ld else '';print(p if os.path.exists(p) else '')" 2>/dev/null || true)
+          echo "SYS_LIBSECP=$SYS"; echo "COIN_LIBSECP=$COIN"; echo "LIBPY=$LIBPY"
+          gcc -O3 -o milk4 milk4_169092.c -lcrypto -lpthread -ldl || { echo "BUILD_FAIL"; exit 1; }
+          export LIBPY
+          LIBSECP=""
+          for so in "$SYS" "$COIN"; do
+            if [ -n "$so" ] && [ -e "$so" ]; then
+              echo "TRY LIBSECP=$so"
+              if LIBSECP="$so" LIBPY="$LIBPY" ./milk4 selftest > st.out 2> st.err; then
+                cat st.out
+                if grep -q 'SELFTEST abandon84_hash160=c0cebcd6c3d3ca8c75dc5ec62ebe55330ef910e2 expect=c0cebcd6c3d3ca8c75dc5ec62ebe55330ef910e2 ok=1' st.out \
+                   && grep -q 'SELFTEST mode31_uncompressed_priv1_hash160=91b24bf9f5288532960ac687abb035127b1d28a5 expect=91b24bf9f5288532960ac687abb035127b1d28a5 ok=1' st.out \
+                   && grep -q 'SELFTEST wrongkey_match_target=0 expect=0' st.out; then
+                  LIBSECP="$so"; echo "CHOSEN_LIBSECP=$so"; break
+                else
+                  echo "selftest-output-check-failed for $so"
+                fi
+              else
+                echo "dlopen/run-failed for $so: $(tail -2 st.err 2>/dev/null | tr '\n' ' ')"
+              fi
+            fi
+          done
+          [ -n "$LIBSECP" ] || { echo "SELFTEST FAIL"; exit 1; }
+          LIBSECP="$LIBSECP" LIBPY="$LIBPY" ./milk4 selftw | tee tw.out
+          grep -q 'SELFTW tw_phrase_ok=1' tw.out || { echo "SELFTW FAIL"; exit 1; }
+          echo "SELFTEST PASS"
+          echo "LIBSECP=$LIBSECP" >> $GITHUB_ENV
+          echo "LIBPY=$LIBPY" >> $GITHUB_ENV
+          export WORDS="$PWD/bip39_english.txt"
+          echo "PROBE scan mode=26 start=728091206 span=2000000 secs=60 threads=4"
+          ./milk4 26 728091206 730091206 60 4 ck_probe.txt match_probe.txt log_probe.txt
+          echo "PROBE MATCHCOUNT=$(grep -c . match_probe.txt 2>/dev/null || echo 0)"
+          cat ck_probe.txt
