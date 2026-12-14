@@ -57,18 +57,21 @@ jobs:
       max-parallel: 10
       matrix:
         include:
-          - {name: 'ipr26', mode: 26, start: 728091206, span: 12000000, secs: 300, threads: 4}
-          - {name: 'ipr27', mode: 27, start: 726112527, span: 12000000, secs: 300, threads: 4}
-          - {name: 'ipr28', mode: 28, start: 724254794, span: 12000000, secs: 300, threads: 4}
-          - {name: 'ipr29', mode: 29, start: 724552210, span: 12000000, secs: 300, threads: 4}
-          - {name: 'ipr30', mode: 30, start: 712655433, span: 12000000, secs: 300, threads: 4}
-          - {name: 'ipr31', mode: 31, start: 714765189, span: 12000000, secs: 300, threads: 4}
-          - {name: 'ipc26', mode: 26, start: 1303840000, span: 8000000, secs: 300, threads: 4}
-          - {name: 'ipc27', mode: 27, start: 1303840000, span: 8000000, secs: 300, threads: 4}
-          - {name: 'ipc28', mode: 28, start: 1303840000, span: 8000000, secs: 300, threads: 4}
-          - {name: 'ipc29', mode: 29, start: 1303840000, span: 8000000, secs: 300, threads: 4}
-          - {name: 'ipc30', mode: 30, start: 1303840000, span: 8000000, secs: 300, threads: 4}
-          - {name: 'ipc31', mode: 31, start: 1303840000, span: 8000000, secs: 300, threads: 4}
+          - {name: 'v26r26', mode: 26, start: 740091206, span: 25000000, secs: 900, threads: 4}
+          - {name: 'v26r27', mode: 27, start: 738112527, span: 25000000, secs: 900, threads: 4}
+          - {name: 'v26r28', mode: 28, start: 736254794, span: 25000000, secs: 900, threads: 4}
+          - {name: 'v26r29', mode: 29, start: 736552210, span: 25000000, secs: 900, threads: 4}
+          - {name: 'v26r30', mode: 30, start: 724655433, span: 25000000, secs: 900, threads: 4}
+          - {name: 'v26r31', mode: 31, start: 726765189, span: 25000000, secs: 900, threads: 4}
+          - {name: 'v26c26', mode: 26, start: 1311840000, span: 16000000, secs: 900, threads: 4}
+          - {name: 'v26c27', mode: 27, start: 1311840000, span: 16000000, secs: 900, threads: 4}
+          - {name: 'v26c28', mode: 28, start: 1311840000, span: 16000000, secs: 900, threads: 4}
+          - {name: 'v26c29', mode: 29, start: 1311840000, span: 16000000, secs: 900, threads: 4}
+          - {name: 'v26c30', mode: 30, start: 1311840000, span: 16000000, secs: 900, threads: 4}
+          - {name: 'v26c31', mode: 31, start: 1311840000, span: 16000000, secs: 900, threads: 4}
+          - {name: 'v26d23', mode: 23, start: 2974455, span: 500000, secs: 1500, threads: 4}
+          - {name: 'v26d24', mode: 24, start: 2428590, span: 500000, secs: 1500, threads: 4}
+          - {name: 'v26d25', mode: 25, start: 2097301, span: 500000, secs: 1500, threads: 4}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
