@@ -13,10 +13,25 @@ jobs:
       - run: pip install --quiet coincurve
       - name: build
         run: |
-          LIB=$(python3 -c "import coincurve,os;print(os.path.join(os.path.dirname(coincurve.__file__),'_libsecp256k1.cpython-312-x86_64-linux-gnu.so'))")
-          LIBPY=$(python3 -c "import os,sysconfig;print(os.path.join(sysconfig.get_config_var('LIBDIR'),sysconfig.get_config_var('LDLIBRARY')))")
+          LIB=$(python3 - <<'PYEOF'
+import coincurve,glob,os
+d=os.path.dirname(coincurve.__file__)
+c=sorted(glob.glob(os.path.join(d,'*libsecp256k1*.so*')))
+print(c[0] if c else '')
+PYEOF
+)
+          LIBPY=$(python3 - <<'PYEOF'
+import sysconfig,os
+libdir=sysconfig.get_config_var('LIBDIR') or ''
+ld=sysconfig.get_config_var('LDLIBRARY') or ''
+p=os.path.join(libdir,ld) if libdir and ld else ''
+print(p if os.path.exists(p) else '')
+PYEOF
+)
           echo "LIBSECP=$LIB" >> $GITHUB_ENV
           echo "LIBPY=$LIBPY" >> $GITHUB_ENV
+          echo "USING LIBSECP=$LIB LIBPY=$LIBPY"
+          [ -n "$LIB" ] || { echo "no libsecp256k1 .so found"; exit 1; }
           gcc -O3 -o milk4_169092 milk4_169092.c -lcrypto -lpthread -ldl
           ./milk4_169092 selftest
           ./milk4_169092 selftw
@@ -51,10 +66,25 @@ jobs:
       - run: pip install --quiet coincurve
       - name: build
         run: |
-          LIB=$(python3 -c "import coincurve,os;print(os.path.join(os.path.dirname(coincurve.__file__),'_libsecp256k1.cpython-312-x86_64-linux-gnu.so'))")
-          LIBPY=$(python3 -c "import os,sysconfig;print(os.path.join(sysconfig.get_config_var('LIBDIR'),sysconfig.get_config_var('LDLIBRARY')))")
+          LIB=$(python3 - <<'PYEOF'
+import coincurve,glob,os
+d=os.path.dirname(coincurve.__file__)
+c=sorted(glob.glob(os.path.join(d,'*libsecp256k1*.so*')))
+print(c[0] if c else '')
+PYEOF
+)
+          LIBPY=$(python3 - <<'PYEOF'
+import sysconfig,os
+libdir=sysconfig.get_config_var('LIBDIR') or ''
+ld=sysconfig.get_config_var('LDLIBRARY') or ''
+p=os.path.join(libdir,ld) if libdir and ld else ''
+print(p if os.path.exists(p) else '')
+PYEOF
+)
           echo "LIBSECP=$LIB" >> $GITHUB_ENV
           echo "LIBPY=$LIBPY" >> $GITHUB_ENV
+          echo "USING LIBSECP=$LIB LIBPY=$LIBPY"
+          [ -n "$LIB" ] || { echo "no libsecp256k1 .so found"; exit 1; }
           gcc -O3 -o milk4_169092 milk4_169092.c -lcrypto -lpthread -ldl
       - name: scan
         run: |
