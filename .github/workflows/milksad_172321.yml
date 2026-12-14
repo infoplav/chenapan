@@ -1,0 +1,77 @@
+name: milksad_172321
+on:
+  workflow_dispatch:
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet coincurve
+      - name: build
+        run: |
+          LIB=$(python3 -c "import coincurve,os;print(os.path.join(os.path.dirname(coincurve.__file__),'_libsecp256k1.cpython-312-x86_64-linux-gnu.so'))")
+          LIBPY=$(python3 -c "import os,sysconfig;print(os.path.join(sysconfig.get_config_var('LIBDIR'),sysconfig.get_config_var('LDLIBRARY')))")
+          echo "LIBSECP=$LIB" >> $GITHUB_ENV
+          echo "LIBPY=$LIBPY" >> $GITHUB_ENV
+          gcc -O3 -o milk4_169092 milk4_169092.c -lcrypto -lpthread -ldl
+          ./milk4_169092 selftest
+          ./milk4_169092 selftw
+        env:
+          WORDS: ${{ github.workspace }}/bip39_english.txt
+  scan:
+    needs: selftest
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {name: 'ipr26', mode: 26, start: 725689709, span: 12000000, secs: 420, threads: 4}
+          - {name: 'ipr27', mode: 27, start: 723676770, span: 12000000, secs: 420, threads: 4}
+          - {name: 'ipr28', mode: 28, start: 722073030, span: 12000000, secs: 420, threads: 4}
+          - {name: 'ipr29', mode: 29, start: 722274309, span: 12000000, secs: 420, threads: 4}
+          - {name: 'ipr30', mode: 30, start: 710508518, span: 12000000, secs: 420, threads: 4}
+          - {name: 'ipr31', mode: 31, start: 712569020, span: 12000000, secs: 420, threads: 4}
+          - {name: 'ipc26', mode: 26, start: 1303840000, span: 8000000, secs: 420, threads: 4}
+          - {name: 'ipc27', mode: 27, start: 1303840000, span: 8000000, secs: 420, threads: 4}
+          - {name: 'ipc28', mode: 28, start: 1303840000, span: 8000000, secs: 420, threads: 4}
+          - {name: 'ipc29', mode: 29, start: 1303840000, span: 8000000, secs: 420, threads: 4}
+          - {name: 'ipc30', mode: 30, start: 1303840000, span: 8000000, secs: 420, threads: 4}
+          - {name: 'ipc31', mode: 31, start: 1303840000, span: 8000000, secs: 420, threads: 4}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet coincurve
+      - name: build
+        run: |
+          LIB=$(python3 -c "import coincurve,os;print(os.path.join(os.path.dirname(coincurve.__file__),'_libsecp256k1.cpython-312-x86_64-linux-gnu.so'))")
+          LIBPY=$(python3 -c "import os,sysconfig;print(os.path.join(sysconfig.get_config_var('LIBDIR'),sysconfig.get_config_var('LDLIBRARY')))")
+          echo "LIBSECP=$LIB" >> $GITHUB_ENV
+          echo "LIBPY=$LIBPY" >> $GITHUB_ENV
+          gcc -O3 -o milk4_169092 milk4_169092.c -lcrypto -lpthread -ldl
+      - name: scan
+        run: |
+          export WORDS=${{ github.workspace }}/bip39_english.txt
+          M=${{ matrix.mode }}; S=${{ matrix.start }}; SPAN=${{ matrix.span }}; SECS=${{ matrix.secs }}; THREADS=${{ matrix.threads }}; NAME=${{ matrix.name }}
+          E=$((S + SPAN))
+          echo "SHARDRANGE name=$NAME mode=$M start=$S end=$E secs=$SECS threads=$THREADS"
+          ./milk4_169092 $M $S $E $SECS $THREADS ck_$NAME.txt match_$NAME.txt log_$NAME.txt
+          echo "SHARDCOMPLETE name=$NAME"
+          cat match_$NAME.txt 2>/dev/null || true
+      - name: artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.name }}
+          path: |
+            ck_*.txt
+            match_*.txt
+            log_*.txt
+          if-no-files-found: ignore
