@@ -1,0 +1,161 @@
+name: milksad_173085
+on:
+  workflow_dispatch:
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build-selftest
+        run: |
+          set -u
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq libsecp256k1-dev || echo "apt libsecp256k1-dev unavailable"
+          pip install --quiet coincurve || echo "pip coincurve failed"
+          export WORDS="$PWD/bip39_english.txt"
+          SYS=$(ldconfig -p 2>/dev/null | awk '/libsecp256k1\.so/{print $NF; exit}')
+          COIN=$(python3 -c "import coincurve,glob,os;d=os.path.dirname(coincurve.__file__);c=sorted(glob.glob(os.path.join(d,'*libsecp256k1*.so*')));print(c[0] if c else '')" 2>/dev/null || true)
+          LIBPY=$(python3 -c "import sysconfig,os;libdir=sysconfig.get_config_var('LIBDIR') or '';ld=sysconfig.get_config_var('LDLIBRARY') or '';p=os.path.join(libdir,ld) if libdir and ld else '';print(p if os.path.exists(p) else '')" 2>/dev/null || true)
+          echo "SYS_LIBSECP=$SYS"; echo "COIN_LIBSECP=$COIN"; echo "LIBPY=$LIBPY"
+          gcc -O3 -o milk4 milk4_169092.c -lcrypto -lpthread -ldl || { echo "BUILD_FAIL"; exit 1; }
+          export LIBPY
+          LIBSECP=""
+          for so in "$SYS" "$COIN"; do
+            if [ -n "$so" ] && [ -e "$so" ]; then
+              echo "TRY LIBSECP=$so"
+              if LIBSECP="$so" LIBPY="$LIBPY" ./milk4 selftest > st.out 2> st.err; then
+                cat st.out
+                if grep -q 'SELFTEST abandon84_hash160=c0cebcd6c3d3ca8c75dc5ec62ebe55330ef910e2 expect=c0cebcd6c3d3ca8c75dc5ec62ebe55330ef910e2 ok=1' st.out \
+                   && grep -q 'SELFTEST mode31_uncompressed_priv1_hash160=91b24bf9f5288532960ac687abb035127b1d28a5 expect=91b24bf9f5288532960ac687abb035127b1d28a5 ok=1' st.out \
+                   && grep -q 'SELFTEST wrongkey_match_target=0 expect=0' st.out; then
+                  export LIBSECP="$so"; echo "CHOSEN_LIBSECP=$so"; break
+                else
+                  echo "selftest-output-check-failed for $so"
+                fi
+              else
+                echo "dlopen/run-failed for $so: $(tail -2 st.err 2>/dev/null | tr '\n' ' ')"
+              fi
+            fi
+          done
+          [ -n "$LIBSECP" ] || { echo "SELFTEST FAIL"; exit 1; }
+          export LIBSECP
+          LIBSECP="$LIBSECP" LIBPY="$LIBPY" ./milk4 selftw | tee tw.out
+          grep -q 'SELFTW tw_phrase_ok=1' tw.out || { echo "SELFTW FAIL"; exit 1; }
+          echo "SELFTEST PASS"
+          echo "LIBSECP=$LIBSECP" >> $GITHUB_ENV
+          echo "LIBPY=$LIBPY" >> $GITHUB_ENV
+  scan:
+    needs: selftest
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {name: 'r26', mode: 26, start: 845091206, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'r27', mode: 27, start: 843112527, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'r28', mode: 28, start: 841254794, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'r29', mode: 29, start: 841552210, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'r30', mode: 30, start: 829655433, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'r31', mode: 31, start: 831765189, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'c26', mode: 26, start: 1391840000, span: 32000000, secs: 1800, threads: 4}
+          - {name: 'c27', mode: 27, start: 1391840000, span: 32000000, secs: 1800, threads: 4}
+          - {name: 'c28', mode: 28, start: 1391840000, span: 32000000, secs: 1800, threads: 4}
+          - {name: 'c29', mode: 29, start: 1391840000, span: 32000000, secs: 1800, threads: 4}
+          - {name: 'c30', mode: 30, start: 1391840000, span: 32000000, secs: 1800, threads: 4}
+          - {name: 'c31', mode: 31, start: 1391840000, span: 32000000, secs: 1800, threads: 4}
+          - {name: 'c10', mode: 10, start: 1391840000, span: 32000000, secs: 1800, threads: 4}
+          - {name: 'c11', mode: 11, start: 1391840000, span: 32000000, secs: 1800, threads: 4}
+          - {name: 'c12', mode: 12, start: 1391840000, span: 32000000, secs: 1800, threads: 4}
+          - {name: 'd23', mode: 23, start: 4474455, span: 1000000, secs: 1800, threads: 4}
+          - {name: 'd24', mode: 24, start: 3928590, span: 1000000, secs: 1800, threads: 4}
+          - {name: 'd25', mode: 25, start: 3597301, span: 1000000, secs: 1800, threads: 4}
+          - {name: 'n13', mode: 13, start: 40000000, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'n14', mode: 14, start: 40000000, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'n15', mode: 15, start: 40000000, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'n16', mode: 16, start: 40000000, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'n17', mode: 17, start: 40000000, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'n18', mode: 18, start: 40000000, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'n19', mode: 19, start: 40000000, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'n20', mode: 20, start: 40000000, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'n21', mode: 21, start: 40000000, span: 40000000, secs: 1800, threads: 4}
+          - {name: 'n22', mode: 22, start: 40000000, span: 40000000, secs: 1800, threads: 4}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: build-selftest
+        run: |
+          set -u
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq libsecp256k1-dev || echo "apt libsecp256k1-dev unavailable"
+          pip install --quiet coincurve || echo "pip coincurve failed"
+          export WORDS="$PWD/bip39_english.txt"
+          SYS=$(ldconfig -p 2>/dev/null | awk '/libsecp256k1\.so/{print $NF; exit}')
+          COIN=$(python3 -c "import coincurve,glob,os;d=os.path.dirname(coincurve.__file__);c=sorted(glob.glob(os.path.join(d,'*libsecp256k1*.so*')));print(c[0] if c else '')" 2>/dev/null || true)
+          LIBPY=$(python3 -c "import sysconfig,os;libdir=sysconfig.get_config_var('LIBDIR') or '';ld=sysconfig.get_config_var('LDLIBRARY') or '';p=os.path.join(libdir,ld) if libdir and ld else '';print(p if os.path.exists(p) else '')" 2>/dev/null || true)
+          echo "SYS_LIBSECP=$SYS"; echo "COIN_LIBSECP=$COIN"; echo "LIBPY=$LIBPY"
+          gcc -O3 -o milk4 milk4_169092.c -lcrypto -lpthread -ldl || { echo "BUILD_FAIL"; exit 1; }
+          export LIBPY
+          LIBSECP=""
+          for so in "$SYS" "$COIN"; do
+            if [ -n "$so" ] && [ -e "$so" ]; then
+              echo "TRY LIBSECP=$so"
+              if LIBSECP="$so" LIBPY="$LIBPY" ./milk4 selftest > st.out 2> st.err; then
+                cat st.out
+                if grep -q 'SELFTEST abandon84_hash160=c0cebcd6c3d3ca8c75dc5ec62ebe55330ef910e2 expect=c0cebcd6c3d3ca8c75dc5ec62ebe55330ef910e2 ok=1' st.out \
+                   && grep -q 'SELFTEST mode31_uncompressed_priv1_hash160=91b24bf9f5288532960ac687abb035127b1d28a5 expect=91b24bf9f5288532960ac687abb035127b1d28a5 ok=1' st.out \
+                   && grep -q 'SELFTEST wrongkey_match_target=0 expect=0' st.out; then
+                  export LIBSECP="$so"; echo "CHOSEN_LIBSECP=$so"; break
+                else
+                  echo "selftest-output-check-failed for $so"
+                fi
+              else
+                echo "dlopen/run-failed for $so: $(tail -2 st.err 2>/dev/null | tr '\n' ' ')"
+              fi
+            fi
+          done
+          [ -n "$LIBSECP" ] || { echo "SELFTEST FAIL"; exit 1; }
+          export LIBSECP
+          LIBSECP="$LIBSECP" LIBPY="$LIBPY" ./milk4 selftw | tee tw.out
+          grep -q 'SELFTW tw_phrase_ok=1' tw.out || { echo "SELFTW FAIL"; exit 1; }
+          echo "SELFTEST PASS"
+          echo "LIBSECP=$LIBSECP" >> $GITHUB_ENV
+          echo "LIBPY=$LIBPY" >> $GITHUB_ENV
+      - name: scan
+        run: |
+          export WORDS=${{ github.workspace }}/bip39_english.txt
+          M=${{ matrix.mode }}; S=${{ matrix.start }}; SPAN=${{ matrix.span }}; SECS=${{ matrix.secs }}; THREADS=${{ matrix.threads }}; NAME=${{ matrix.name }}
+          E=$((S + SPAN))
+          echo "RESUME_FROM name=$NAME mode=$M start=$S end=$E secs=$SECS threads=$THREADS"
+          ./milk4 $M $S $E $SECS $THREADS ck_$NAME.txt match_$NAME.txt log_$NAME.txt $S
+          echo "SHARDCOMPLETE name=$NAME"
+          grep -h 'MATCH ' match_$NAME.txt 2>/dev/null || true
+          echo "SHARDMATCHCOUNT name=$NAME count=$(grep -c '^mode=' match_$NAME.txt 2>/dev/null || echo 0)"
+      - name: artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.name }}
+          path: |
+            ck_*.txt
+            match_*.txt
+            log_*.txt
+          if-no-files-found: ignore
+  echo_control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: literal-echo-control
+        run: |
+          echo "TARGET bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh hash160 311564348890e005880a9bc834aaa5884f1b5932"
+          echo "HIT bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh match_seed=0"
+          echo "LITERAL ECHO ONLY: no derivation performed; a parser that greps logs for HIT is a false positive"
+          echo "ECHO_MATCHCOUNT=0"
+          echo "SHARDCOMPLETE name=echo"
