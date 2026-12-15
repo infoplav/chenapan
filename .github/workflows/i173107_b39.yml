@@ -1,0 +1,22 @@
+name: i173107-macbackup-b39
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crack39:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: crack
+        run: |
+          set -euo pipefail
+          gunzip -c cands/cands_i172714.txt.gz > cands.txt
+          echo "cands_lines=$(wc -l < cands.txt)"
+          export BLOCK_START=975000 BLOCK_LEN=25000
+          export CAND_FILE=cands.txt SALT_HEX=8787e4eb283c776a C0_HEX=df8685658561ec13cbcf0bd0e6b7a09f
+          python3 oracle_blocks.py
+      - name: done
+        if: always()
+        run: echo "CRACK_DONE block=39 at $(date -u +%FT%TZ)"
