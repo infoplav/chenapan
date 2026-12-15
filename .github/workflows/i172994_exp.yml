@@ -1,0 +1,73 @@
+name: i172994-macbackup-exp
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: selftest
+        run: |
+          set -euo pipefail
+          gunzip -c cands/cands_i172994_exp.txt.gz > cands.txt
+          echo "cands_lines=$(wc -l < cands.txt)"
+          echo "cands_sha256=$(sha256sum cands.txt | cut -d' ' -f1)"
+          printf '%s' 'U2FsdGVkX18GY3jVFtnepCgs7DN4CbX1o5xfUSF5ZMYFkAmZ5mCu7VVzSivb0KcEuebfEIQI7IzLPoZfL1VJF2pMZT+r5AwR71CxcZJJoHfvVU75prJ8/2o4W+YtWrs' | base64 -d > st_enc.bin
+          python3 - <<'PY'
+          import importlib.util
+          spec=importlib.util.spec_from_file_location("oracle","oracle.py")
+          orc=importlib.util.module_from_spec(spec); spec.loader.exec_module(orc)
+          d=open('st_enc.bin','rb').read()
+          salt=d[8:16]; c0=d[16:32]
+          good=orc.check(b'TestPass123',salt,c0)
+          bad=orc.check(b'WrongPass000',salt,c0)
+          rs=bytes.fromhex('8787e4eb283c776a'); rc=bytes.fromhex('df8685658561ec13cbcf0bd0e6b7a09f')
+          rr=orc.check(b'WrongPass000',rs,rc)
+          print(f"SELFTEST_CORRECT TestPass123 HIT={good} [MUST True]")
+          print(f"SELFTEST_WRONG WrongPass000 HIT={bad} [MUST False]")
+          print(f"SELFTEST_REALBLOB_WRONG HIT={rr} [MUST False]")
+          assert good is True and bad is False and rr is False, "oracle self-test failed"
+          print("SELFTEST PASS")
+          PY
+  echo_control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: literal_echo_control
+        run: |
+          set -euo pipefail
+          gunzip -c cands/cands_i172994_exp.txt.gz > cands.txt
+          python3 - <<'PY'
+          n=0
+          with open('cands.txt',errors='surrogateescape') as f:
+              for ln in f:
+                  if ln.strip(): n+=1
+                  if n>=5: break
+          print(f"LITERAL_ECHO_CONTROL candidates_seen={n} HIT=None (no oracle executed)")
+          print("ECHO_CONTROL_OK")
+          PY
+  crack:
+    needs: [selftest]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 13
+      matrix:
+        block: [0,1,2,3,4,5,6,7,8,9,10,11,12]
+    steps:
+      - uses: actions/checkout@v4
+      - name: crack
+        run: |
+          set -euo pipefail
+          gunzip -c cands/cands_i172994_exp.txt.gz > cands.txt
+          export BLOCK_START=$(( ${{ matrix.block }} * 25000 )); export BLOCK_LEN=25000
+          export CAND_FILE=cands.txt SALT_HEX=8787e4eb283c776a C0_HEX=df8685658561ec13cbcf0bd0e6b7a09f
+          python3 oracle_blocks.py
+      - name: done
+        if: always()
+        run: echo "CRACK_DONE block=${{ matrix.block }} at $(date -u +%FT%TZ)"
